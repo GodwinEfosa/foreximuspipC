@@ -1,0 +1,1290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>DFURNITURE — Premium Furniture & Interiors</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@400;500;600;700&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<!-- Added Supabase JS for dynamic product loading -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://js.paystack.co/v1/inline.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+<style>
+:root{--cream:#FAF7F2;--charcoal:#1C1C1E;--terracotta:#C9704A;--sage:#8FAF85;--sand:#E8DCC8;--text:#1A1A1A;--text-light:#6B6B6B;--white:#FFFFFF;--gold:#C4973A;--border:#E2D9CC;--shadow:0 8px 30px rgba(0,0,0,.08);--trans:all .3s cubic-bezier(.25,.46,.45,.94);--font-head:'Playfair Display',serif;--font-body:'DM Sans',sans-serif;--font-price:'Cormorant Garamond',serif}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);color:var(--text);background:var(--cream);line-height:1.6;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+ul{list-style:none}
+img,svg{display:block;max-width:100%}
+button{cursor:pointer;border:none;background:none;font:inherit}
+.container{max-width:1400px;margin:0 auto;padding:0 24px}
+.btn{padding:12px 28px;border-radius:30px;font-weight:600;transition:var(--trans);display:inline-flex;align-items:center;gap:8px;font-size:14px}
+.btn-gold{background:var(--gold);color:#fff}.btn-gold:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(196,151,58,.4)}
+.btn-outline{border:2px solid var(--charcoal);color:var(--charcoal)}.btn-outline:hover{background:var(--charcoal);color:#fff}
+.btn-white{background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.5);color:#fff;backdrop-filter:blur(4px)}.btn-white:hover{background:rgba(255,255,255,.35)}
+/* ── NAV ── */
+nav{position:fixed;top:0;width:100%;z-index:998;padding:14px 0;transition:var(--trans);background:transparent}
+nav.scrolled{background:rgba(250,247,242,.98);backdrop-filter:blur(10px);box-shadow:0 2px 20px rgba(0,0,0,.05)}
+.nav-c{display:flex;align-items:center;justify-content:space-between;max-width:1400px;margin:0 auto;padding:0 24px}
+.logo{display:flex;align-items:center;gap:0}
+.logo img{width:3em}
+.brand{display:flex;flex-direction:column;line-height:1.1}
+.brand-name{font-family:var(--font-head);font-size:28px;font-weight:700;letter-spacing:1.5px;color:#fff}
+nav.scrolled .brand-name{color:var(--text)}
+.brand-sub{font-size:10px;letter-spacing:1.5px;color:rgba(255,255,255,.8)}
+nav.scrolled .brand-sub{color:var(--text-light)}
+.nav-links{display:flex;gap:28px;align-items:center}
+.nav-links a{font-size:14px;font-weight:500;position:relative;transition:var(--trans);color:#fff}
+nav.scrolled .nav-links a{color:var(--text)}
+.nav-links a:hover{color:var(--gold)}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:2px;background:var(--gold);transition:var(--trans)}
+.nav-links a:hover::after{width:100%}
+.dropdown{position:relative}
+/* ── MEGA MENU ── */
+.mega a{color:#000}
+.mega{
+position:absolute;top:140%;left:50%;
+transform:translateX(-50%) translateY(10px);
+width:820px;
+background:#fff;border-radius:12px;padding:24px;
+box-shadow:var(--shadow);
+display:grid;grid-template-columns:repeat(5,1fr);
+gap:16px;
+opacity:0;visibility:hidden;transition:var(--trans);z-index:10
+}
+.dropdown:hover .mega{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0)}
+.dd-head{font-size:12px;font-weight:600;color:var(--gold);margin-bottom:8px;text-transform:uppercase;letter-spacing:1px}
+.dd-item{display:block;padding:8px 10px;border-radius:8px;font-size:13px;transition:var(--trans);color:#000}
+.dd-item:hover{background:var(--sand);color:var(--gold);padding-left:14px}
+.nav-right{display:flex;align-items:center;gap:20px}
+.cart-btn{position:relative;width:24px;height:24px;display:grid;place-items:center;color:#fff}
+nav.scrolled .cart-btn{color:var(--text)}
+.cart-count{position:absolute;top:-8px;right:-8px;background:var(--gold);color:#fff;width:18px;height:18px;border-radius:50%;font-size:11px;display:grid;place-items:center;font-weight:700}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:8px}
+.hamburger span{width:24px;height:2px;background:#fff;transition:var(--trans);display:block}
+nav.scrolled .hamburger span{background:var(--text)}
+/* ── MOBILE NAV ── */
+.mob-nav{display:none;position:fixed;top:0;left:0;right:0;bottom:0;z-index:999}
+.mob-nav.open{display:block}
+.mob-nav-bg{position:absolute;inset:0;background:rgba(0,0,0,.4)}
+.mob-nav-panel{
+position:absolute;top:0;left:0;bottom:0;
+width:72%;max-width:290px;
+background:var(--cream);
+display:flex;flex-direction:column;
+box-shadow:6px 0 24px rgba(0,0,0,.12);
+animation:slideIn .28s ease;
+}
+@keyframes slideIn{from{transform:translateX(-100%)}to{transform:translateX(0)}}
+.mob-header{display:flex;align-items:center;justify-content:space-between;padding:14px 14px 12px;border-bottom:1px solid var(--border);background:#fff;}
+.mob-header .logo img{width:1.9em}
+.mob-header .brand-name{color:var(--text);font-size:15px;font-family:var(--font-head)}
+.mob-header .brand-sub{color:var(--text-light);font-size:9px;letter-spacing:1.2px}
+.mob-x{width:28px;height:28px;border-radius:50%;background:var(--sand);display:grid;place-items:center;cursor:pointer;font-size:12px;color:var(--text);transition:var(--trans);flex-shrink:0;border:none}
+.mob-x:hover{background:var(--charcoal);color:#fff}
+.mob-list{flex:1;overflow-y:auto;padding:4px 0}
+.mob-row{border-bottom:1px solid var(--border)}
+.mob-row > a{display:flex;align-items:center;gap:11px;padding:13px 16px;font-size:14px;font-weight:500;color:var(--text);transition:background .2s;}
+.mob-row > a:hover{background:rgba(196,151,58,.07);color:var(--gold)}
+.mob-row > a .ni{width:15px;text-align:center;font-size:12px;color:var(--gold);flex-shrink:0}
+.mob-shop-row{display:flex;align-items:stretch;border-bottom:1px solid var(--border)}
+.mob-shop-row > a{flex:1;display:flex;align-items:center;gap:11px;padding:13px 16px;font-size:14px;font-weight:500;color:var(--text);transition:background .2s;}
+.mob-shop-row > a:hover{background:rgba(196,151,58,.07);color:var(--gold)}
+.mob-shop-row > a .ni{width:15px;text-align:center;font-size:12px;color:var(--gold);flex-shrink:0}
+.mob-expand{width:42px;display:grid;place-items:center;border-left:1px solid var(--border);cursor:pointer;color:var(--text-light);transition:background .2s;background:transparent;border-top:none;border-right:none;border-bottom:none;}
+.mob-expand:hover{background:rgba(196,151,58,.07);color:var(--gold)}
+.mob-expand i{font-size:11px;transition:transform .22s ease}
+.mob-expand.open i{transform:rotate(45deg);color:var(--gold)}
+.mob-cats{display:none;background:#fff;border-bottom:1px solid var(--border)}
+.mob-cats.open{display:block}
+.mob-cat-group{padding:9px 16px 2px}
+.mob-cat-group:last-child{padding-bottom:10px}
+.mob-cat-label{font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);margin-bottom:3px}
+.mob-cat-link{display:block;padding:7px 10px;border-radius:5px;font-size:12.5px;color:var(--text);transition:all .18s;}
+.mob-cat-link:hover{background:rgba(196,151,58,.08);color:var(--gold);padding-left:14px}
+.mob-footer{padding:12px 14px;border-top:1px solid var(--border)}
+.mob-cart-cta{display:flex;align-items:center;justify-content:space-between;background:var(--charcoal);color:#fff;padding:11px 15px;border-radius:8px;cursor:pointer;transition:background .2s;border:none;width:100%;}
+.mob-cart-cta:hover{background:var(--gold)}
+.mob-cart-cta-label{font-size:13px;font-weight:600;display:flex;align-items:center;gap:8px}
+.mob-cart-badge{background:var(--gold);color:#fff;padding:1px 9px;border-radius:20px;font-size:12px;font-weight:700}
+.mob-cart-cta:hover .mob-cart-badge{background:rgba(255,255,255,.25)}
+/* HERO */
+.hero{min-height:100vh;display:grid;place-items:center;position:relative;background:url('img/interior\ img.jpeg') center/cover no-repeat fixed;overflow:hidden;text-align:center;color:#fff}
+.hero::before{content:'';position:absolute;inset:0;background:rgba(0,0,0,.5);z-index:1}
+.hero::after{content:'';position:absolute;bottom:0;left:0;right:0;height:30%;background:linear-gradient(to top,var(--cream),transparent);z-index:1}
+.hero-c{position:relative;z-index:2;max-width:800px;padding:20px}
+.hero h1{font-family:var(--font-head);font-size:clamp(2.5rem,6vw,4.5rem);line-height:1.15;margin-bottom:16px;animation:fadeUp .8s .2s ease both}
+.hero p{font-size:1.1rem;opacity:.95;max-width:600px;margin:0 auto 30px;animation:fadeUp .8s .4s ease both}
+.hero-btns{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;animation:fadeUp .8s .6s ease both}
+.scroll-ind{position:absolute;bottom:40px;left:50%;transform:translateX(-50%);z-index:2;animation:bounce 2s infinite;color:rgba(255,255,255,.8)}
+@media(max-width:768px){
+.hero{background:url('img/interior\ img.jpeg') center/cover no-repeat fixed}
+}
+/* SECTIONS */
+.sec{padding:80px 0}
+.sec-inner{max-width:1400px;margin:0 auto;padding:0 20px}
+.sec-h{text-align:center;margin-bottom:40px}
+.sec-h h2{font-family:var(--font-head);font-size:2.2rem;position:relative;display:inline-block}
+.sec-h h2::after{content:'';display:block;width:60px;height:3px;background:var(--gold);margin:12px auto 0}
+.sec-h p{color:var(--text-light);margin-top:8px}
+/* ── PRODUCT GRID ── */
+.p-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+@media(max-width:1100px){.p-grid{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:750px){.p-grid{grid-template-columns:repeat(2,1fr);gap:8px}}
+/* ── PRODUCT CARD ── */
+.p-card{background:#fff;border-radius:4px;overflow:hidden;transition:box-shadow .25s,transform .25s;border:1px solid #ebebeb;position:relative;cursor:pointer}
+.p-card:hover{box-shadow:0 8px 28px rgba(0,0,0,.12);transform:translateY(-3px)}
+.p-wish{position:absolute;top:9px;right:9px;z-index:2;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.92);border:1px solid #ddd;display:grid;place-items:center;cursor:pointer;transition:var(--trans);font-size:13px;color:#bbb;backdrop-filter:blur(4px)}
+.p-wish:hover,.p-wish.active{color:#e53e3e;border-color:#e53e3e}
+.p-img-wrap{width:100%;aspect-ratio:1;overflow:hidden;background:#f0ede8;position:relative}
+.p-img-wrap img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.p-card:hover .p-img-wrap img{transform:scale(1.06)}
+.p-badge{position:absolute;top:9px;left:9px;background:var(--terracotta);color:#fff;font-size:9px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;padding:3px 8px;border-radius:3px}
+.p-body{padding:12px 13px 14px}
+.p-brand{font-size:9px;letter-spacing:1.4px;text-transform:uppercase;color:var(--text-light);margin-bottom:2px}
+.p-body h3{font-size:.83rem;font-weight:600;color:var(--text);margin-bottom:7px;line-height:1.35}
+.p-price-row{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.p-price{font-family:var(--font-price);font-size:1.2rem;color:var(--charcoal)}
+.p-add{padding:7px 13px;background:var(--charcoal);color:#fff;font-size:10px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;transition:background .2s;border-radius:3px;cursor:pointer;white-space:nowrap;flex-shrink:0}
+.p-add:hover{background:var(--gold)}
+@media(max-width:750px){
+.sec-inner{padding:0 12px}
+.p-body{padding:8px 9px 11px}
+.p-brand{font-size:9px}
+.p-body h3{font-size:.78rem;margin-bottom:5px}
+.p-price{font-size:1.05rem}
+.p-add{padding:6px 9px;font-size:9.5px;margin-top:0}
+.p-wish{width:24px;height:24px;font-size:11px;top:7px;right:7px}
+}
+.view-all{text-align:center;margin-top:36px}
+/* ── WHY US — CAROUSEL ── */
+.why{background:var(--charcoal);color:#fff;padding:60px 0;overflow:hidden}
+.why-track{display:flex;gap:24px;animation:scroll 35s linear infinite;width:max-content;padding:20px 24px}
+.why-track:hover{animation-play-state:paused}
+.why-card{width:260px;flex-shrink:0;padding:28px 24px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:8px;text-align:center}
+.why-icon{font-size:1.8rem;margin-bottom:10px;color:var(--gold)}
+.why-card h3{font-family:var(--font-head);margin-bottom:8px;color:var(--gold)}
+.why-card p{font-size:.9rem;opacity:.85}
+/* ── SHOP BY ROOM ── */
+.cats{background:var(--sand);padding:80px 80px}
+.cats-inner{max-width:1400px;margin:0 auto;padding:0 20px}
+.cat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.cat-card:first-child{grid-column:1/-1}
+.cat-card{position:relative;overflow:hidden;display:block;background:#ccc;cursor:pointer;}
+.cat-card:first-child{aspect-ratio:21/9}
+.cat-card:not(:first-child){aspect-ratio:3/4}
+.cat-card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .45s ease;}
+.cat-card:hover img{transform:scale(1.04)}
+.cat-card::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.6) 0%,transparent 60%);}
+.cat-label{position:absolute;bottom:0;left:0;right:0;padding:14px 16px;z-index:1}
+.cat-label-top{font-size:9.5px;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.65);margin-bottom:2px}
+.cat-label h3{font-family:var(--font-head);font-size:1.05rem;color:#fff;font-weight:600}
+.cat-label-arrow{font-size:11px;color:rgba(255,255,255,.7);margin-top:2px}
+@media(max-width:750px){
+.cats-inner{padding:0 12px}
+.cat-grid{gap:7px}
+.cat-card:first-child{aspect-ratio:16/7}
+.cat-card:not(:first-child){aspect-ratio:3/4}
+.cat-label{padding:10px 11px}
+.cat-label-top{display:none}
+.cat-label h3{font-size:.82rem}
+.cat-label-arrow{display:none}
+.cats{padding:80px 0;}
+}
+/* TESTIMONIALS */
+.test{background:var(--cream);overflow:hidden;padding:80px 0}
+.test-track{display:flex;gap:20px;animation:scroll 40s linear infinite;width:max-content;padding:0 20px}
+.test-card{width:290px;background:#fff;padding:20px;border-radius:6px;border:1px solid var(--border);flex-shrink:0}
+.test-text{font-style:italic;margin-bottom:14px;font-size:.88rem;color:var(--text-light);line-height:1.6}
+.test-user{display:flex;align-items:center;gap:10px}
+.avatar{width:34px;height:34px;background:var(--sand);border-radius:50%;display:grid;place-items:center;font-weight:600;font-size:.82rem;flex-shrink:0}
+.test-name{font-weight:600;font-size:.84rem}
+.test-loc{font-size:.75rem;color:var(--text-light)}
+/* PROJECTS */
+.projs{background:linear-gradient(180deg,var(--sage) 0%,var(--charcoal) 100%);color:#fff;padding:80px 24px}
+.vid-wrap{max-width:880px;margin:0 auto}
+.vid-single{width:100%;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#111;box-shadow:0 10px 40px rgba(0,0,0,.4)}
+.vid-single iframe{width:100%;height:100%;border:none;display:block}
+/* NEWSLETTER */
+.news{background:#0B8F2A;padding:60px 24px;text-align:center;color:#fff;position:relative;overflow:hidden}
+.news h2{font-family:var(--font-head);font-size:2rem;margin-bottom:10px}
+.news p{margin-bottom:20px;opacity:.9}
+.news-form{display:flex;gap:12px;max-width:520px;margin:0 auto}
+.news-form input{flex:1;padding:13px 16px;border:none;border-radius:30px;font-size:.9rem;background:rgba(255,255,255,.95)}
+.dot{position:absolute;width:8px;height:8px;background:rgba(255,255,255,.15);border-radius:50%;animation:float 6s infinite}
+@media(max-width:600px){.news-form{flex-direction:column}.news-form input,.news-form button{width:100%}}
+/* ════════════════════════════════
+PRODUCT DETAIL MODAL
+════════════════════════════════ */
+.pd-overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:2000;display:none;place-items:center;padding:20px;backdrop-filter:blur(3px)}
+.pd-overlay.open{display:grid}
+.pd-modal{background:#fff;border-radius:6px;max-width:960px;width:100%;max-height:90vh;overflow-y:auto;display:grid;grid-template-columns:1fr 1fr;position:relative;animation:pdIn .32s cubic-bezier(.25,.46,.45,.94)}
+@keyframes pdIn{from{opacity:0;transform:scale(.96) translateY(12px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.pd-close{position:absolute;top:14px;right:14px;width:32px;height:32px;border-radius:50%;background:rgba(0,0,0,.08);display:grid;place-items:center;cursor:pointer;z-index:5;font-size:13px;transition:var(--trans);border:none}
+.pd-close:hover{background:var(--charcoal);color:#fff}
+.pd-gallery{background:#f0ede8;position:relative;overflow:hidden;border-radius:6px 0 0 6px;min-height:460px}
+.pd-main-img{width:100%;height:380px;object-fit:cover;display:block}
+.pd-thumbs{display:flex;gap:8px;padding:12px 14px;background:#fff;border-top:1px solid var(--border)}
+.pd-thumb{width:64px;height:64px;border-radius:4px;overflow:hidden;cursor:pointer;border:2px solid transparent;transition:border-color .2s;flex-shrink:0}
+.pd-thumb.active{border-color:var(--gold)}
+.pd-thumb img{width:100%;height:100%;object-fit:cover}
+.pd-info{padding:32px 28px 24px;overflow-y:auto;display:flex;flex-direction:column;gap:0}
+.pd-brand-tag{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:6px;font-weight:600}
+.pd-name{font-family:var(--font-head);font-size:1.65rem;line-height:1.2;margin-bottom:10px;color:var(--text)}
+.pd-stars{display:flex;align-items:center;gap:6px;margin-bottom:16px}
+.pd-stars i{color:#f0b429;font-size:12px}
+.pd-stars span{font-size:12px;color:var(--text-light)}
+.pd-price-block{display:flex;align-items:baseline;gap:10px;margin-bottom:20px;padding-bottom:20px;border-bottom:1px solid var(--border)}
+.pd-price{font-family:var(--font-price);font-size:2.1rem;color:var(--charcoal)}
+.pd-price-note{font-size:11px;color:var(--text-light)}
+.pd-section-label{font-size:11px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--text-light);margin-bottom:8px}
+.pd-colors{display:flex;gap:8px;margin-bottom:20px}
+.pd-color-swatch{width:28px;height:28px;border-radius:50%;cursor:pointer;border:2px solid transparent;transition:all .2s}
+.pd-color-swatch.active{border-color:var(--charcoal);transform:scale(1.15)}
+.pd-color-swatch:hover{transform:scale(1.1)}
+.pd-color-name{font-size:12px;color:var(--text-light);margin-top:4px;margin-bottom:16px}
+.pd-dims{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:20px}
+.pd-dim{background:var(--sand);padding:8px 10px;border-radius:4px;text-align:center}
+.pd-dim-val{font-weight:700;font-size:.9rem;color:var(--text)}
+.pd-dim-key{font-size:10px;color:var(--text-light);letter-spacing:.5px;text-transform:uppercase;margin-top:1px}
+.pd-material-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.pd-material-tag{font-size:11px;padding:4px 10px;border-radius:20px;border:1px solid var(--border);color:var(--text-light);font-weight:500}
+.pd-desc{font-size:.875rem;color:var(--text-light);line-height:1.75;margin-bottom:22px}
+.pd-qty-row{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.pd-qty-ctrl{display:flex;align-items:center;border:1px solid var(--border);border-radius:4px;overflow:hidden}
+.pd-qty-ctrl button{width:34px;height:38px;display:grid;place-items:center;font-size:16px;background:#fff;transition:background .2s;border:none;cursor:pointer}
+.pd-qty-ctrl button:hover{background:var(--sand)}
+.pd-qty-ctrl span{width:40px;text-align:center;font-weight:600;font-size:.9rem}
+.pd-cta{flex:1;padding:13px;font-size:13px;font-weight:700;letter-spacing:.5px;justify-content:center}
+.pd-wish-btn{width:42px;height:42px;border-radius:4px;border:1px solid var(--border);display:grid;place-items:center;font-size:16px;color:var(--text-light);transition:var(--trans);background:#fff;cursor:pointer}
+.pd-wish-btn:hover,.pd-wish-btn.active{color:#e53e3e;border-color:#e53e3e}
+.pd-features{border-top:1px solid var(--border);padding-top:16px;margin-top:4px}
+.pd-feature{display:flex;align-items:flex-start;gap:10px;font-size:.82rem;color:var(--text-light);padding:5px 0}
+.pd-feature i{color:var(--gold);margin-top:2px;font-size:11px;flex-shrink:0}
+@media(max-width:900px){
+.pd-modal{grid-template-columns:1fr}
+.pd-gallery{border-radius:6px 6px 0 0;min-height:300px}
+.pd-main-img{height:280px}
+}
+/* CART DRAWER */
+.cart-d{position:fixed;top:0;right:0;width:360px;height:100vh;background:#fff;box-shadow:var(--shadow);transform:translateX(100%);transition:var(--trans);z-index:1000;display:flex;flex-direction:column}
+.cart-d.open{transform:translateX(0)}
+.c-h{padding:16px 20px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center}
+.c-tabs{display:flex;border-bottom:1px solid var(--border)}
+.c-tab{flex:1;padding:11px;text-align:center;cursor:pointer;font-weight:500;font-size:.9rem;transition:var(--trans)}
+.c-tab.active{color:var(--gold);border-bottom:2px solid var(--gold)}
+.c-body{flex:1;overflow-y:auto;padding:16px 20px}
+.c-item{display:flex;gap:12px;margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid #f0f0f0}
+.c-img{width:56px;height:56px;background:var(--sand);border-radius:5px;overflow:hidden;flex-shrink:0}
+.c-img img{width:100%;height:100%;object-fit:cover}
+.c-info{flex:1}
+.c-info h4{font-size:.84rem;margin-bottom:4px}
+.c-price{color:var(--gold);font-family:var(--font-price);font-size:1rem}
+.qty{display:flex;gap:8px;align-items:center;margin-top:5px}
+.qty button{width:22px;height:22px;border-radius:50%;background:var(--sand);display:grid;place-items:center;font-size:13px;border:none;cursor:pointer}
+.c-foot{padding:14px 20px;border-top:1px solid var(--border)}
+.c-total{display:flex;justify-content:space-between;font-weight:700;margin-bottom:14px}
+/* MODALS */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:2002;display:none;place-items:center;padding:20px}
+.modal.open{display:grid}
+.m-box{background:#fff;border-radius:10px;max-width:520px;width:100%;padding:24px;animation:pop .3s ease;position:relative;max-height:90vh;overflow-y:auto}
+.close-btn{position:absolute;top:14px;right:14px;width:28px;height:28px;border-radius:50%;background:var(--sand);display:grid;place-items:center;cursor:pointer;border:none}
+.close-btn:hover{background:var(--charcoal);color:#fff}
+.form-g{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.form-g input,.form-g select{padding:11px 12px;border:1px solid var(--border);border-radius:5px;width:100%;font-family:inherit;font-size:.9rem}
+.form-g .full{grid-column:1/-1}
+.toast{position:fixed;top:20px;right:20px;background:var(--charcoal);color:#fff;padding:11px 18px;border-radius:7px;box-shadow:var(--shadow);z-index:3000;transform:translateX(120%);transition:var(--trans);font-size:.88rem}
+.toast.show{transform:translateX(0)}
+.success-svg{width:54px;height:54px;stroke:var(--gold);stroke-width:2;stroke-dasharray:100;animation:draw 1s forwards}
+/* FOOTER */
+footer{background:var(--charcoal);color:#fff;padding:60px 24px 20px;border-top:4px solid var(--gold)}
+.ft-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:40px;max-width:1400px;margin:0 auto 40px}
+.ft-col h4{margin-bottom:14px;font-size:.95rem}
+.ft-col a{display:block;margin-bottom:7px;font-size:.85rem;opacity:.65;transition:var(--trans)}
+.ft-col a:hover{opacity:1;color:var(--gold);padding-left:4px}
+.ft-social{display:flex;gap:14px;margin-top:14px}
+.ft-social a{opacity:.65}.ft-social a:hover{opacity:1;color:var(--gold)}
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(8px)}}
+@keyframes scroll{to{transform:translateX(-50%)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-20px)}}
+@keyframes pop{from{transform:scale(.95);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@media(max-width:900px){
+.nav-links{display:none!important}
+.hamburger{display:flex}
+.shop-btn-desktop{display:none}
+}
+
+/* ── BOTTOM PANELS ── */
+.bp-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:2010;opacity:0;visibility:hidden;transition:all .3s ease}
+.bp-overlay.open{opacity:1;visibility:visible}
+.bottom-panel{position:fixed;bottom:0;left:0;right:0;z-index:2011;background:#fff;border-radius:18px 18px 0 0;max-height:82vh;display:flex;flex-direction:column;transform:translateY(100%);transition:transform .38s cubic-bezier(.25,.46,.45,.94);box-shadow:0 -8px 40px rgba(0,0,0,.18)}
+.bottom-panel.open{transform:translateY(0)}
+.bp-header{display:flex;align-items:center;justify-content:space-between;padding:20px 24px 16px;border-bottom:1px solid var(--border);flex-shrink:0}
+.bp-header h3{font-family:var(--font-head);font-size:1.25rem;color:var(--text)}
+.bp-close{width:32px;height:32px;border-radius:50%;background:var(--sand);display:grid;place-items:center;cursor:pointer;font-size:13px;color:var(--text);transition:var(--trans);border:none;flex-shrink:0}
+.bp-close:hover{background:var(--charcoal);color:#fff}
+.bp-body{padding:22px 24px 40px;overflow-y:auto;line-height:1.75;color:var(--text-light);font-size:.9rem}
+.bp-body h4{font-size:.92rem;font-weight:700;color:var(--text);margin:18px 0 6px}
+.bp-body h4:first-of-type{margin-top:0}
+.bp-body p{margin-bottom:6px}
+.bp-body ul{margin:6px 0 10px 18px;list-style:disc}
+.bp-body ul li{margin-bottom:4px}
+.bp-updated{font-size:.78rem;color:var(--gold);font-weight:600;margin-bottom:16px}
+@media(min-width:768px){.bottom-panel{left:50%;right:auto;width:100%;max-width:680px;transform:translateX(-50%) translateY(100%);border-radius:18px 18px 0 0}.bottom-panel.open{transform:translateX(-50%) translateY(0)}}
+
+.pd-dims-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+.pd-dim-chip{display:flex;align-items:center;gap:7px;padding:7px 14px;border-radius:6px;border:1px solid var(--border);background:var(--sand);font-size:13px;font-weight:600;color:var(--text)}
+.pd-dim-chip span{font-size:8px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--text-light);background:rgba(0,0,0,.07);padding:2px 6px;border-radius:3px}
+</style>
+</head>
+<body>
+<!-- NAV -->
+<nav id="nav">
+<div class="nav-c">
+<a href="index.html" class="logo">
+<img src="img/Pinniture logo.png" alt="Logo">
+<div class="brand"><span class="brand-name">DFurniture</span><span class="brand-sub">An interior design company</span></div>
+</a>
+<ul class="nav-links">
+<li><a href="index.html" style="color:#C4973A">Home</a></li>
+<li class="dropdown">
+<a href="shop.html">Shop <i class="fas fa-chevron-down" style="font-size:10px;margin-left:4px"></i></a>
+<div class="mega">
+<div>
+<div class="dd-head">Home</div>
+<a href="shop.html?cat=bedroom" class="dd-item">Bedroom</a>
+<a href="shop.html?cat=kitchen" class="dd-item">Kitchen</a>
+<a href="shop.html?cat=living" class="dd-item">Living Room</a>
+<a href="shop.html?cat=kids" class="dd-item">Kids Room</a>
+</div>
+<div>
+<div class="dd-head">Office</div>
+<a href="shop.html?cat=chair" class="dd-item">Chair</a>
+<a href="shop.html?cat=desk" class="dd-item">Table / Desk</a>
+<a href="shop.html?cat=storage" class="dd-item">Book Storage</a>
+<a href="shop.html?cat=workstation" class="dd-item">Work Station</a>
+</div>
+<div>
+<div class="dd-head">Commercial</div>
+<a href="shop.html?cat=restaurant" class="dd-item">Restaurant</a>
+<a href="shop.html?cat=church" class="dd-item">Church</a>
+<a href="shop.html?cat=school" class="dd-item">School</a>
+<a href="shop.html?cat=bar" class="dd-item">Bar</a>
+</div>
+<div>
+<div class="dd-head">Decor</div>
+<a href="shop.html?cat=walldecor" class="dd-item">Wall Decor</a>
+<a href="shop.html?cat=lightingdecor" class="dd-item">Lighting Decor</a>
+<a href="shop.html?cat=softfurnishings" class="dd-item">Soft Furnishings</a>
+<a href="shop.html?cat=tabletop" class="dd-item">Tabletop & Accessories</a>
+<a href="shop.html?cat=plants" class="dd-item">Plant & Greenery</a>
+<a href="shop.html?cat=fragrance" class="dd-item">Home Fragrance</a>
+<a href="shop.html?cat=seasonal" class="dd-item">Seasonal & Festive</a>
+<a href="shop.html?cat=african" class="dd-item">Cultural & African</a>
+<a href="shop.html?cat=kidsdecor" class="dd-item">Kids Decor</a>
+</div>
+<div>
+<div class="dd-head">Outdoor</div>
+<a href="shop.html?cat=outdoor" class="dd-item">All Outdoor</a>
+</div>
+</div>
+</li>
+<li><a href="interior-design.html">Interior Design</a></li>
+<li><a href="#projs">Projects</a></li>
+<li><a href="about.html">About</a></li>
+</ul>
+<div class="nav-right">
+<button class="cart-btn" onclick="openCart()"><i class="fas fa-shopping-bag" style="font-size:20px"></i><span class="cart-count" id="cartC">0</span></button>
+<button class="hamburger" onclick="openMobNav()"><span></span><span></span><span></span></button>
+</div>
+</div>
+</nav>
+<!-- MOBILE NAV -->
+<div class="mob-nav" id="mobNav">
+<div class="mob-nav-bg" onclick="closeMobNav()"></div>
+<div class="mob-nav-panel">
+<div class="mob-header">
+<a href="index.html" class="logo" style="gap:7px" onclick="closeMobNav()">
+<img src="img/Pinniture logo.png" alt="Logo" style="width:1.9em">
+<div class="brand">
+<span class="brand-name" style="color:var(--text);font-size:23px; letter-spacing: 0.1em;">DFURNITURE</span>
+<span class="brand-sub" style="color:var(--text-light)">An interior design company</span>
+</div>
+</a>
+<button class="mob-x" onclick="closeMobNav()"><i class="fas fa-xmark"></i></button>
+</div>
+<div class="mob-list">
+<div class="mob-row"><a href="index.html" onclick="closeMobNav()" style="color: #C4973A;"><i class="fas fa-house ni"></i>Home</a></div>
+<div class="mob-shop-row">
+<a href="shop.html" onclick="closeMobNav()"><i class="fas fa-store ni"></i>Shop</a>
+<button class="mob-expand" id="mobExpand" onclick="toggleMobCats()"><i class="fas fa-plus"></i></button>
+</div>
+<div class="mob-cats" id="mobCats">
+<div class="mob-cat-group">
+<div class="mob-cat-label">Home</div>
+<a href="shop.html?cat=bedroom" class="mob-cat-link" onclick="closeMobNav()">Bedroom</a>
+<a href="shop.html?cat=kitchen" class="mob-cat-link" onclick="closeMobNav()">Kitchen</a>
+<a href="shop.html?cat=living" class="mob-cat-link" onclick="closeMobNav()">Living Room</a>
+<a href="shop.html?cat=kids" class="mob-cat-link" onclick="closeMobNav()">Kids Room</a>
+</div>
+<div class="mob-cat-group">
+<div class="mob-cat-label">Office</div>
+<a href="shop.html?cat=chair" class="mob-cat-link" onclick="closeMobNav()">Chair</a>
+<a href="shop.html?cat=desk" class="mob-cat-link" onclick="closeMobNav()">Table / Desk</a>
+<a href="shop.html?cat=storage" class="mob-cat-link" onclick="closeMobNav()">Book Storage</a>
+<a href="shop.html?cat=workstation" class="mob-cat-link" onclick="closeMobNav()">Work Station</a>
+</div>
+<div class="mob-cat-group">
+<div class="mob-cat-label">Commercial</div>
+<a href="shop.html?cat=restaurant" class="mob-cat-link" onclick="closeMobNav()">Restaurant</a>
+<a href="shop.html?cat=church" class="mob-cat-link" onclick="closeMobNav()">Church</a>
+<a href="shop.html?cat=school" class="mob-cat-link" onclick="closeMobNav()">School</a>
+<a href="shop.html?cat=bar" class="mob-cat-link" onclick="closeMobNav()">Bar</a>
+</div>
+<div class="mob-cat-group">
+<div class="mob-cat-label">Decor</div>
+<a href="shop.html?cat=walldecor" class="mob-cat-link" onclick="closeMobNav()">Wall Decor</a>
+<a href="shop.html?cat=lightingdecor" class="mob-cat-link" onclick="closeMobNav()">Lighting Decor</a>
+<a href="shop.html?cat=softfurnishings" class="mob-cat-link" onclick="closeMobNav()">Soft Furnishings</a>
+<a href="shop.html?cat=tabletop" class="mob-cat-link" onclick="closeMobNav()">Tabletop & Accessories</a>
+<a href="shop.html?cat=plants" class="mob-cat-link" onclick="closeMobNav()">Plant & Greenery</a>
+<a href="shop.html?cat=fragrance" class="mob-cat-link" onclick="closeMobNav()">Home Fragrance</a>
+<a href="shop.html?cat=seasonal" class="mob-cat-link" onclick="closeMobNav()">Seasonal & Festive</a>
+<a href="shop.html?cat=african" class="mob-cat-link" onclick="closeMobNav()">Cultural & African</a>
+<a href="shop.html?cat=kidsdecor" class="mob-cat-link" onclick="closeMobNav()">Kids Decor</a>
+</div>
+<div class="mob-cat-group">
+<div class="mob-cat-label">Outdoor</div>
+<a href="shop.html?cat=outdoor" class="mob-cat-link" onclick="closeMobNav()">All Outdoor</a>
+</div>
+</div>
+<div class="mob-row"><a href="interior-design.html" onclick="closeMobNav()"><i class="fas fa-palette ni"></i>Interior Design</a></div>
+<div class="mob-row"><a href="#projs" onclick="closeMobNav()"><i class="fas fa-images ni"></i>Projects</a></div>
+<div class="mob-row"><a href="about.html" onclick="closeMobNav()"><i class="fas fa-circle-info ni"></i>About</a></div>
+</div>
+<div class="mob-footer">
+<button class="mob-cart-cta" onclick="closeMobNav();openCart()">
+<span class="mob-cart-cta-label"><i class="fas fa-shopping-bag"></i>View Cart</span>
+<span class="mob-cart-badge" id="mobCartN">0</span>
+</button>
+</div>
+</div>
+</div>
+<!-- HERO -->
+<section class="hero">
+<div class="hero-c">
+<h1>Furniture designed<br><span style="color:#03f00c">for modern living</span></h1>
+<p>Design with precision, produced by experts, delivered to your space</p>
+<div class="hero-btns">
+<a href="shop.html" class="btn btn-gold" style="background:#03f00c;">Shop Pieces <i class="fas fa-arrow-right"></i></a>
+<a href="interior-design.html#cta" class="btn btn-white">Book Consultation</a>
+</div>
+</div>
+<div class="scroll-ind"><i class="fas fa-chevron-down"></i></div>
+</section>
+
+<!-- SHOP BY ROOM -->
+<section class="cats">
+<div class="cats-inner">
+<div class="sec-h anim"><h2>Shop By Category</h2><p>Find the perfect pieces for every space</p></div>
+<div class="cat-grid anim">
+<a href="shop.html?cat=home" class="cat-card">
+<img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=1400&auto=format&fit=crop&q=80" alt="Home" loading="lazy">
+<div class="cat-label">
+<div class="cat-label-top">Dfurniture</div>
+<h3>Home Collection</h3>
+<div class="cat-label-arrow">Explore →</div>
+</div>
+</a>
+<a href="shop.html?cat=office" class="cat-card">
+<img src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=800&q=80" alt="Office" loading="lazy">
+<div class="cat-label">
+<div class="cat-label-top">Dfurniture</div>
+<h3>Office Spaces</h3>
+<div class="cat-label-arrow">Explore →</div>
+</div>
+</a>
+<a href="shop.html?cat=commercial" class="cat-card">
+<img src="https://images.unsplash.com/photo-1723126004597-7154e8db8e3c?w=800&auto=format&fit=crop&q=90" alt="Commercial" loading="lazy">
+<div class="cat-label">
+<div class="cat-label-top">Dfurniture</div>
+<h3>Commercial</h3>
+<div class="cat-label-arrow">Explore →</div>
+</div>
+</a>
+<a href="shop.html?cat=decor" class="cat-card">
+  <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=800&auto=format&fit=crop&q=80" alt="Decor" loading="lazy">
+  <div class="cat-label">
+    <div class="cat-label-top">Dfurniture</div>
+    <h3>Decor</h3>
+    <div class="cat-label-arrow">Explore →</div>
+  </div>
+</a>
+<a href="shop.html?cat=outdoor" class="cat-card">
+  <img src="https://images.unsplash.com/photo-1600210492493-0946911123ea?w=800&auto=format&fit=crop&q=80" alt="Outdoor" loading="lazy">
+  <div class="cat-label">
+    <div class="cat-label-top">Dfurniture</div>
+    <h3>Outdoor</h3>
+    <div class="cat-label-arrow">Explore →</div>
+  </div>
+</a>
+</div>
+</div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="sec">
+<div class="sec-inner">
+<div class="sec-h anim"><h2>Our Most Loved Pieces</h2><p>Curated selections for discerning spaces</p></div>
+<div class="p-grid" id="featP"></div>
+<div class="view-all anim"><a href="shop.html" class="btn btn-gold">View All Products <i class="fas fa-arrow-right"></i></a></div>
+</div>
+</section>
+
+
+<!-- WHY US -->
+<section class="why">
+<div class="why-track" id="whyTrack"></div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="test">
+<div class="sec-inner sec-h anim"><h2>What Our Customers Say</h2></div>
+<div class="test-track" id="testTrack"></div>
+</section>
+<!-- PROJECTS -->
+<section class="sec projs" id="projs">
+<div class="vid-wrap">
+<div class="sec-h anim" style="color:#fff"><h2>Our Signature Projects</h2><p>Real spaces transformed by Dfurniture</p></div>
+<div class="vid-single anim" id="vidGrid"></div>
+</div>
+</section>
+<!-- NEWSLETTER -->
+<section class="news">
+<div class="container">
+<h2>Get 15% Off Your First Order</h2>
+<p>Join our community for exclusive drops & design tips.</p>
+<form class="news-form" onsubmit="event.preventDefault();toast('Subscribed successfully!')">
+<input type="email" placeholder="Your email address" required>
+<button type="submit" class="btn btn-gold">Subscribe</button>
+</form>
+</div>
+<div class="dot" style="top:20%;left:15%;animation-delay:.5s"></div>
+<div class="dot" style="top:40%;left:80%;animation-delay:1s;width:12px;height:12px"></div>
+<div class="dot" style="top:70%;left:45%;animation-delay:1.5s"></div>
+</section>
+<!-- FOOTER -->
+<footer>
+<div class="ft-grid">
+<div>
+<a href="index.html" class="logo" style="margin-bottom:14px">
+<img src="img/Pinniture logo.png" alt="Logo">
+<div class="brand"><span class="brand-name">DFURNITURES</span><span class="brand-sub" style="color:rgba(255,255,255,.45)">An interior design company</span></div>
+</a>
+<p style="opacity:.55;font-size:.85rem;margin-top:12px;line-height:1.75">Elevating everyday living through timeless design & masterful craftsmanship.</p>
+</div>
+<div class="ft-col">
+<h4>Quick Links</h4>
+<a href="index.html">Home</a>
+<a href="shop.html">Shop</a>
+<a href="interior-design.html">Interior Design</a>
+<a href="about.html">About</a>
+<a href="#" onclick="event.preventDefault();openPanel('terms')">Terms & Conditions</a>
+  <a href="#" onclick="event.preventDefault();openPanel('refund')">Refund Policy</a>
+</div>
+<div class="ft-col">
+<h4>Categories</h4>
+<a href="shop.html?cat=home">Home Furniture</a>
+<a href="shop.html?cat=office">Office Spaces</a>
+<a href="shop.html?cat=commercial">Commercial</a>
+<a href="shop.html?cat=decor">Decor</a>
+<a href="shop.html?cat=outdoor">Outdoor</a>
+</div>
+<div class="ft-col">
+<h4>Contact</h4>
+<p style="opacity:.6;font-size:.85rem;line-height:1.8">hello@Dfurniture.ng <br>design@Dfurniture.ng <br>+234 911 6660 120<br>Lagos, Nigeria</p>
+<div class="ft-social">
+<a href="https://instagram.com/Dfurniture"><i class="fab fa-instagram"></i></a>
+<a href="https://tiktok.com/@Dfurniture"><i class="fab fa-tiktok"></i></a>
+<a href="https://x.com/Dfurniture"><i class="fa-brands fa-x-twitter"></i></a>
+</div>
+</div>
+</div>
+<div style="text-align:center;opacity:.35;font-size:.75rem;border-top:1px solid #2a2a2a;padding-top:16px;max-width:1400px;margin:0 auto">© 2026 Dfurniture. All rights reserved.</div>
+</footer>
+<!-- PRODUCT DETAIL MODAL -->
+<div class="pd-overlay" id="pdOverlay" onclick="closePD(event)">
+<div class="pd-modal" id="pdModal">
+<button class="pd-close" onclick="closePDBtn()"><i class="fas fa-xmark"></i></button>
+<div class="pd-gallery">
+<img id="pdMainImg" class="pd-main-img" src="" alt="Product">
+<div class="pd-thumbs" id="pdThumbs"></div>
+</div>
+<div class="pd-info" id="pdInfo"></div>
+</div>
+</div>
+<!-- CART DRAWER -->
+<div class="cart-d" id="cartD">
+<div class="c-h"><h3 style="font-family:var(--font-head)">Your Cart</h3><button onclick="closeCart()"><i class="fas fa-xmark"></i></button></div>
+<div class="c-tabs"><div class="c-tab active" onclick="switchTab('cart')">Cart</div><div class="c-tab" onclick="switchTab('wish')">Wishlist</div></div>
+<div class="c-body" id="cartBody"></div>
+<div class="c-foot">
+<div class="c-total"><span>Subtotal</span><span id="cartTot">₦0</span></div>
+<button class="btn btn-gold" style="width:100%;justify-content:center" onclick="openCheckout()">Proceed to Checkout</button>
+</div>
+</div>
+
+<!-- CHECKOUT -->
+<div class="modal" id="checkoutM">
+  <div class="m-box">
+    <button class="close-btn" onclick="closeCheckout()"><i class="fas fa-xmark"></i></button>
+    <h2 style="font-family:var(--font-head)">Secure Checkout</h2>
+    <h4 style="margin:12px 0 4px;color:var(--text-light);font-size:.82rem;font-weight:500">Delivery Information</h4>
+    <div class="form-g">
+      <input type="text" id="fn" placeholder="First Name" required>
+      <input type="text" id="ln" placeholder="Last Name" required>
+      <input type="email" id="em" placeholder="Email Address" class="full" required>
+      <input type="tel" id="ph" placeholder="Phone Number" class="full" required>
+      <input type="text" id="addr1" placeholder="Street Address" class="full" required>
+      <input type="text" id="addr2" placeholder="Apt, Suite, Floor (Optional)" class="full">
+      <input type="text" id="city" placeholder="City" required>
+      <select id="state" required><option value="">Select State</option><option>Lagos</option><option>Abuja</option><option>Port Harcourt</option><option>Ibadan</option><option>Enugu</option><option>Akwa Ibom</option><option>Other</option></select>
+      <input type="text" id="notes" placeholder="Delivery Instructions" class="full">
+      <div class="full" style="display:flex;align-items:flex-start;gap:7px;background:#FFF8EC;border:1px solid #F0C060;border-radius:6px;padding:9px 12px;margin-top:-4px">
+        <i class="fas fa-triangle-exclamation" style="color:#C4973A;font-size:13px;margin-top:1px;flex-shrink:0"></i>
+        <span style="font-size:12px;color:#7A5C1E;line-height:1.5">Shipping cost will be communicated before delivery as it's a third-party service.</span>
+      </div>
+    </div>
+    <div style="background:var(--sand);border-radius:8px;padding:14px;margin:14px 0;border:1px solid var(--border)" id="checkoutSummary"></div>
+    <button type="button" class="btn btn-gold" style="width:100%;padding:14px;justify-content:center;margin-top:4px" onclick="initiatePaystack()">
+      <i class="fas fa-lock"></i> PAY WITH PAYSTACK
+    </button>
+    <div style="display:flex;align-items:center;gap:8px;font-size:11px;color:var(--text-light);margin-top:10px;padding-top:10px;border-top:1px solid var(--border)">
+      <i class="fas fa-shield-halved" style="color:#00C3F7"></i>
+      Secured by Paystack — your card details are never stored on our servers
+    </div>
+  </div>
+</div>
+<!-- SUCCESS -->
+<!-- SUCCESS -->
+<div class="modal" id="successM">
+  <div class="m-box" style="text-align:center;padding:36px">
+    <svg style="width:54px;height:54px;stroke:var(--gold);stroke-width:2;stroke-dasharray:100;stroke-dashoffset:100;animation:draw 1s forwards" viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5"/></svg>
+    <h2 style="font-family:var(--font-head);margin-top:14px">Payment Confirmed!</h2>
+    <p style="color:var(--text-light);margin:8px 0 16px">Thank you! Your order has been received and is being processed.</p>
+    <div style="background:var(--sand);padding:10px;border-radius:5px;font-weight:600;margin-bottom:18px">Order Ref: <span id="refId"></span></div>
+    <p style="font-size:.82rem;color:var(--text-light);margin-bottom:18px">A confirmation has been sent to your email address.</p>
+    <button class="btn btn-gold" onclick="closeSuccess()">Continue Shopping</button>
+  </div>
+</div>
+
+<!-- BOTTOM PANELS -->
+<div class="bp-overlay" id="bpOverlay" onclick="closePanel()"></div>
+
+<div class="bottom-panel" id="termsPanel">
+  <div class="bp-header">
+    <h3>Terms &amp; Conditions</h3>
+    <button class="bp-close" onclick="closePanel()"><i class="fas fa-xmark"></i></button>
+  </div>
+  <div class="bp-body">
+    <p class="bp-updated">Dfurnitures</p>
+
+    <h4>1. ORDER, RETURNS & CLIENT ASSURANCE POLICY</h4>
+    <p>At Dfurniture, every piece we create or curate is designed to deliver a refined, lasting experience. Our policies reflect the bespoke nature of our work and our commitment to precision.</p>
+
+    <h4>2. Our Approach to Every Order</h4>
+    <p>We prioritize:
+      <ul>
+      <li>Careful consultation</li>
+      <li>Clear design alignment</li>
+      <li>Quality craftsmanship</li>
+      <li>Intentional delivery</li>
+    </ul>Because many of our pieces are custom-made or specially sourced, our policies are structured to maintain quality control and production integrity.</p>
+  </div>
+</div>
+
+<div class="bottom-panel" id="refundPanel">
+  <div class="bp-header">
+    <h3>Refund Policy</h3>
+    <button class="bp-close" onclick="closePanel()"><i class="fas fa-xmark"></i></button>
+  </div>
+  <div class="bp-body">
+    <p class="bp-updated">Dfurnitures</p>
+
+    <h4>1. Dfuniture Interior operates a no-refund policy across all orders.</h4>
+    <p>All payments made—whether for custom furniture, interior projects, or sourced items—are final and non-refundable.
+     </p>
+
+    <h4>2. OUR COMMITMENT TO YOU</h4>
+    <p>While refunds are not part of our policy, your satisfaction remains a priority. <br>
+      We actively ensure:
+      <ul>
+      <li>Alignment before production begins</li>
+      <li>Clear communication throughout the process</li>
+      <li>Attention to detail in execution</li>
+      <li>Professional handling of concerns</li>
+    </ul>Our goal is simple: to deliver exactly what you envisioned—or better. <br>
+        Custom Furniture & Interior Design Projects</p>
+
+    <h4>3. All custom orders are:</h4>
+    <ul>
+      <li>Designed specifically for you</li>
+      <li>Produced based on approved specifications</li>
+    </ul>
+
+    <h4>4. As such:</h4>
+    <ul>
+      <li>Orders can not be canceled once production begins</li>
+      <li>Refunds are not applicable</li>
+    </ul>
+    <p>We encourage clients to review all details carefully before approval</p>
+
+    <h4>5. Ready-to-Ship & Imported Items Exchange Eligibility</h4>
+    <p>We offer exchange (not refunds) for eligible items under the following conditions:
+      <ul>
+        <li>The item must be in perfect condition, exactly as delivered It must be</li>
+        <li>Unused</li>
+        <li>Uninstalled</li>
+        <li>Free from any damage or alteration</li>
+        <li>Returned with original packaging (where applicable)</li>
+      </ul>
+    </p>
+
+    <h4 style="color: red;">IMPORTANT NOTE</h4>
+    <p><ul>
+      <li>All exchange requests are subject to inspection and approval</li>
+      <li>Items that do not meet our return standards will not be accepted</li>
+    </ul></p>
+
+    <h4>6. DELIVERY & ACCEPTANCE</h4>
+    <p> <h3>We advise all clients to:</h3><ul>
+      <li>Inspect items immediately upon delivery </li>
+    </ul>
+  <ul>
+    <h3>Acceptance of delivery confirms:</h3><ul>
+      <li>Satisfaction with item condition </li>
+      <li>Accuracy of the order</li>
+  </ul>Any concerns should be reported within 24 hours.</p>
+
+
+    <h4>7.A NOTE ON QUALITY & TRUST</h4>
+    <p>Dfurnitures Interior is built on craftsmanship, trust, and attention to detail. Our policies are designed not as restrictions—but as a framework that allows us to maintain the highest standards while delivering exceptional results.</p>
+
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script>
+/* ── Supabase Configuration ── */
+const SB_URL = 'https://wwvquutrupwwziuiuucr.supabase.co';
+const SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Ind3dnF1dXRydXB3d3ppdWl1dWNyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzY5NjQzNzAsImV4cCI6MjA5MjU0MDM3MH0.ImfBqt5JOrKnrsBdjuEFWxVwLBlIUwUnvFCruXtXEGk';
+const sbClient = window.supabase.createClient(SB_URL, SB_KEY);
+
+/* ── Global State ── */
+let cart = [], wishlist = [], prods = [], pdQty = 1;
+
+try {
+  cart = JSON.parse(localStorage.getItem('pinniture_cart')) || [];
+  wishlist = JSON.parse(localStorage.getItem('pinniture_wishlist')) || [];
+} catch(e) { cart = []; wishlist = []; }
+
+/* ── Load Featured Products from Admin ── */
+async function loadFeatured() {
+  try {
+    // Fetch max 4 active products, newest first
+    const { data, error } = await sbClient
+      .from('products')
+      .select('*')
+      .eq('status', 'Active')
+      .order('created_at', { ascending: false })
+      .limit(4);
+    if (error) throw error;
+    return data || [];
+  } catch(e) {
+    console.error('Error loading products:', e);
+    return [];
+  }
+}
+
+/* ── Render Featured Grid ── */
+async function renderFeat() {
+  const g = document.getElementById('featP');
+  if (!g) return;
+  prods = await loadFeatured(); // Update global prods array
+  g.innerHTML = '';
+  if (!prods.length) {
+    g.innerHTML = '<p style="grid-column:1/-1;text-align:center;padding:40px;color:var(--text-light);">No products available yet.</p>';
+    return;
+  }
+  g.innerHTML = prods.map((p, i) => {
+    const img = (p.images && p.images.length) ? p.images[0] : 'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=800&auto=format&fit=crop&q=80';
+    const badge = p.badge ? `<span class="p-badge">${p.badge}</span>` : '';
+    return `
+    <div class="p-card" style="animation:fadeUp .5s ${i*.08}s ease both" onclick="goToProduct('${p.id}')">
+      <button class="p-wish ${wishlist.includes(p.id)?'active':''}" onclick="event.stopPropagation();toggleWish('${p.id}',this)">
+        <i class="${wishlist.includes(p.id)?'fas':'far'} fa-heart"></i>
+      </button>
+      <div class="p-img-wrap">${badge}<img src="${img}" alt="${p.name}" loading="lazy"></div>
+      <div class="p-body">
+        <div class="p-brand">Dfurniture</div>
+        <h3>${p.name}</h3>
+        <div class="p-price-row">
+          <div class="p-price">₦${(p.price||0).toLocaleString()}</div>
+          <button class="p-add" onclick="event.stopPropagation();addToCart('${p.id}')">Add to Cart</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+/* ── Go to Product Page ── */
+function goToProduct(id) {
+  window.location.href = 'product.html?id=' + id;
+}
+
+/* ── Add to Cart ── */
+function addToCart(id) {
+  const p = prods.find(x => x.id == id);
+  if (!p) return;
+  const ex = cart.find(x => x.productId == id);
+  if (ex) ex.qty++;
+  else cart.push({ productId: id, name: p.name, price: p.price, qty: 1, img: (p.images?.[0]) || '' });
+  saveCart(); toast('Added to cart');
+}
+
+/* ── Product Detail Modal ── */
+function openPD(id) {
+  const p = prods.find(x => x.id == id);
+  if (!p) return;
+  pdQty = 1;
+  const imgs = p.images || [];
+  document.getElementById('pdMainImg').src = imgs[0] || '';
+  document.getElementById('pdThumbs').innerHTML = imgs.map((s, i) =>
+    `<div class="pd-thumb ${i===0?'active':''}" onclick="switchPDImg('${s}',this)"><img src="${s}" loading="lazy"></div>`
+  ).join('');
+  
+  let html = `
+  <div class="pd-brand-tag">Dfurniture Collection</div>
+  <h2 class="pd-name">${p.name}</h2>
+  <div class="pd-price-block">
+    <div class="pd-price">₦${(p.price||0).toLocaleString()}</div>
+    <div class="pd-price-note">Nationwide shipping on all orders.</div>
+  </div>`;
+  
+  if (p.colors?.length) {
+    html += `<div class="pd-section-label">Available Colours</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px">
+      ${p.colors.map(c => `<span style="padding:4px 10px;border:1px solid #ddd;border-radius:12px;font-size:12px">${c}</span>`).join('')}
+    </div>`;
+  }
+  
+  if (p.materials?.length) {
+    html += `<div class="pd-section-label">Materials</div>
+    <div class="pd-material-row">${p.materials.map(m => `<span class="pd-material-tag">${m}</span>`).join('')}</div>`;
+  }
+
+  if (p.dimensions && (p.dimensions.width || p.dimensions.depth || p.dimensions.height)) {
+    html += `<div class="pd-section-label">Dimensions</div>
+    <div class="pd-dims-row">
+      ${p.dimensions.width  ? `<div class="pd-dim-chip"><span>W</span>${p.dimensions.width}${p.dimensions.unit||'cm'}</div>` : ''}
+      ${p.dimensions.depth  ? `<div class="pd-dim-chip"><span>D</span>${p.dimensions.depth}${p.dimensions.unit||'cm'}</div>` : ''}
+      ${p.dimensions.height ? `<div class="pd-dim-chip"><span>H</span>${p.dimensions.height}${p.dimensions.unit||'cm'}</div>` : ''}
+    </div>`;
+  }
+
+  
+  if (p.description) {
+    html += `<div class="pd-section-label">Description</div><p class="pd-desc">${p.description}</p>`;
+  }
+  
+  html += `
+  <div class="pd-qty-row">
+    <div class="pd-qty-ctrl">
+      <button onclick="changePDQty(-1)">−</button><span id="pdQtyDisplay">1</span><button onclick="changePDQty(1)">+</button>
+    </div>
+    <button class="btn btn-gold pd-cta" onclick="addToCartFromPD('${p.id}')"><i class="fas fa-shopping-bag"></i> Add to Cart</button>
+    <button class="pd-wish-btn ${wishlist.includes(p.id)?'active':''}" id="pdWishBtn" onclick="toggleWishPD('${p.id}')">
+      <i class="${wishlist.includes(p.id)?'fas':'far'} fa-heart"></i>
+    </button>
+  </div>
+  <div class="pd-features">
+    <div class="pd-feature"><i class="fas fa-truck-fast"></i> Nationwide shipping on all orders.</div>
+    <div class="pd-feature"><i class="fas fa-rotate-left"></i> Aftersales services (Lagos only)</div>
+    <div class="pd-feature"><i class="fas fa-shield-halved"></i> 2-year manufacturer's warranty</div>
+    <div class="pd-feature"><i class="fas fa-ruler-combined"></i> Custom sizing available — contact us</div>
+  </div>`;
+  
+  document.getElementById('pdInfo').innerHTML = html;
+  document.getElementById('pdOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function switchPDImg(src, el) {
+  document.getElementById('pdMainImg').src = src;
+  document.querySelectorAll('.pd-thumb').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+}
+function closePD(e) { if (e.target === document.getElementById('pdOverlay')) closePDBtn(); }
+function closePDBtn() { document.getElementById('pdOverlay').classList.remove('open'); document.body.style.overflow = ''; }
+function changePDQty(d) { pdQty = Math.max(1, pdQty + d); document.getElementById('pdQtyDisplay').textContent = pdQty; }
+function addToCartFromPD(id) { addToCart(id); closePDBtn(); }
+function toggleWishPD(id) {
+  if (wishlist.includes(id)) wishlist = wishlist.filter(x => x !== id); else wishlist.push(id);
+  saveCart(); toast('Wishlist updated');
+  const btn = document.getElementById('pdWishBtn');
+  btn.classList.toggle('active', wishlist.includes(id));
+  btn.querySelector('i').className = wishlist.includes(id) ? 'fas fa-heart' : 'far fa-heart';
+}
+function toggleWish(id, btn) {
+  if (wishlist.includes(id)) { wishlist = wishlist.filter(x => x !== id); btn.classList.remove('active'); btn.querySelector('i').className = 'far fa-heart'; }
+  else { wishlist.push(id); btn.classList.add('active'); btn.querySelector('i').className = 'fas fa-heart'; }
+  saveCart(); toast('Wishlist updated');
+}
+
+/* ── Cart Management ── */
+function openCart() { document.getElementById('cartD').classList.add('open'); switchTab('cart'); }
+function closeCart() { document.getElementById('cartD').classList.remove('open'); }
+function switchTab(t) {
+  document.querySelectorAll('.c-tab').forEach(e => e.classList.remove('active'));
+  document.querySelector(`.c-tab:nth-child(${t==='cart'?1:2})`).classList.add('active');
+  const b = document.getElementById('cartBody'); if (!b) return;
+  if (t === 'cart') {
+    b.innerHTML = cart.length ? cart.map(i => `
+      <div class="c-item">
+        <div class="c-img"><img src="${i.img||''}" alt="${i.name}"></div>
+        <div class="c-info"><h4>${i.name}</h4><div class="c-price">₦${i.price.toLocaleString()}</div>
+          <div class="qty"><button onclick="updateQty('${i.productId}',-1)">−</button><span>${i.qty}</span><button onclick="updateQty('${i.productId}',1)">+</button></div></div>
+      </div>`).join('') : '<p style="text-align:center;color:#bbb;padding:40px 0;font-size:.88rem">Your cart is empty</p>';
+  } else {
+    b.innerHTML = wishlist.length ? wishlist.map(id => {
+      const p = prods.find(x => x.id == id); return p ? `
+        <div class="c-item">
+          <div class="c-img"><img src="${p.images?.[0]||''}" alt="${p.name}"></div>
+          <div class="c-info"><h4>${p.name}</h4><div class="c-price">₦${p.price.toLocaleString()}</div>
+            <button class="p-add" style="margin-top:7px;padding:7px 0;font-size:10px;display:block;width:100%;text-align:center;border-radius:2px;cursor:pointer;background:var(--charcoal);color:#fff;letter-spacing:.5px;font-weight:600;text-transform:uppercase;border:none" onclick="addToCart('${p.id}')">Move to Cart</button></div>
+        </div>` : ''; }).join('') : '<p style="text-align:center;color:#bbb;padding:40px 0;font-size:.88rem">Your wishlist is empty</p>';
+  }
+}
+function updateQty(id, d) {
+  const i = cart.find(x => x.productId == id); if (!i) return;
+  i.qty += d; if (i.qty <= 0) cart = cart.filter(x => x.productId != id);
+  saveCart();
+}
+function saveCart() {
+  try { localStorage.setItem('pinniture_cart', JSON.stringify(cart)); localStorage.setItem('pinniture_wishlist', JSON.stringify(wishlist)); } catch(e) {}
+  updateUI();
+  const active = document.querySelector('.c-tab.active');
+  switchTab(active && active.textContent === 'Wishlist' ? 'wish' : 'cart');
+}
+function updateUI() {
+  const n = cart.reduce((a, i) => a + i.qty, 0);
+  const el = document.getElementById('cartC'), mob = document.getElementById('mobCartN'), tot = document.getElementById('cartTot');
+  if (el) el.textContent = n; if (mob) mob.textContent = n;
+  if (tot) tot.textContent = '₦' + cart.reduce((a, i) => a + (i.price * i.qty), 0).toLocaleString();
+}
+
+/* ══════════════════════════════════════
+   CONFIG
+══════════════════════════════════════ */
+const PAYSTACK_PUBLIC_KEY = 'pk_live_d6e1babe9fc99533378f7e3010747a7dd70f255f';
+const SENDGRID_RELAY = 'https://wwvquutrupwwziuiuucr.supabase.co/functions/v1/hyper-processor';
+const OWNER_EMAIL = 'efosagodwin081@gmail.com';
+let pendingOrder = null;
+
+// Init EmailJS
+(function(){ try { emailjs.init(EMAILJS_PUBLIC_KEY); } catch(e) {} })();
+
+/* ── Checkout ── */
+function openCheckout() {
+  if (!cart.length) { toast('Cart is empty'); return; }
+  closeCart();
+  const total = cart.reduce((a, i) => a + ((i.price || 0) * i.qty), 0);
+  const rows = cart.map(i =>
+    `<div style="display:flex;justify-content:space-between;align-items:center;padding:5px 0;font-size:13px;border-bottom:1px solid rgba(0,0,0,.06)">
+      <span>${i.name} × ${i.qty}</span><span>₦${((i.price||0)*i.qty).toLocaleString()}</span>
+    </div>`
+  ).join('');
+  document.getElementById('checkoutSummary').innerHTML = `
+    <div style="font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--text-light);margin-bottom:10px">Order Summary</div>
+    ${rows}
+    <div style="display:flex;justify-content:space-between;font-weight:700;font-size:14px;padding-top:9px;color:var(--charcoal)">
+      <span>Total</span><span>₦${total.toLocaleString()}</span>
+    </div>`;
+  document.getElementById('checkoutM').classList.add('open');
+}
+function closeCheckout() { document.getElementById('checkoutM').classList.remove('open'); }
+
+/* ── Paystack ── */
+function initiatePaystack() {
+  const fn    = document.getElementById('fn').value.trim();
+  const ln    = document.getElementById('ln').value.trim();
+  const em    = document.getElementById('em').value.trim();
+  const ph    = document.getElementById('ph').value.trim();
+  const a1    = document.getElementById('addr1').value.trim();
+  const city  = document.getElementById('city').value.trim();
+  const state = document.getElementById('state').value;
+  if (!fn || !em || !ph || !a1 || !city || !state) { toast('Please fill all required fields'); return; }
+  if (!/\S+@\S+\.\S+/.test(em)) { toast('Please enter a valid email address'); return; }
+  const total   = cart.reduce((a, i) => a + ((i.price || 0) * i.qty), 0);
+  const ref     = 'PC-' + Math.random().toString(36).substring(2, 8).toUpperCase() + '-' + Date.now();
+  const address = [a1, document.getElementById('addr2').value.trim(), city, state].filter(Boolean).join(', ');
+  pendingOrder  = {
+    ref, customer_name: fn + ' ' + ln, email: em, phone: ph, address,
+    items: cart.map(i => ({ productId: i.productId, name: i.name, price: i.price, qty: i.qty })),
+    total, status: 'Processing'
+  };
+  closeCheckout();
+  const handler = PaystackPop.setup({
+    key: PAYSTACK_PUBLIC_KEY, email: em, amount: total * 100, currency: 'NGN', ref,
+    firstname: fn, lastname: ln, phone: ph,
+    metadata: { custom_fields: [
+      { display_name:'Customer Name',    variable_name:'customer_name',    value: fn+' '+ln },
+      { display_name:'Delivery Address', variable_name:'delivery_address', value: address },
+      { display_name:'Order Ref',        variable_name:'order_ref',        value: ref }
+    ]},
+    callback: function(response) { onPaymentSuccess(response); },
+    onClose:  function() { toast('Payment was not completed. Your cart is saved.'); pendingOrder = null; }
+  });
+  handler.openIframe();
+}
+
+async function onPaymentSuccess(paystackResponse) {
+  if (!pendingOrder) return;
+
+  try {
+    const verifyRes = await fetch(
+      'https://wwvquutrupwwziuiuucr.supabase.co/functions/v1/verify-payment',
+      {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${SB_KEY}`
+        },
+        body: JSON.stringify({
+          reference: paystackResponse.reference,
+          order: pendingOrder
+        })
+      }
+    );
+
+    const result = await verifyRes.json();
+
+    if (!verifyRes.ok || !result.success) {
+      console.error('Verification failed:', result);
+      toast('Payment verification failed. Please contact support with ref: ' + pendingOrder.ref);
+      pendingOrder = null;
+      return;
+    }
+
+    // Verified and saved successfully
+    const order = { ...pendingOrder, paystack_ref: paystackResponse.reference, status: 'Paid' };
+    sendCustomerReceipt(order);
+    showSuccess(order.ref);
+    pendingOrder = null;
+
+  } catch (e) {
+    console.error('Verification request error:', e);
+    toast('Something went wrong verifying your payment. Please contact support with ref: ' + pendingOrder.ref);
+    pendingOrder = null;
+  }
+}
+
+function sendOrderEmail(order) {
+  try {
+    const itemsList = order.items.map(i => `• ${i.name} × ${i.qty}  →  ₦${((i.price||0)*i.qty).toLocaleString()}`).join('\n');
+    emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
+      to_email: OWNER_EMAIL, to_name: 'Dfurniture Team',
+      order_ref: order.ref, customer_name: order.customer_name,
+      customer_email: order.email, customer_phone: order.phone,
+      delivery_address: order.address, items_list: itemsList,
+      order_total: '₦' + order.total.toLocaleString(),
+      paystack_ref: order.paystack_ref || 'N/A',
+      order_date: new Date().toLocaleString('en-NG', { dateStyle:'full', timeStyle:'short' })
+    });
+  } catch(e) { console.error('EmailJS error:', e); }
+}
+async function sendCustomerReceipt(order) {
+  try {
+    const firstName = order.customer_name.split(' ')[0];
+    const year = new Date().getFullYear();
+    const orderDate = new Date().toLocaleDateString('en-NG', { day: 'numeric', month: 'long', year: 'numeric' });
+
+    let itemRows = '';
+    order.items.forEach(function(i) {
+      itemRows += '<tr>' +
+        '<td style="padding:14px 0;border-bottom:1px solid #EFE9DF;font-size:14px;color:#1A1A1A;font-family:Arial,sans-serif">' + i.name + '</td>' +
+        '<td style="padding:14px 0;border-bottom:1px solid #EFE9DF;text-align:center;font-size:14px;color:#6B6B6B;font-family:Arial,sans-serif">×' + i.qty + '</td>' +
+        '<td style="padding:14px 0;border-bottom:1px solid #EFE9DF;text-align:right;font-size:14px;color:#1A1A1A;font-family:Arial,sans-serif;font-weight:600">&#8358;' + ((i.price || 0) * i.qty).toLocaleString() + '</td>' +
+        '</tr>';
+    });
+
+    const htmlParts = [
+      '<!DOCTYPE html>',
+      '<' + 'html><' + 'head><meta charset="UTF-8">',
+      '<meta name="viewport" content="width=device-width,initial-scale=1.0">',
+      '<title>Your Dfurniture Order</title></head>',
+      '<' + 'body style="margin:0;padding:0;background:#FAF7F2;font-family:Arial,sans-serif">',
+
+      '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#FAF7F2;padding:40px 16px">',
+      '<tr><td align="center">',
+      '<table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;background:#ffffff;border-radius:10px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,.06)">',
+
+      // HEADER
+      '<tr><td style="background:#1C1C1E;padding:36px 40px;text-align:center">',
+      '<div style="font-family:Georgia,serif;font-size:26px;letter-spacing:2px;color:#ffffff;font-weight:700">DFURNITURE</div>',
+      '<div style="font-size:10px;letter-spacing:2px;color:#C4973A;margin-top:4px;text-transform:uppercase">An Interior Design Company</div>',
+      '</td></tr>',
+      '<tr><td style="height:4px;background:linear-gradient(90deg,#C4973A,#E8B94A)"></td></tr>',
+
+      // HERO MESSAGE
+      '<tr><td style="padding:40px 40px 24px">',
+      '<div style="font-family:Georgia,serif;font-size:22px;color:#1A1A1A;margin-bottom:10px">Thank you, ' + firstName + '!</div>',
+      '<div style="font-size:14px;color:#6B6B6B;line-height:1.7">Your order has been received and payment confirmed. Our team is preparing your pieces with care, and we\'ll be in touch as your order moves through delivery.</div>',
+      '</td></tr>',
+
+      // ORDER DETAILS CARD
+      '<tr><td style="padding:0 40px 24px">',
+      '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#FAF7F2;border-radius:8px;border:1px solid #EFE9DF">',
+      '<tr>',
+      '<td style="padding:18px 20px;border-bottom:1px solid #EFE9DF">',
+      '<div style="font-size:10px;letter-spacing:1px;text-transform:uppercase;color:#6B6B6B;margin-bottom:3px">Order Reference</div>',
+      '<div style="font-size:15px;font-weight:700;color:#C4973A">' + order.ref + '</div>',
+      '</td>',
+      '</tr>',
+      '<tr>',
+      '<td style="padding:18px 20px;border-bottom:1px solid #EFE9DF">',
+      '<div style="font-size:10px;letter-spacing:1px;text-transform:uppercase;color:#6B6B6B;margin-bottom:3px">Order Date</div>',
+      '<div style="font-size:14px;color:#1A1A1A">' + orderDate + '</div>',
+      '</td>',
+      '</tr>',
+      '<tr>',
+      '<td style="padding:18px 20px">',
+      '<div style="font-size:10px;letter-spacing:1px;text-transform:uppercase;color:#6B6B6B;margin-bottom:3px">Delivery Address</div>',
+      '<div style="font-size:14px;color:#1A1A1A;line-height:1.6">' + order.address + '</div>',
+      '</td>',
+      '</tr>',
+      '</table>',
+      '</td></tr>',
+
+      // ITEMS TABLE
+      '<tr><td style="padding:0 40px 8px">',
+      '<div style="font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#6B6B6B;margin-bottom:10px">Order Summary</div>',
+      '<table role="presentation" width="100%" cellpadding="0" cellspacing="0">',
+      '<tr>',
+      '<td style="padding-bottom:10px;border-bottom:2px solid #1C1C1E;font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:#1A1A1A">Item</td>',
+      '<td style="padding-bottom:10px;border-bottom:2px solid #1C1C1E;text-align:center;font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:#1A1A1A">Qty</td>',
+      '<td style="padding-bottom:10px;border-bottom:2px solid #1C1C1E;text-align:right;font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:#1A1A1A">Amount</td>',
+      '</tr>',
+      itemRows,
+      '</table>',
+      '</td></tr>',
+
+      // TOTAL
+      '<tr><td style="padding:20px 40px 36px">',
+      '<table role="presentation" width="100%" cellpadding="0" cellspacing="0">',
+      '<tr>',
+      '<td style="text-align:right;padding:14px 18px;background:#1C1C1E;border-radius:8px">',
+      '<span style="font-size:13px;color:#C4973A;letter-spacing:1px;text-transform:uppercase;margin-right:16px">Total Paid</span>',
+      '<span style="font-family:Georgia,serif;font-size:22px;color:#ffffff;font-weight:700">&#8358;' + order.total.toLocaleString() + '</span>',
+      '</td>',
+      '</tr>',
+      '</table>',
+      '</td></tr>',
+
+      // FOOTER
+      '<tr><td style="padding:28px 40px;background:#FAF7F2;border-top:1px solid #EFE9DF;text-align:center">',
+      '<div style="font-family:Georgia,serif;font-size:15px;color:#1A1A1A;margin-bottom:6px">DFURNITURE</div>',
+      '<div style="font-size:12px;color:#6B6B6B;line-height:1.6;margin-bottom:14px">Lagos, Nigeria &nbsp;•&nbsp; hello@Dfurniture.ng</div>',
+      '<div style="font-size:11px;color:#9A9A9A">&copy; ' + year + ' Dfurniture. All rights reserved.</div>',
+      '</td></tr>',
+
+      '</table>',
+      '</td></tr>',
+      '</table>',
+
+      '</' + 'body></' + 'html>'
+    ];
+    const html = htmlParts.join('');
+
+    await fetch(SENDGRID_RELAY, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${SB_KEY}`
+      },
+      body: JSON.stringify({
+        to:      order.email,
+        toName:  order.customer_name,
+        subject: `Your Dfurniture Order is Confirmed — ${order.ref}`,
+        html
+      })
+    });
+  } catch(e) {
+    console.error('Receipt email error:', e);
+  }
+}
+
+function showSuccess(ref) {
+  document.getElementById('refId').textContent = ref;
+  document.getElementById('successM').classList.add('open');
+  cart = []; saveCart();
+}
+function closeSuccess() { document.getElementById('successM').classList.remove('open'); }
+function toast(msg) { const t = document.getElementById('toast'); if (!t) return; t.textContent = msg; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 3000); }
+
+/* ── Init Helpers ── */
+function openMobNav() { document.getElementById('mobNav').classList.add('open'); document.body.style.overflow = 'hidden'; }
+function closeMobNav() { document.getElementById('mobNav').classList.remove('open'); document.body.style.overflow = ''; }
+function toggleMobCats() { const c = document.getElementById('mobCats'), b = document.getElementById('mobExpand'); const o = c.classList.toggle('open'); b.classList.toggle('open', o); }
+function renderWhy() {
+  const g = document.getElementById('whyTrack'); if (!g) return;
+  const cards = [{icon:'fa-truck-fast',title:'Nationwide Delivery',text:'White-glove service included with every premium order.'},{icon:'fa-rotate-left',title:'2-Year Warranty',text:'Every custom piece backed by our manufacturer\'s guarantee.'},{icon:'fa-palette',title:'Custom Design Options',text:'Modify dimensions, fabrics, and finishes to your exact vision.'},{icon:'fa-shield-halved',title:'Quality Assured',text:'Every piece passes a rigorous quality inspection before dispatch.'},{icon:'fa-headset',title:'Dedicated Support',text:'Our design consultants are always a call or message away.'}];
+  const html = cards.map(c => `<div class="why-card"><i class="fas ${c.icon} why-icon"></i><h3>${c.title}</h3><p>${c.text}</p></div>`).join('');
+  g.innerHTML = html + html;
+}
+function renderTestimonials() {
+  const t = document.getElementById('testTrack'); if (!t) return;
+  const d = [{t:"Exquisite quality! Delivery was seamless.",n:"Sarah M.",l:"Lagos"},{t:"Best investment for our office. Ergonomics unmatched.",n:"David O.",l:"Abuja"},{t:"Custom sizing saved our awkward space. Highly recommended!",n:"Emeka K.",l:"Port Harcourt"},{t:"From consultation to installation — pure luxury.",n:"Amara T.",l:"Ibadan"},{t:"The bar stools are stunning. Our restaurant looks incredible.",n:"Chioma B.",l:"Lagos"},{t:"Outdoor furniture held up perfectly through the rainy season.",n:"Tunde F.",l:"Ogun State"}];
+  t.innerHTML = [...d,...d].map(x => `<div class="test-card"><div class="test-text">"${x.t}"</div><div class="test-user"><div class="avatar">${x.n[0]}</div><div><div class="test-name">${x.n}</div><div class="test-loc">${x.l}</div></div></div></div>`).join('');
+}
+function renderVids() {
+  const g = document.getElementById('vidGrid'); if (!g) return;
+  let v; try { v = JSON.parse(localStorage.getItem('Dfurniture_videos')) || [{slot:1,id:'dQw4w9WgXcQ'}]; } catch(e) { v = [{slot:1,id:'dQw4w9WgXcQ'}]; }
+  const m = v.find(x => x.slot === 1) || v[0];
+  g.innerHTML = `<iframe src="https://www.youtube.com/embed/RhcToWS_s5c"  allowfullscreen loading="lazy"></iframe>`;
+}
+function initAnim() {
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.style.opacity = '1'; e.target.style.transform = 'translateY(0)'; obs.unobserve(e.target); } });
+  }, { threshold: .1, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.anim').forEach(el => { el.style.opacity = '0'; el.style.transform = 'translateY(22px)'; el.style.transition = 'all .65s ease'; obs.observe(el); });
+}
+
+async function init() {
+  await renderFeat();
+  renderWhy(); renderTestimonials(); renderVids(); updateUI(); initAnim();
+  try { if (!localStorage.getItem('Dfurniture_videos')) localStorage.setItem('Dfurniture_videos', JSON.stringify([{slot:1,id:'dQw4w9WgXcQ'}])); } catch(e) {}
+}
+window.addEventListener('scroll', () => { document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 50); }, {passive:true});
+document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', init) : init();
+
+/* ── Bottom Panels ── */
+function openPanel(type) {
+  document.getElementById('bpOverlay').classList.add('open');
+  document.getElementById(type + 'Panel').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closePanel() {
+  document.querySelectorAll('.bottom-panel').forEach(p => p.classList.remove('open'));
+  document.getElementById('bpOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+</script>
+
+</body>
+</html>

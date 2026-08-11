@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>DFURNITURE — About Us</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@400;500;600;700&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+:root{--cream:#FAF7F2;--charcoal:#1C1C1E;--terracotta:#C9704A;--sage:#8FAF85;--sand:#E8DCC8;--text:#1A1A1A;--text-light:#6B6B6B;--white:#FFFFFF;--gold:#C4973A;--border:#E2D9CC;--shadow:0 8px 30px rgba(0,0,0,.08);--trans:all .3s cubic-bezier(.25,.46,.45,.94);--font-head:'Playfair Display',serif;--font-body:'DM Sans',sans-serif;--font-price:'Cormorant Garamond',serif}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);color:var(--text);background:var(--cream);line-height:1.6;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+ul{list-style:none}
+img,svg{display:block;max-width:100%}
+button{cursor:pointer;border:none;background:none;font:inherit}
+.container{max-width:1400px;margin:0 auto;padding:0 24px}
+.btn{padding:12px 28px;border-radius:30px;font-weight:600;transition:var(--trans);display:inline-flex;align-items:center;gap:8px;font-size:14px}
+.btn-gold{background:var(--gold);color:#fff}.btn-gold:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(196,151,58,.4)}
+.btn-outline{border:2px solid var(--charcoal);color:var(--charcoal)}.btn-outline:hover{background:var(--charcoal);color:#fff}
+.btn-white{background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.5);color:#fff;backdrop-filter:blur(4px)}.btn-white:hover{background:rgba(255,255,255,.35)}
+
+/* ── NAV (copied from interior-design page) ── */
+nav{position:fixed;top:0;width:100%;z-index:998;padding:14px 0;transition:var(--trans);background:transparent;}
+nav.scrolled{background:rgba(250,247,242,.98);backdrop-filter:blur(10px);box-shadow:0 2px 20px rgba(0,0,0,.05)}
+.nav-c{display:flex;align-items:center;justify-content:space-between;max-width:1400px;margin:0 auto;padding:0 24px}
+.logo{display:flex;align-items:center;gap:0px}
+.logo img{width:3em}
+.brand{display:flex;flex-direction:column;line-height:1.1}
+.brand-name{font-family:var(--font-head);font-size:28px;font-weight:700;letter-spacing:1.5px;color:#000}
+.brand-sub{font-size:10px;letter-spacing:1.5px;color:#000}
+.nav-links{display:flex;gap:28px;align-items:center}
+.nav-links a{font-size:14px;font-weight:500;position:relative;transition:var(--trans); color: #000;}
+.nav-links a:hover{color:var(--gold)}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:2px;background:var(--gold);transition:var(--trans)}
+.nav-links a:hover::after{width:100%}
+
+
+
+.nav-right{display:flex;align-items:center;gap:20px}
+.cart-btn{position:relative;width:24px;height:24px;display:grid;place-items:center;color:#fff}
+.cart-count{position:absolute;top:-8px;right:-8px;background:var(--gold);color:#fff;width:18px;height:18px;border-radius:50%;font-size:11px;display:grid;place-items:center;font-weight:700}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:8px}
+.hamburger span{width:24px;height:2px;background:#000;transition:var(--trans);display:block}
+
+/* ── MOBILE NAV ── */
+.mob-nav{display:none;position:fixed;top:0;left:0;right:0;bottom:0;z-index:999}
+.mob-nav.open{display:block;}
+.mob-nav-bg{position:absolute;inset:0;background:rgba(0,0,0,.4)}
+.mob-nav-panel{position:absolute;top:0;left:0;bottom:0;width:72%;max-width:290px;background:var(--cream);display:flex;flex-direction:column;box-shadow:6px 0 24px rgba(0,0,0,.12);animation:slideIn .28s ease}
+@keyframes slideIn{from{transform:translateX(-100%)}to{transform:translateX(0)}}
+.mob-header{display:flex;align-items:center;justify-content:space-between;padding:14px 14px 12px;border-bottom:1px solid var(--border);background:#fff}
+.mob-header .brand-name{color:var(--text);font-size:15px;font-family:var(--font-head)}
+.mob-header .brand-sub{color:var(--text-light);font-size:9px;letter-spacing:1.2px}
+.mob-x{width:28px;height:28px;border-radius:50%;background:var(--sand);display:grid;place-items:center;cursor:pointer;font-size:12px;color:var(--text);transition:var(--trans);flex-shrink:0;border:none}
+.mob-x:hover{background:var(--charcoal);color:#fff}
+.mob-list{flex:1;overflow-y:auto;padding:4px 0}
+.mob-row{border-bottom:1px solid var(--border)}
+.mob-row > a{display:flex;align-items:center;gap:11px;padding:13px 16px;font-size:14px;font-weight:500;color:var(--text);transition:background .2s}
+.mob-row > a:hover{background:rgba(196,151,58,.07);color:var(--gold)}
+.mob-row > a .ni{width:15px;text-align:center;font-size:12px;color:var(--gold);flex-shrink:0}
+.mob-shop-row{display:flex;align-items:stretch;border-bottom:1px solid var(--border)}
+.mob-shop-row > a{flex:1;display:flex;align-items:center;gap:11px;padding:13px 16px;font-size:14px;font-weight:500;color:var(--text);transition:background .2s}
+.mob-shop-row > a:hover{background:rgba(196,151,58,.07);color:var(--gold)}
+.mob-shop-row > a .ni{width:15px;text-align:center;font-size:12px;color:var(--gold);flex-shrink:0}
+.mob-expand{width:42px;display:grid;place-items:center;border-left:1px solid var(--border);cursor:pointer;color:var(--text-light);transition:background .2s;background:transparent;border-top:none;border-right:none;border-bottom:none}
+.mob-expand:hover{background:rgba(196,151,58,.07);color:var(--gold)}
+.mob-expand i{font-size:11px;transition:transform .22s ease}
+.mob-expand.open i{transform:rotate(45deg);color:var(--gold)}
+.mob-cats{display:none;background:#fff;border-bottom:1px solid var(--border)}
+.mob-cats.open{display:block}
+.mob-cat-group{padding:9px 16px 2px}
+.mob-cat-group:last-child{padding-bottom:10px}
+.mob-cat-label{font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);margin-bottom:3px}
+.mob-cat-link{display:block;padding:7px 10px;border-radius:5px;font-size:12.5px;color:var(--text);transition:all .18s}
+.mob-cat-link:hover{background:rgba(196,151,58,.08);color:var(--gold);padding-left:14px}
+.mob-footer{padding:12px 14px;border-top:1px solid var(--border)}
+.mob-cart-cta{display:flex;align-items:center;justify-content:space-between;background:var(--charcoal);color:#fff;padding:11px 15px;border-radius:8px;cursor:pointer;transition:background .2s;border:none;width:100%}
+.mob-cart-cta:hover{background:var(--gold)}
+.mob-cart-cta-label{font-size:13px;font-weight:600;display:flex;align-items:center;gap:8px}
+.mob-cart-badge{background:var(--gold);color:#fff;padding:1px 9px;border-radius:20px;font-size:12px;font-weight:700}
+.mob-cart-cta:hover .mob-cart-badge{background:rgba(255,255,255,.25)}
+
+@media(max-width:900px){
+ .nav-links{display:none!important}
+ .hamburger{display:flex;}
+
+}
+
+/* OUR STORY */
+.story-sec{padding:100px 0;margin-top:3em}
+.story-inner{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center;max-width:1400px;margin:0 auto;padding:0 24px}
+.story-text .label{font-size:12px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+.story-text h2{font-family:var(--font-head);font-size:clamp(1.8rem,3.5vw,2.8rem);line-height:1.25;margin-bottom:24px}
+.story-text h2 span{color:var(--gold)}
+.story-text p{color:var(--text-light);line-height:1.8;margin-bottom:16px;font-size:1rem}
+.story-text .timeline{display:flex;gap:32px;margin-top:32px;padding-top:28px;border-top:1px solid var(--border)}
+.t-item{text-align:center}
+.t-year{font-family:var(--font-head);font-size:1.2rem;font-weight:700;color:var(--gold)}
+.t-label{font-size:12px;color:var(--text-light);margin-top:4px}
+.story-img{position:relative}
+.story-img img{width:100%;height:580px;object-fit:cover;border-radius:20px;display:block}
+.story-img::before{content:'';position:absolute;top:-16px;right:-16px;width:100%;height:100%;border:2px solid var(--gold);border-radius:20px;z-index:-1}
+.story-img .img-badge{position:absolute;bottom:28px;left:-24px;background:#fff;padding:18px 22px;border-radius:12px;box-shadow:0 8px 32px rgba(0,0,0,.12)}
+.img-badge .badge-num{font-family:var(--font-head);font-size:2rem;font-weight:700;color:var(--gold);line-height:1}
+.img-badge .badge-txt{font-size:12px;color:var(--text-light);margin-top:4px}
+
+/* ─── WHAT WE STAND FOR ─── */
+.standfor-sec{padding:100px 0;background:#f0ede8}
+.standfor-inner{max-width:1200px;margin:0 auto;padding:0 48px}
+.standfor-heading{margin-bottom:56px}
+.standfor-heading h2{font-family:var(--font-head);font-size:clamp(2rem,4vw,3rem);font-weight:700;color:var(--text);line-height:1.2}
+.standfor-heading h2 em{font-style:italic;color:var(--gold);font-weight:600}
+.standfor-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.sf-card{background:#e8e4de;border-left:3px solid var(--gold);padding:36px 36px 36px 32px;border-radius:0 8px 8px 0;transition:var(--trans);position:relative}
+.sf-card:hover{background:#e2ddd6;transform:translateX(4px)}
+.sf-card h3{font-family:var(--font-head);font-size:1.15rem;font-weight:700;color:var(--text);margin-bottom:14px;line-height:1.3}
+.sf-card p{font-size:.92rem;color:var(--text-light);line-height:1.8}
+
+/* OUR VALUE */
+.values-sec{background:var(--charcoal);color:#fff;padding:100px 0}
+.values-inner{max-width:1400px;margin:0 auto;padding:0 24px}
+.values-head{text-align:center;margin-bottom:60px}
+.values-head .label{font-size:12px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+.values-head h2{font-family:var(--font-head);font-size:clamp(2rem,4vw,3rem)}
+.values-head p{color:rgba(255,255,255,.65);margin-top:10px;font-size:.98rem}
+.values-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:2px;background:rgba(255,255,255,.08);border-radius:16px;overflow:hidden}
+.val-card{padding:40px 32px;background:var(--charcoal);transition:var(--trans);position:relative;overflow:hidden}
+.val-card::before{content:'';position:absolute;inset:0;background:var(--gold);opacity:0;transition:var(--trans)}
+.val-card:hover::before{opacity:.06}
+.val-card:hover{transform:translateY(-4px)}
+.val-icon{width:52px;height:52px;background:rgba(196,151,58,.15);border-radius:12px;display:grid;place-items:center;font-size:1.4rem;margin-bottom:20px;color:var(--gold);transition:var(--trans)}
+.val-card:hover .val-icon{background:var(--gold);color:#fff}
+.val-card h3{font-family:var(--font-head);font-size:1.15rem;margin-bottom:10px;color:#fff}
+.val-card p{font-size:.9rem;color:rgba(255,255,255,.65);line-height:1.7}
+
+/* CTA STRIP */
+.cta-strip{background:#0B8F2A;padding:70px 24px;text-align:center;color:#fff;position:relative;overflow:hidden}
+.cta-strip::before{content:'';position:absolute;width:400px;height:400px;background:rgba(255,255,255,.06);border-radius:50%;top:-150px;right:-80px}
+.cta-strip::after{content:'';position:absolute;width:300px;height:300px;background:rgba(255,255,255,.06);border-radius:50%;bottom:-120px;left:-60px}
+.cta-strip h2{font-family:var(--font-head);font-size:2rem;position:relative;z-index:1}
+.cta-strip p{margin:10px 0 24px;opacity:.9;position:relative;z-index:1}
+.cta-strip .btn{position:relative;z-index:1}
+
+/* FOOTER */
+footer{background:var(--charcoal);color:#fff;padding:60px 24px 20px;border-top:4px solid var(--gold)}
+.ft-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:40px;margin-bottom:40px}
+.ft-col h4{margin-bottom:16px;font-size:1rem}
+.ft-col a{display:block;margin-bottom:8px;font-size:.9rem;opacity:.7;transition:var(--trans)}
+.ft-col a:hover{opacity:1;color:var(--gold);padding-left:4px}
+.ft-social{display:flex;gap:16px;margin-top:16px}
+.ft-social a{opacity:.7;transition:var(--trans)}.ft-social a:hover{opacity:1;color:var(--gold)}
+
+/* ANIMATIONS */
+.anim{opacity:0;transform:translateY(30px);transition:all .8s ease}
+.anim.visible{opacity:1;transform:translateY(0)}
+
+/* TOAST */
+.toast{position:fixed;top:20px;right:20px;background:#fff;padding:14px 20px;border-radius:10px;box-shadow:var(--shadow);z-index:3000;transform:translateX(120%);transition:var(--trans)}
+.toast.show{transform:translateX(0)}
+
+@media(max-width:900px){
+ .story-inner{grid-template-columns:1fr;gap:40px}
+ .story-img{order:-1}
+ .story-img img{height:360px}
+ .story-img::before{display:none}
+ .story-img .img-badge{left:16px;bottom:16px}
+ .story-text .timeline{gap:16px}
+ .standfor-grid{grid-template-columns:1fr}
+ .standfor-inner{padding:0 24px}
+}
+@media(max-width:600px){
+ .values-grid{grid-template-columns:1fr}
+}
+
+/* ── BOTTOM PANELS ── */
+.bp-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:2010;opacity:0;visibility:hidden;transition:all .3s ease}
+.bp-overlay.open{opacity:1;visibility:visible}
+.bottom-panel{position:fixed;bottom:0;left:0;right:0;z-index:2011;background:#fff;border-radius:18px 18px 0 0;max-height:82vh;display:flex;flex-direction:column;transform:translateY(100%);transition:transform .38s cubic-bezier(.25,.46,.45,.94);box-shadow:0 -8px 40px rgba(0,0,0,.18)}
+.bottom-panel.open{transform:translateY(0)}
+.bp-header{display:flex;align-items:center;justify-content:space-between;padding:20px 24px 16px;border-bottom:1px solid var(--border);flex-shrink:0}
+.bp-header h3{font-family:var(--font-head);font-size:1.25rem;color:var(--text)}
+.bp-close{width:32px;height:32px;border-radius:50%;background:var(--sand);display:grid;place-items:center;cursor:pointer;font-size:13px;color:var(--text);transition:var(--trans);border:none;flex-shrink:0}
+.bp-close:hover{background:var(--charcoal);color:#fff}
+.bp-body{padding:22px 24px 40px;overflow-y:auto;line-height:1.75;color:var(--text-light);font-size:.9rem}
+.bp-body h4{font-size:.92rem;font-weight:700;color:var(--text);margin:18px 0 6px}
+.bp-body h4:first-of-type{margin-top:0}
+.bp-body p{margin-bottom:6px}
+.bp-body ul{margin:6px 0 10px 18px;list-style:disc}
+.bp-body ul li{margin-bottom:4px}
+.bp-updated{font-size:.78rem;color:var(--gold);font-weight:600;margin-bottom:16px}
+@media(min-width:768px){.bottom-panel{left:50%;right:auto;width:100%;max-width:680px;transform:translateX(-50%) translateY(100%);border-radius:18px 18px 0 0}.bottom-panel.open{transform:translateX(-50%) translateY(0)}}
+</style>
+</head>
+<body>
+
+<!-- NAV (from interior-design page) -->
+<nav id="nav">
+  <div class="nav-c">
+    <a href="index.html" class="logo">
+      <img src="img/Pinniture logo.png" alt="Logo">
+      <div class="brand"><span class="brand-name">DFURNITURE</span><span class="brand-sub">An interior design company</span></div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li class="dropdown">
+        <a href="shop.html">Shop</a>
+      </li>
+      <li><a href="interior-design.html">Interior Design</a></li>
+      <li><a href="index.html#projs">Projects</a></li>
+      <li><a href="about.html" style="color:var(--gold)">About</a></li>
+    </ul>
+    <div class="nav-right">
+      <button class="hamburger" onclick="openMobNav()"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<!-- MOBILE NAV -->
+<div class="mob-nav" id="mobNav">
+  <div class="mob-nav-bg" onclick="closeMobNav()"></div>
+  <div class="mob-nav-panel">
+    <div class="mob-header">
+      <a href="index.html" class="logo" style="gap:7px" onclick="closeMobNav()">
+        <img src="img/Pinniture logo.png" alt="Logo" style="width:1.9em">
+        <div class="brand">
+          <span class="brand-name" style="color:var(--text);font-size:23px; letter-spacing: 0.1em">DFURNITURE</span>
+          <span class="brand-sub" style="color:var(--text-light)">An interior design company</span>
+        </div>
+      </a>
+      <button class="mob-x" onclick="closeMobNav()"><i class="fas fa-xmark"></i></button>
+    </div>
+    <div class="mob-list">
+      <div class="mob-row"><a href="index.html" onclick="closeMobNav()"><i class="fas fa-house ni"></i>Home</a></div>
+      
+      <div class="mob-row"><a href="interior-design.html" onclick="closeMobNav()"><i class="fas fa-palette ni"></i>Interior Design</a></div>
+      <div class="mob-row"><a href="index.html#projs" onclick="closeMobNav()"><i class="fas fa-images ni"></i>Projects</a></div>
+      <div class="mob-row"><a href="about.html" onclick="closeMobNav()" style="color:var(--gold)"><i class="fas fa-circle-info ni"></i>About</a></div>
+    </div>
+    <div class="mob-footer">
+      <button class="mob-cart-cta" onclick="closeMobNav();openCart()">
+        <span class="mob-cart-cta-label"><i class="fas fa-shopping-bag"></i>View Cart</span>
+        <span class="mob-cart-badge" id="mobCartN">0</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- OUR STORY -->
+<section class="story-sec">
+ <div class="story-inner">
+  <div class="story-text anim">
+   <div class="label">Who We Are</div>
+   <h2>Our <span>Story</span></h2>
+   <p>We founded Dfurniture with a simple, non-negotiable belief: that African homes and offices deserve furniture that is as thoughtfully designed and precisely built as anything produced anywhere in the world."
+
+Dfurniture was born from a frustration with compromise. The furniture available in our markets was either too expensive for what it offered, too fragile for how we actually live, or too generic to reflect the sophistication of contemporary African citure and taste.
+
+We built a different model. By establishing production hubs in major Nigerian cities, we cut the distance between craftsman and client, between idea and execution. Our designers work closely with our makers. Our makers work closely with our clients. Nothing is outsourced to indifference.
+
+The result is a furniture and interiors brand that delivers genuine quality at a price that respects you and spaces that tell the story of who you are.</p>
+  </div>
+  <div class="story-img anim" style="animation-delay:.2s">
+   <img src="img/About.jpeg" alt="Our founder">
+   <div class="img-badge">
+    <div class="badge-num">7+</div>
+    <div class="badge-txt">Years of Excellence</div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- WHAT WE STAND FOR -->
+<section class="standfor-sec">
+ <div class="standfor-inner">
+  <div class="standfor-heading anim">
+   <h2>What We <em>Stand For</em></h2>
+  </div>
+  <div class="standfor-grid">
+   <div class="sf-card anim">
+    <h3>Precision Over Speed</h3>
+    <p>We will never rush a piece out of production at the expense of quality. Every Dfurniture product is measured, tested, and finished to a standard we would put in our own homes. Lead times are honest, and delivery is exact.</p>
+   </div>
+   <div class="sf-card anim" style="transition-delay:.1s">
+    <h3>Local First</h3>
+    <p>Our materials are sourced locally wherever quality allows. Our craftsmen are Nigerian. Our hubs are embedded in the communities we serve. We believe in building an economy of excellence within our own borders.</p>
+   </div>
+   <div class="sf-card anim" style="transition-delay:.15s">
+    <h3>Design That Endures</h3>
+    <p>Trends fade. We design for permanence — furniture and spaces that feel timeless in five years the way they feel current today. Our aesthetic sits at the intersection of contemporary minimalism and the warmth of African material culture.</p>
+   </div>
+   <div class="sf-card anim" style="transition-delay:.2s">
+    <h3>Honest Partnership</h3>
+    <p>Every client relationship is a collaboration. We listen more than we speak. We sketch before we build. We revise until it's right. The goal is not to impose our taste — it is to realize your vision with our expertise.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- OUR VALUE -->
+<section class="values-sec">
+ <div class="values-inner">
+  <div class="values-head anim">
+   <div class="label">What Drives Us</div>
+   <h2>Our Values</h2>
+   <p>The principles that shape every decision we make and every piece we build</p>
+  </div>
+  <div class="values-grid anim">
+   <div class="val-card">
+    <div class="val-icon"><i class="fas fa-tree"></i></div>
+    <h3>Solid Craftsmanship</h3>
+    <p>Every joint, finish, and detail is held to uncompromising standards. We hand-finish each piece with the precision of an artisan and the soul of an artist.</p>
+   </div>
+   <div class="val-card">
+    <div class="val-icon"><i class="fas fa-leaf"></i></div>
+    <h3>Sustainability</h3>
+    <p>We use 100% FSC-certified timber and low-VOC eco finishes, ensuring that our beautiful work does not come at the expense of the planet.</p>
+   </div>
+   <div class="val-card">
+    <div class="val-icon"><i class="fas fa-handshake"></i></div>
+    <h3>Community</h3>
+    <p>We are proud to support local artisans and maintain fair-trade partnerships, investing in the communities that give our work its authentic character.</p>
+   </div>
+   <div class="val-card">
+    <div class="val-icon"><i class="fas fa-palette"></i></div>
+    <h3>Design Integrity</h3>
+    <p>Form and function are never in conflict here. Every design decision serves both the beauty of the space and the practical life lived within it.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-strip">
+ <h2>Ready to Elevate Your Space?</h2>
+ <p>Partner with us for your next residential or commercial project.</p>
+ <a href="interior-design.html#cta" class="btn btn-gold">Start a Consultation <i class="fas fa-arrow-right"></i></a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+ <div class="container ft-grid">
+  <div>
+   <a href="index.html" class="logo" style="color:#fff;margin-bottom:16px">
+    <img src="img/Pinniture logo.png" alt="Logo">
+    <div class="brand"><span class="brand-name" style="color:#fff">DFURNITURE</span><span class="brand-sub" style="color:rgba(255,255,255,.6)">An interior design company</span></div>
+   </a>
+   <p style="opacity:.7;font-size:.9rem;margin-top:16px">Elevating everyday living through timeless design & masterful craftsmanship.</p>
+  </div>
+  <div class="ft-col"><h4>Quick Links</h4><ul><li><a href="index.html">Home</a></li><li><a href="shop.html">Shop</a></li><li><a href="interior-design.html">Interior Design</a></li><li><a href="about.html">About</a></li></ul>
+    <a href="#" onclick="event.preventDefault();openPanel('terms')">Terms & Conditions</a>
+   <a href="#" onclick="event.preventDefault();openPanel('refund')">Refund Policy</a>
+  </div>
+  
+  <div class="ft-col"><h4>Services</h4><ul><li><a href="#">Custom Fabrication</a></li><li><a href="#">Space Planning</a></li><li><a href="#">Corporate Supply</a></li><li><a href="#">Interior Styling</a></li></ul></div>
+  <div class="ft-col"><h4>Contact</h4><p style="opacity:.7;font-size:.9rem">hello@Dfurniture.ng <br>design@Dfurniture.ng<br>+234 911 6660 120<br>Lagos, Nigeria</p>
+   <div class="ft-social"><a href="https://instagram.com/Dfurniture"><i class="fab fa-instagram"></i></a>
+<a href="https://tiktok.com/@Dfurniture"><i class="fab fa-tiktok"></i></a>
+<a href="https://x.com/Dfurniture"><i class="fa-brands fa-x-twitter"></i></a></div>
+  </div>
+ </div>
+ <div style="text-align:center;opacity:.5;font-size:.8rem;border-top:1px solid #333;padding-top:20px">© 2026 Dfurniture. All rights reserved.</div>
+</footer>
+
+<!-- BOTTOM PANELS -->
+<div class="bp-overlay" id="bpOverlay" onclick="closePanel()"></div>
+
+<div class="bottom-panel" id="termsPanel">
+  <div class="bp-header">
+    <h3>Terms &amp; Conditions</h3>
+    <button class="bp-close" onclick="closePanel()"><i class="fas fa-xmark"></i></button>
+  </div>
+  <div class="bp-body">
+    <p class="bp-updated">Last updated: April 2026</p>
+
+    <h4>1. Acceptance of Terms</h4>
+    <p>By accessing or placing an order on the Dfurniture website, you agree to be bound by these Terms & Conditions. If you do not agree, please do not use our services.</p>
+
+    <h4>2. Products & Pricing</h4>
+    <p>All prices are displayed in Nigerian Naira (₦) and are subject to change without notice. We reserve the right to cancel any order placed at an incorrect price due to a typographical error.</p>
+
+    <h4>3. Orders & Payment</h4>
+    <p>Orders are confirmed only upon successful payment. We accept bank transfers and online card payments via our secure checkout. Dfurniture reserves the right to refuse or cancel any order at our discretion.</p>
+
+    <h4>4. Delivery</h4>
+    <p>We deliver nationwide across Nigeria. Delivery timelines vary by location and product availability. Standard delivery takes 5–14 business days. Custom orders may take 4–8 weeks depending on specifications.</p>
+
+    <h4>5. Custom Orders</h4>
+    <p>Custom or bespoke orders require a 50% deposit upfront and are non-refundable once production has commenced. The balance is due before delivery.</p>
+
+    <h4>6. Intellectual Property</h4>
+    <p>All content on this website — including images, text, and designs — is the property of Dfurniture and may not be reproduced without written permission.</p>
+
+    <h4>7. Limitation of Liability</h4>
+    <p>Dfurniture is not liable for any indirect or consequential loss arising from the use of our products or website beyond the original purchase value of the item in question.</p>
+
+    <h4>8. Governing Law</h4>
+    <p>These terms are governed by the laws of the Federal Republic of Nigeria. Any disputes shall be resolved under Nigerian jurisdiction.</p>
+
+    <h4>9. Contact</h4>
+    <p>For any questions regarding these terms, please contact us at <strong>hello@Dfurniture.com</strong> or call <strong>+234 800 PINN</strong>.</p>
+  </div>
+</div>
+
+<div class="bottom-panel" id="refundPanel">
+  <div class="bp-header">
+    <h3>Refund Policy</h3>
+    <button class="bp-close" onclick="closePanel()"><i class="fas fa-xmark"></i></button>
+  </div>
+  <div class="bp-body">
+    <p class="bp-updated">Last updated: April 2026</p>
+
+    <h4>1. Return Window</h4>
+    <p>We offer a <strong>30-day return window</strong> from the date of delivery for eligible items. Items must be in their original, unused condition with all packaging intact.</p>
+
+    <h4>2. Eligible Items</h4>
+    <p>Standard catalogue items are eligible for return. Items must show no signs of use, assembly, or damage caused after delivery. Dfurniture reserves the right to assess the condition of returned items before processing any refund.</p>
+
+    <h4>3. Non-Refundable Items</h4>
+    <ul>
+      <li>Custom or bespoke orders made to your specifications</li>
+      <li>Items damaged due to improper use or self-assembly errors</li>
+      <li>Items returned without original packaging</li>
+      <li>Clearance or final sale items</li>
+    </ul>
+
+    <h4>4. How to Initiate a Return</h4>
+    <p>Contact us at <strong>hello@Dfurniture.com</strong> within 30 days of delivery with your order reference number and reason for return. Our team will respond within 2 business days with return instructions.</p>
+
+    <h4>5. Return Shipping</h4>
+    <p>Customers are responsible for the cost of return shipping unless the return is due to a defect or an error on our part, in which case Dfurniture will arrange and cover the collection.</p>
+
+    <h4>6. Refund Processing</h4>
+    <p>Once we receive and inspect the returned item, refunds are processed within <strong>7–10 business days</strong> to the original payment method. You will receive an email confirmation when the refund is issued.</p>
+
+    <h4>7. Damaged or Defective Items</h4>
+    <p>If your item arrives damaged or defective, please photograph it immediately and contact us within <strong>48 hours</strong> of delivery. We will arrange a replacement or full refund at no cost to you.</p>
+
+    <h4>8. Exchanges</h4>
+    <p>We do not offer direct exchanges at this time. Please return the original item and place a new order for the desired product.</p>
+
+    <h4>9. Contact</h4>
+    <p>For all refund enquiries, reach us at <strong>hello@Dfurniture.com</strong> or <strong>+234 800 PINN</strong>. We're here to help.</p>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ── Nav scroll ── */
+window.addEventListener('scroll',()=>{
+  document.getElementById('nav').classList.toggle('scrolled',window.scrollY>50);
+},{passive:true});
+
+/* ── Mobile nav ── */
+function openMobNav(){document.getElementById('mobNav').classList.add('open');document.body.style.overflow='hidden'}
+function closeMobNav(){document.getElementById('mobNav').classList.remove('open');document.body.style.overflow=''}
+function toggleMobCats(){
+  const c=document.getElementById('mobCats'),b=document.getElementById('mobExpand');
+  const o=c.classList.toggle('open');b.classList.toggle('open',o);
+}
+
+/* ── Cart (stub — links to shop) ── */
+function openCart(){window.location.href='shop.html'}
+
+/* ── Cart count from localStorage ── */
+try{
+  const cart=JSON.parse(localStorage.getItem('pinniture_cart'))||[];
+  const n=cart.reduce((a,i)=>a+i.qty,0);
+  const el=document.getElementById('cartC'),mob=document.getElementById('mobCartN');
+  if(el)el.textContent=n;if(mob)mob.textContent=n;
+}catch(e){}
+
+function toast(m){
+ const t=document.getElementById('toast');
+ t.textContent=m;t.classList.add('show');
+ setTimeout(()=>t.classList.remove('show'),3000);
+}
+const observer=new IntersectionObserver(function(entries){
+ entries.forEach(function(entry){
+  if(entry.isIntersecting){
+   entry.target.classList.add('visible');
+   observer.unobserve(entry.target);
+  }
+ });
+},{threshold:.1,rootMargin:'0px 0px -50px 0px'});
+document.querySelectorAll('.anim').forEach(el=>observer.observe(el));
+
+/* ── Bottom Panels ── */
+function openPanel(type) {
+  document.getElementById('bpOverlay').classList.add('open');
+  document.getElementById(type + 'Panel').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closePanel() {
+  document.querySelectorAll('.bottom-panel').forEach(p => p.classList.remove('open'));
+  document.getElementById('bpOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+</script>
+</body>
+</html>
