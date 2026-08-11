@@ -1256,7 +1256,7 @@ function renderVids() {
   const g = document.getElementById('vidGrid'); if (!g) return;
   let v; try { v = JSON.parse(localStorage.getItem('Dfurniture_videos')) || [{slot:1,id:'dQw4w9WgXcQ'}]; } catch(e) { v = [{slot:1,id:'dQw4w9WgXcQ'}]; }
   const m = v.find(x => x.slot === 1) || v[0];
-  g.innerHTML = `<iframe src="<iframe width="315" height="576" src="https://www.youtube.com/embed/gK4DD5mkGTI" title="Smart Furniture Ideas 😍 Small Space Furniture 🛌 #165 Space Saving Ideas For Home #shorts #short" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>"  allowfullscreen loading="lazy"></iframe>`;
+  g.innerHTML = `<iframe src="https://www.youtube.com/embed/gK4DD5mkGTI" title="Smart Furniture Ideas 😍 Small Space Furniture 🛌 #165 Space Saving Ideas For Home #shorts #short" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>`;
 }
 function initAnim() {
   const obs = new IntersectionObserver(entries => {
