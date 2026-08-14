@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>KLearing Javascript</h1>
+
+    <input type="text" id="user-value">
+    <input type="button" id="submitbtn" value="submit">
+
+    <p id="display-text"></p>
+
+    <!-- type converstion -->
+     <input type="text" id="user-text">
+     <input type="button" id="user-submit" value="submit">
+
+
+     <div class="counting-box">
+        <h1 id="counter">0</h1>
+     <div class="buttons">
+        <button type="button" id="increasee">Increase</button>
+     <button type="button" id="resete">reset</button>
+     <button type="button" id="decreasee">Decrease</button>
+     </div>
+     </div>
+
+
+     <!-- for the product details -->
+      <div class="product-box">
+         <h1>Name | Price | Size</h1>
+         <h5 id="html-display"></h5>
+      </div>
+
+     <!-- math.random() generate random numbers
+      math.round()
+      math.floor() round a number down
+      math ceil() rounds up a number
+       math.trunc() strips out decimal point
+       math.max()
+       math.min()-->
+      
+
+
+
+       <script>
+         let htmldisplay = document.getElementById("html-display");
+         let products = ["Shore", " $40", " 45"];
+         
+         for (let i = 0; i < products.length; i++){
+            htmldisplay.innerHTML += products[i] 
+            
+         }
+         
+      
+         
+       </script>
+    <script src="js.js"></script>
+
+</body>
+</html>

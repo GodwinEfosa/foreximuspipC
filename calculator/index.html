@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calc — Readout</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600&display=swap');
+
+  :root{
+    --bg:#0c0e0f;
+    --panel:#16191b;
+    --panel-raised:#1d2124;
+    --trace:#3a3f42;
+    --copper:#d98a3d;
+    --copper-dim:#8a5a2c;
+    --lcd:#bff2c9;
+    --lcd-dim:#5f7d66;
+    --text:#e7e4de;
+    --text-dim:#8a8f92;
+  }
+
+  *{ box-sizing:border-box; margin:0; padding:0; }
+
+  body{
+    background:var(--bg);
+    font-family:'Inter', sans-serif;
+    padding:24px;
+  }
+
+  .unit{
+  height: 100vh;
+    width:340px;
+    background:var(--panel);
+    border-radius:18px;
+    padding:20px;
+    border:1px solid #232729;
+    box-shadow:
+      0 0 0 1px rgba(217,138,61,0.05),
+      0 30px 60px -20px rgba(0,0,0,0.6);
+    position:relative;
+  }
+
+  /* top label strip, like an instrument panel plate */
+  .plate{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:2px 4px 14px;
+  }
+  .plate .brand{
+    font-family:'Space Mono', monospace;
+    font-size:11px;
+    letter-spacing:0.14em;
+    color:var(--text-dim);
+    text-transform:uppercase;
+  }
+  .plate .dot{
+    width:6px; height:6px;
+    border-radius:50%;
+    background:var(--copper);
+    box-shadow:0 0 6px 1px rgba(217,138,61,0.6);
+  }
+
+  /* the readout / display */
+  .readout{
+    background:#0a0c0d;
+    border-radius:10px;
+    padding:22px 16px 16px;
+    margin-bottom:16px;
+    border:1px solid #202426;
+    position:relative;
+    overflow:hidden;
+  }
+  .readout::before{
+    /* faint scanline texture */
+    content:"";
+    position:absolute; inset:0;
+    background:repeating-linear-gradient(
+      to bottom,
+      rgba(191,242,201,0.025) 0px,
+      rgba(191,242,201,0.025) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+    pointer-events:none;
+  }
+  .readout .prev-op{
+    font-family:'Space Mono', monospace;
+    font-size:13px;
+    color:var(--lcd-dim);
+    min-height:16px;
+    text-align:right;
+    letter-spacing:0.03em;
+  }
+  .readout .current{
+    font-family:'Space Mono', monospace;
+    font-size:44px;
+    font-weight:700;
+    color:var(--lcd);
+    text-align:right;
+    text-shadow:0 0 12px rgba(191,242,201,0.35);
+    overflow-x:auto;
+    white-space:nowrap;
+  }
+  .readout .mode-label{
+    position:absolute;
+    top:8px; left:14px;
+    font-family:'Space Mono', monospace;
+    font-size:9px;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--lcd-dim);
+  }
+
+  /* button grid */
+  .pad{
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    gap:10px;
+  }
+
+  .key{
+    border:none;
+    border-radius:10px;
+    background:var(--panel-raised);
+    color:var(--text);
+    font-family:'Inter', sans-serif;
+    font-size:17px;
+    font-weight:500;
+    padding:16px 0;
+    cursor:pointer;
+    transition:filter 0.15s ease, transform 0.05s ease;
+  }
+  .key:hover{ filter:brightness(1.15); }
+  .key:active{ transform:scale(0.96); }
+
+  .key.op{
+    background:transparent;
+    color:var(--copper);
+    border:1px solid var(--copper-dim);
+    font-family:'Space Mono', monospace;
+    font-weight:700;
+  }
+  .key.op:hover{
+    background:rgba(217,138,61,0.08);
+  }
+
+  .key.func{
+    color:var(--text-dim);
+    background:var(--panel);
+    border:1px solid var(--trace);
+    font-family:'Space Mono', monospace;
+    font-size:14px;
+  }
+
+  .key.equals{
+    background:var(--copper);
+    color:#151515;
+    font-weight:700;
+    grid-column:span 4;
+    padding:14px 0;
+  }
+  .key.equals:hover{ filter:brightness(1.08); }
+
+  .key.zero{ grid-column:span 2; }
+
+  /* PCB trace detail: a thin line down the operator column */
+  .key.op{
+    border-left:1px solid var(--copper-dim);
+  }
+
+  /* the simple one */
+  .calculator{
+    height: 100vh;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+  }
+  .display-fields input{
+    background: transparent;
+    outline: none;
+    border: 1px solid var(--copper);
+    width: 12rem;
+    height: 3rem;
+    padding: 0 20px;
+    color: #fff;
+    font-size: 1.1rem;
+  }
+  .calculator button{
+    background-color: var(--copper);
+    border: 0;
+    color: #fff;
+    width: 7rem;
+    height: 1.5rem;
+    border-radius: 0.3rem;
+    font-size: 1rem;
+    cursor: pointer;
+  }
+  .answer-box{
+    display:flex ;
+    align-items: center;
+    color: #fff;
+    font-size: 1.5rem;
+  }
+</style>
+</head>
+<body>
+
+   <div class="unit">
+    <div class="plate">
+      <span class="brand">Calc / Readout</span>
+      <span class="dot"></span>
+    </div>
+
+    <div class="readout">
+      <span class="mode-label">deg</span>
+      <div class="prev-op" id="prevOp"></div>
+      <div class="current" id="display">0</div>
+    </div>
+
+    <div class="pad">
+      <button class="key func" data-action="clear">AC</button>
+      <button class="key func" data-action="delete">⌫</button>
+      <button class="key func" data-action="negate">+/-</button>
+      <button class="key func" data-action="percent">%</button>
+
+      <button class="key" data-value="7">7</button>
+      <button class="key" data-value="8">8</button>
+      <button class="key" data-value="9">9</button>
+      <button class="key op" data-action="divide">÷</button>
+
+      <button class="key" data-value="4">4</button>
+      <button class="key" data-value="5">5</button>
+      <button class="key" data-value="6">6</button>
+      <button class="key op" data-action="multiply">×</button>
+
+      <button class="key" data-value="1">1</button>
+      <button class="key" data-value="2">2</button>
+      <button class="key" data-value="3">3</button>
+      <button class="key op" data-action="subtract">−</button>
+
+      <button class="key zero" data-value="0">0</button>
+      <button class="key" data-value=".">.</button>
+      <button class="key op" data-action="add">+</button>
+
+      <button class="key equals" data-action="equals">=</button>
+    </div>
+  </div>
+
+
+  <div class="calculator">
+    <div class="display-fields">
+      <input type="text" placeholder="First Number">
+      <select name="" id="">
+        <option class="action" value="+">+</option>
+        <option class="action" value="-">-</option>
+        <option class="action" value="*">*</option>
+        <option class="action" value="/">/</option>
+      </select>
+      <input type="text" placeholder="Second Number">
+      <div class="answer-box">
+        <p>=</p>
+        <p id="answer"></p>
+      </div>
+    </div>
+     <button type="button" id="button">Calculate</button>
+  </div>
+
+</body>
+<script>
+  let inputs = document.querySelectorAll('input')
+  let num1 = inputs[0];
+  let num2 = inputs[1];
+  let operator = document.querySelector('select')
+  let button = document.getElementById('button')
+  let answer = document.getElementById('answer')
+ 
+ button.addEventListener('click', function(e){
+  let firstinput = Number(num1.value)
+  let Secondinput = Number(num2.value)
+  let op = operator.value
+
+  let result;
+
+  switch(op){
+    case "+": result = firstinput + Secondinput;
+    break;
+    case '-': result = firstinput - Secondinput; 
+    break;
+    case '*': result = firstinput * Secondinput;
+    break;
+    
+    case '/': 
+    if(Secondinput === 0){
+    answer.textContent = "Can't divide by zero"
+    return;
+    
+  }
+    result = firstinput / Secondinput;
+    
+    
+  }
+  answer.textContent = result;
+  
+ })
+
+
+//  for the big calculator
+    let allinputs = document.getElementById('display')
+    let buttons = document.querySelectorAll('.key')
+    let prevOp = document.getElementById('prevOp')
+
+    buttons.forEach(function(button){
+      button.addEventListener('click', function(e){
+        if(button.dataset.value !== undefined){
+          allinputs.textContent += button.dataset.value
+        }else{
+          allinputs.textContent += button.dataset.action
+        }
+       
+      })
+    })
+</script>
+</html>

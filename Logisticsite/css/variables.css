@@ -1,0 +1,43 @@
+:root {
+  /* Backgrounds */
+  --color-bg-deep: #0D0F1A;
+  --color-bg-charcoal: #0D0F1A;
+  --color-bg-elevated: #222222;
+
+  /* Accent */
+  --color-accent: #E31E24;
+  --color-accent-hover: #c9191f;
+  --color-accent-glow: rgba(227, 30, 36, 0.35);
+  --color-accent-yellow: #ffe01a;
+  --color-accent-yellow-hover: #e6c917;
+
+  /* Text */
+  --color-text-primary: #FFFFFF;
+  --color-text-secondary: #B0B3B8;
+  --color-text-muted: #B0B3B8;
+
+  /* Borders */
+  --color-border: rgba(255, 255, 255, 0.18);
+  --color-border-strong: rgba(255, 255, 255, 0.35);
+
+  /* Typography */
+  --font-family: "Inter", system-ui, -apple-system, sans-serif;
+
+  /* Layout */
+  --header-height: 72px;
+  --container-padding: clamp(1.25rem, 4vw, 3.5rem);
+  --content-max-width: 640px;
+
+  /* Transitions */
+  --transition-fast: 180ms ease;
+  --transition-base: 280ms ease;
+
+  /* Z-index layers */
+  --z-canvas: 1;
+  --z-overlay: 2;
+  --z-content: 10;
+  --z-header: 20;
+  --z-social: 15;
+  --z-loader: 30;
+  --z-mobile-nav: 40;
+}

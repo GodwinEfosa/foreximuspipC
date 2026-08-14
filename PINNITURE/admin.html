@@ -908,107 +908,7 @@ function renderSettings(c) {
       </div>
     </div>
 
-    <!-- ════════════════════════════════
-         API KEYS & WEBHOOKS  ← NEW
-    ════════════════════════════════ -->
-    <div class="panel" style="grid-column:1/-1">
-      <div class="panel-head">
-        <div>
-          <h3><i class="fas fa-key" style="color:var(--gold);margin-right:8px"></i>API Keys &amp; Webhooks</h3>
-          <p style="font-size:.76rem;color:var(--muted);margin-top:3px">Keys are saved to your browser's local storage — paste them once and your shop will use them automatically.</p>
-        </div>
-        <div style="display:flex;align-items:center;gap:8px">
-          ${ejsAllSet && psk ? `<span class="badge badge-green"><i class="fas fa-circle-check"></i> All Systems Go</span>` : `<span class="badge badge-orange"><i class="fas fa-circle-exclamation"></i> Setup Required</span>`}
-        </div>
-      </div>
-      <div class="panel-body api-section">
-
-        <!-- PAYSTACK -->
-        <div class="api-key-group">
-          <div class="api-key-group-title">
-            <i class="fas fa-credit-card" style="color:#00C3F7"></i>
-            <h4>Paystack</h4>
-            <span style="background:rgba(0,195,247,.1);color:#00C3F7;padding:2px 10px;border-radius:20px;font-size:.72rem;font-weight:700">Payment Gateway</span>
-            <div style="margin-left:auto">${paystackStatus}</div>
-          </div>
-          <div class="api-field-row">
-            <label>Public Key <span style="color:var(--muted);font-weight:400;text-transform:none;letter-spacing:0">(starts with pk_live_... or pk_test_...)</span></label>
-            <div class="api-field-wrap">
-              <input type="password" id="api_paystack" placeholder="pk_live_xxxxxxxxxxxxxxxxxxxx" value="${psk}">
-              <button class="api-toggle-vis" onclick="toggleApiVis('api_paystack',this)" title="Show/hide key"><i class="fas fa-eye"></i></button>
-              <button class="api-copy-btn" onclick="copyApiKey('api_paystack')" title="Copy key"><i class="fas fa-copy"></i></button>
-            </div>
-            <div class="api-hint">Get your key from <a href="https://dashboard.paystack.com/#/settings/developers" target="_blank">dashboard.paystack.com → Settings → API Keys</a>. Use your <strong>Live Public Key</strong> for real payments, or <strong>Test Public Key</strong> while testing.</div>
-          </div>
-          <button class="api-test-btn" onclick="testPaystackKey()"><i class="fas fa-flask"></i> Verify Key Format</button>
-        </div>
-
-        <div class="divider-label">Email Notifications</div>
-
-        <!-- EMAILJS -->
-        <div class="api-key-group">
-          <div class="api-key-group-title">
-            <i class="fas fa-envelope-open-text" style="color:#f59e0b"></i>
-            <h4>EmailJS</h4>
-            <span style="background:rgba(245,158,11,.1);color:var(--warn);padding:2px 10px;border-radius:20px;font-size:.72rem;font-weight:700">Order Alerts</span>
-            <div style="margin-left:auto">${ejsStatus}</div>
-          </div>
-          <p style="font-size:.78rem;color:var(--muted);margin-bottom:14px;line-height:1.6">EmailJS sends you an instant email alert every time a customer completes payment. Free tier = 200 emails/month. <a href="https://www.emailjs.com" target="_blank" style="color:var(--gold)">Sign up at emailjs.com</a></p>
-
-          <div class="api-field-row">
-            <label>Service ID</label>
-            <div class="api-field-wrap">
-              <input type="password" id="api_ejs_service" placeholder="service_xxxxxxx" value="${ejs}">
-              <button class="api-toggle-vis" onclick="toggleApiVis('api_ejs_service',this)" title="Show/hide"><i class="fas fa-eye"></i></button>
-              <button class="api-copy-btn" onclick="copyApiKey('api_ejs_service')" title="Copy"><i class="fas fa-copy"></i></button>
-            </div>
-            <div class="api-hint">Found in EmailJS Dashboard → <strong>Email Services</strong> → click your connected service</div>
-          </div>
-
-          <div class="api-field-row">
-            <label>Template ID</label>
-            <div class="api-field-wrap">
-              <input type="password" id="api_ejs_template" placeholder="template_xxxxxxx" value="${ejt}">
-              <button class="api-toggle-vis" onclick="toggleApiVis('api_ejs_template',this)" title="Show/hide"><i class="fas fa-eye"></i></button>
-              <button class="api-copy-btn" onclick="copyApiKey('api_ejs_template')" title="Copy"><i class="fas fa-copy"></i></button>
-            </div>
-            <div class="api-hint">Found in EmailJS Dashboard → <strong>Email Templates</strong> → click your template</div>
-          </div>
-
-          <div class="api-field-row" style="margin-bottom:0">
-            <label>Public Key</label>
-            <div class="api-field-wrap">
-              <input type="password" id="api_ejs_pubkey" placeholder="xxxxxxxxxxxxxxxxxxxx" value="${ejp}">
-              <button class="api-toggle-vis" onclick="toggleApiVis('api_ejs_pubkey',this)" title="Show/hide"><i class="fas fa-eye"></i></button>
-              <button class="api-copy-btn" onclick="copyApiKey('api_ejs_pubkey')" title="Copy"><i class="fas fa-copy"></i></button>
-            </div>
-            <div class="api-hint">Found in EmailJS Dashboard → <strong>Account → General</strong> → Public Key</div>
-          </div>
-        </div>
-
-        <!-- SAVE ALL KEYS -->
-        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:16px;background:rgba(196,151,58,.05);border-radius:10px;border:1px dashed rgba(196,151,58,.2)">
-          <div>
-            <div style="font-weight:700;margin-bottom:3px">Ready to save?</div>
-            <div style="font-size:.78rem;color:var(--muted)">Keys are stored locally in your browser. Paste them in shop.html's CONFIG section to activate on your live site.</div>
-          </div>
-          <button class="api-save-btn" onclick="saveAllApiKeys()"><i class="fas fa-floppy-disk"></i> Save All Keys</button>
-        </div>
-
-        <!-- SHOP.HTML SYNC INSTRUCTIONS -->
-        <div style="margin-top:16px;background:var(--card2);border-radius:10px;border:1px solid var(--border);overflow:hidden">
-          <div style="padding:13px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:8px;font-size:.82rem;font-weight:700">
-            <i class="fas fa-code" style="color:var(--gold)"></i> How to apply keys to your shop.html
-          </div>
-          <div style="padding:16px;font-size:.78rem;color:var(--muted);line-height:1.8">
-            Open <strong style="color:var(--text)">shop.html</strong> and find the <strong style="color:var(--gold)">CONFIG</strong> section near the top of the &lt;script&gt; block, then replace the placeholder values:
-            <pre id="shopCodePreview" style="background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:14px;margin-top:10px;font-size:.75rem;overflow-x:auto;color:var(--accent);line-height:1.9;white-space:pre-wrap;word-break:break-all;"></pre>
-            <button style="display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:7px 14px;background:rgba(196,151,58,.12);color:var(--gold);border:1px solid rgba(196,151,58,.25);border-radius:6px;font-size:.78rem;font-weight:600;cursor:pointer" onclick="copyShopCode()"><i class="fas fa-copy"></i> Copy Code Snippet</button>
-          </div>
-        </div>
-
-      </div>
-    </div>
+   
 
     <!-- SECURITY -->
     <div class="panel">
@@ -1033,8 +933,7 @@ function renderSettings(c) {
 
   </div>`;
 
-  // Render live code preview
-  updateShopCodePreview();
+  
 }
 
 /* ══════════════════════════════════════

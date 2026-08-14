@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- math.random() generate random numbers
+      math.round()
+      math.floor() round a number down
+      math ceil() rounds up a number
+       math.trunc() strips out decimal point
+       math.max()
+       math.min()-->
+
+       <h1>math</h1>
+       <h2 id="html-text">0</h2>
+       <button type="button" id="round-up">Round Up</button>
+       <button type="button" id="round-down">Round down</button>
+       <button type="button" id="random-btn">Random Number</button>
+
+       <!-- the promo application -->
+        <section class="apply-promo">
+            <div class="promo-card">
+                <div class="top-part">
+                    <div class="img">
+                    <img src="gamepad.png" alt="Product-img">
+                    <h2>Gaming Pad</h2>
+                    <h5>Total:100000</h5>
+                </div>
+                <div class="text-area">
+                    <h1>Enter promo code <span>"BlueGrid20"</span></h1>
+                    <div class="input-area">
+                        <input type="text" id="user-input" placeholder="Enter promo code">
+                    <button type="button" id="btn">Apply now</button>
+                    </div>
+                    <h2 id="message"></h2>
+                    <h5>Total:100000</h5>
+                    <h3 id="new-price">New Total: <span id="amount-number">100000</span></h3>
+                </div>
+                </div>
+            </div>
+            
+        </section>
+
+        <section class="Sign-up">
+            <div class="signup-page">
+
+                <div class="signup">
+                <div class="each-input">
+                    <label for="name">User-Name</label>
+                <input type="text" id="user-name" placeholder="User-Name">
+                <p id="username-message" style="color: red;"></p>
+                </div>
+                <div class="each-input">
+                    <label for="Email">Email</label>
+                <input type="email" id="user-email" placeholder="Email">
+                <p id="email_message" style="color: red;"></p>
+                </div>
+                <div class="each-input">
+                    <label for="Pass">Password</label>
+                <input type="password" id="user-pass" placeholder="Password">
+                <p id="password_message" style="color: red;"></p>
+                </div>
+                
+                <button type="submit" id="signup-btn">Submit</button>
+            </div>
+            </div>
+
+            <div class="signin-page">
+
+                <div class="signin">
+                <div class="each-input">
+                    <label for="Name">User Name</label>
+                <input type="text" id="signin-name" placeholder="User Name">
+                <p id="signin_message" style="color: red;"></p>
+                </div>
+                <div class="each-input">
+                    <label for="Pass">Password</label>
+                <input type="password" id="signin-pass" placeholder="Password">
+                <p id="signin_pass_message" style="color: red;"></p>
+                </div>
+                <button type="submit" id="signin-submitbtn">Submit</button>
+            </div>
+            </div>
+        </section>
+    <script>
+        // let random = Math.random()*7
+        //  console.log(random)
+
+        // let smallnumber = Math.floor(Math.random()*7)
+        //  console.log(smallnumber)
+
+        //  let ceil = Math.ceil(random)
+        //  console.log(ceil)
+
+
+        //  real lie senario
+        let upbtn = document.getElementById('round-up')
+        let downbtn = document.getElementById('round-down')
+        let htmltext = document.getElementById('html-text')
+        let ranbtn = document.getElementById("random-btn")
+        let text  =0;
+        console.log(text)
+         htmltext.textContent = text
+         console.log(text)
+        upbtn.onclick = function(){
+            htmltext.textContent  = Math.ceil(text)
+        }
+        downbtn.onclick = function(){
+            htmltext.textContent  = Math.floor(text)
+        }
+        ranbtn.onclick = function(){
+            
+          let  randomN = Math.random() * 7
+            text += randomN
+              htmltext.textContent = text;
+            console.log(text)
+        }
+
+
+    //    for the promo
+    let submitbtn = document.getElementById('btn')
+    let inputfeild = document.getElementById('user-input')
+    let message = document.getElementById('message')
+    let newprice = document.getElementById('new-price')
+    let amountnumber = document.getElementById('amount-number')
+
+    //  total = 100000;
+
+    // submitbtn.onclick = function (){
+    //     if(inputfeild.value.trim() == "BlueGrid20"){
+    //         message.textContent = 'Promo code has been applied successfuly 🎉'
+    //         let discountprice = total * 0.8;
+    //         amountnumber.textContent = discountprice
+    //     }else{
+    //         message.textContent = 'Invalid code sorry 😔'
+    //         amountnumber.textContent = total
+    //     }
+        
+    // }
+
+
+
+    // switch statment
+    // switch(condition{cases})
+    let promocode = "abcd";
+    
+    submitbtn.onclick = function (){
+        
+        switch(inputfeild.value){
+        case promocode: console.log('Plheufheu')
+        break;
+        default: console.log('not working')
+    }
+    }
+
+
+
+    // this is for the login page
+    let subbtn = document.getElementById('signup-btn');
+    let username = document.getElementById('user-name');
+    let email_field = document.getElementById('user-email')
+    let password_feild = document.getElementById('user-pass')
+    let username_message = document.getElementById('username-message')
+    let email_message = document.getElementById('email_message')
+    let password_message = document.getElementById('password_message')
+    let signin_username = document.getElementById('signin-name')
+    let signin_message = document.getElementById('signin_message')
+    let signin_pass_message = document.getElementById('signin_pass_message')
+    let signin_pass = document.getElementById('signin-pass')
+    let signinbtn = document.getElementById('signin-submitbtn')
+    
+    
+    subbtn.onclick = function(){
+       
+        switch(true){
+            case username == "" || username.value.length < 3 :
+                username_message.textContent = "user name can not be empty and must be more than three chareters"
+        break;
+        case email_field.value == "" || email_field.value.length < 3 || !email_field.value.endsWith("@gmail.com"):
+            email_message.textContent = "Invalid Email" 
+        
+        break; 
+        case password_feild.value == "" || password_feild.value.length < 3 :
+            password_message.textContent = "Email can not be empty and must be more than three chareters"
+            break; 
+            default : alert ("Login successful")
+        }
+        
+    }
+
+    // for the login section
+    signinbtn.onclick = function(){
+        switch(true){
+            case signin_username.value.trim() !== "Efosa" :
+                signin_message.textContent = "Invalid Username"
+                break; 
+                case signin_pass.value !== "Efosapass" :
+                   signin_pass_message.textContent = "Invalid Password" 
+                   break;
+                   default: alert("Login Successful")
+
+        }
+    }
+    </script>
+</body>
+</html>

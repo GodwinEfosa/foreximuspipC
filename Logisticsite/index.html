@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="SONIC LOGISTICS — Premium freight and logistics solutions built for speed, reliability, and global reach."
+    />
+    <title>SONIC LOGISTICS | Premium Freight & Logistics</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="css/variables.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/hero.css" />
+    <link rel="stylesheet" href="css/sections.css" />
+  </head>
+  <body>
+    <!-- ================================================================
+         SECTION 1: HERO
+         ================================================================ -->
+    <section id="hero-scroll" class="hero-scroll-container" aria-label="Hero">
+      <div class="hero-pin">
+        <!-- Canvas frame sequence background -->
+        <canvas id="hero-canvas" class="hero-canvas" aria-hidden="true"></canvas>
+        <div class="hero-overlay" aria-hidden="true"></div>
+
+        <!-- Loading screen (hidden once all frames preload) -->
+        <div id="hero-loader" class="hero-loader" role="status" aria-live="polite">
+          <div class="hero-loader-spinner"></div>
+          <p class="hero-loader-text">Loading experience</p>
+          <p id="hero-loader-progress" class="hero-loader-progress">0%</p>
+        </div>
+
+        <!-- Header -->
+        <header class="hero-header">
+          <a href="/" class="hero-logo">SONIC LOGISTICS</a>
+
+          <nav class="hero-nav" aria-label="Primary navigation">
+            <a href="#about" class="hero-nav-link">Home</a>
+            <a href="#services" class="hero-nav-link">Services</a>
+            <a href="Track.html" class="hero-nav-link">Track</a>
+            <a href="#quote" class="hero-nav-link"></a>
+            <a href="#blog" class="hero-nav-link">Blog</a>
+            <a href="#testimonials" class="hero-nav-link">Signup/Login</a>
+          </nav>
+
+          <a href="#quote" class="hero-header-cta">Get a Quote</a>
+
+          <!-- Social icons (top right) -->
+          <aside class="hero-social" aria-label="Social media">
+            <a
+              href="https://instagram.com"
+              class="hero-social-link"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Instagram"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"
+                />
+              </svg>
+            </a>
+            <a
+              href="https://youtube.com"
+              class="hero-social-link"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="YouTube"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.016 3.016 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"
+                />
+              </svg>
+            </a>
+            <a
+              href="https://twitter.com"
+              class="hero-social-link"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="X (Twitter)"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"
+                />
+              </svg>
+            </a>
+          </aside>
+
+          <button
+            id="hero-menu-toggle"
+            class="hero-menu-toggle"
+            type="button"
+            aria-label="Open menu"
+            aria-expanded="false"
+            aria-controls="hero-mobile-nav"
+          >
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </header>
+
+        <!-- Mobile nav overlay -->
+        <nav id="hero-mobile-nav" class="hero-mobile-nav" aria-label="Mobile navigation">
+          <button id="hero-mobile-nav-close" class="hero-mobile-nav-close" type="button" aria-label="Close menu">
+            <span></span>
+            <span></span>
+          </button>
+          <a href="#about" class="hero-mobile-nav-link">About</a>
+          <a href="#services" class="hero-mobile-nav-link">Services</a>
+          <a href="#features" class="hero-mobile-nav-link">Features</a>
+          <a href="#quote" class="hero-mobile-nav-link">Quote</a>
+          <a href="#blog" class="hero-mobile-nav-link">Blog</a>
+          <a href="#testimonials" class="hero-mobile-nav-link">Testimonials</a>
+          <a href="#quote" class="hero-mobile-nav-cta">Get a Quote</a>
+        </nav>
+
+        <!-- Left content block -->
+        <div class="hero-content">
+          <p class="hero-eyebrow animate-on-scroll">
+            Global freight operations trusted by industry leaders since 2004
+          </p>
+          <h1 class="hero-headline animate-on-scroll">
+            Deliver Faster with<br />
+            <span class="hero-headline-accent">SONIC LOGISTICS</span>
+          </h1>
+          <p class="hero-description">
+            From truckload shipping to warehouse distribution, we're committed to safety, speed, and reliability — delivering the best for every partner we serve.
+          </p>
+          <a href="#services" class="hero-cta animate-on-scroll">Explore Our Fleet</a>
+        </div>
+
+        <!-- Tracking code input -->
+        <div class="hero-tracking animate-on-scroll">
+          <p class="hero-tracking-label">Track Your Shipment</p>
+          <div class="hero-tracking-input-group">
+            <input
+              type="text"
+              id="tracking-input"
+              class="hero-tracking-input"
+              placeholder="Enter tracking number"
+            />
+            <button id="tracking-button" class="hero-tracking-button">
+              Track Shipment
+            </button>
+          </div>
+        </div>
+
+        <!-- Stats bar -->
+        <div class="hero-stats">
+          <div class="hero-stat animate-on-scroll">
+            <span class="hero-stat-value" data-target="85" data-suffix="+">0</span>
+            <span class="hero-stat-label">Cities served worldwide</span>
+          </div>
+          <div class="hero-stat animate-on-scroll">
+            <span class="hero-stat-value" data-target="3200" data-suffix="">0</span>
+            <span class="hero-stat-label">Active enterprise clients</span>
+          </div>
+          <div class="hero-stat animate-on-scroll">
+            <span class="hero-stat-value" data-target="48" data-suffix="k">0</span>
+            <span class="hero-stat-label">Deliveries completed weekly</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="how-it-works" class="section section-how-it-works" aria-label="How It Works">
+      <div class="section-inner">
+        <h2 class="section-heading animate-on-scroll">Simple. Fast. Reliable.</h2>
+        <p class="section-subheading animate-on-scroll">Four easy steps to get your shipment where it needs to go.</p>
+        <div class="how-it-works-timeline">
+          <!-- Step 1: Request Quote -->
+          <div class="how-it-works-step animate-on-scroll" data-step="1">
+            <div class="how-it-works-step-header">
+              <div class="how-it-works-step-icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm4 18H6V4h7v5h5v11zM12 16l-4-2v-2l4 2 4-2v2l-4 2zm1-9V3.5L17.5 8H13z"/>
+                </svg>
+              </div>
+              <span class="how-it-works-step-number">01</span>
+            </div>
+            <h3 class="how-it-works-step-title">Request Quote</h3>
+            <p class="how-it-works-step-text">Get a fast, accurate quote in minutes with our easy-to-use form.</p>
+          </div>
+
+          <!-- Step 2: Pickup -->
+          <div class="how-it-works-step animate-on-scroll" data-step="2">
+            <div class="how-it-works-step-header">
+              <div class="how-it-works-step-icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M20 8h-3V4H3c-1.1 0-2 .9-2 2v11h2c0 1.66 1.34 3 3 3s3-1.34 3-3h6c0 1.66 1.34 3 3 3s3-1.34 3-3h2v-5l-3-4zM6 18c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1zm13.5-8.5L21.46 12H17V9.5h2.5zm-1.5 9c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1z"/>
+                </svg>
+              </div>
+              <span class="how-it-works-step-number">02</span>
+            </div>
+            <h3 class="how-it-works-step-title">Pickup</h3>
+            <p class="how-it-works-step-text">We come directly to your location to pick up your shipment on schedule.</p>
+          </div>
+
+          <!-- Step 3: Transit Tracking -->
+          <div class="how-it-works-step animate-on-scroll" data-step="3">
+            <div class="how-it-works-step-header">
+              <div class="how-it-works-step-icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                </svg>
+              </div>
+              <span class="how-it-works-step-number">03</span>
+            </div>
+            <h3 class="how-it-works-step-title">Transit Tracking</h3>
+            <p class="how-it-works-step-text">Track your shipment in real-time from pickup to delivery.</p>
+          </div>
+
+          <!-- Step 4: Delivery -->
+          <div class="how-it-works-step animate-on-scroll" data-step="4">
+            <div class="how-it-works-step-header">
+              <div class="how-it-works-step-icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                </svg>
+              </div>
+              <span class="how-it-works-step-number">04</span>
+            </div>
+            <h3 class="how-it-works-step-title">Delivery</h3>
+            <p class="how-it-works-step-text">Get your goods delivered safely and on time, every time.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SECTION 3: ABOUT
+         ================================================================ -->
+    <section id="about" class="section section-about" aria-label="About Sonic Logistics">
+      <div class="section-container about-grid">
+        <div class="about-copy">
+          <p class="about-eyebrow animate-on-scroll">Who We Are</p>
+          <h2 class="about-heading animate-on-scroll">Two decades of moving freight that can't afford to be late.</h2>
+          <p class="about-text animate-on-scroll">
+            SONIC LOGISTICS started with three trucks and a promise: freight moves on schedule, no exceptions.
+            Today we run a nationwide network of carriers, warehouses, and dispatch hubs — but the promise hasn't changed.
+          </p>
+          <p class="about-text animate-on-scroll">
+            Every shipment is tracked from pickup to delivery, every driver is vetted and insured, and every client
+            gets a dedicated point of contact who knows their freight by name, not by ticket number.
+          </p>
+          <a href="#quote" class="about-cta animate-on-scroll">Get a quote for your next shipment →</a>
+        </div>
+        <div class="about-panel animate-on-scroll">
+          <div class="about-panel-item">
+            <span class="about-panel-value">2004</span>
+            <span class="about-panel-label">Founded, and still owner-operated</span>
+          </div>
+          <div class="about-panel-item">
+            <span class="about-panel-value">85+</span>
+            <span class="about-panel-label">Cities on our regular routes</span>
+          </div>
+          <div class="about-panel-item">
+            <span class="about-panel-value">99.2%</span>
+            <span class="about-panel-label">On-time delivery rate, last 12 months</span>
+          </div>
+          <div class="about-panel-item">
+            <span class="about-panel-value">24/7</span>
+            <span class="about-panel-label">Live dispatch and support</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SECTION 4: SERVICES
+         ================================================================ -->
+    <section id="services" class="section section-services" aria-label="Services">
+      <div class="section-container">
+        <h2 class="section-heading animate-on-scroll">What We Move, and How</h2>
+        <p class="section-subheading animate-on-scroll">Six ways to get your freight from A to B — pick what fits, or let us build a custom lane.</p>
+        <div class="services-grid">
+          <div class="service-card animate-on-scroll">
+            <span class="service-card-badge">Most Booked</span>
+            <div class="service-card-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 8h-3V4H3c-1.1 0-2 .9-2 2v11h2c0 1.66 1.34 3 3 3s3-1.34 3-3h6c0 1.66 1.34 3 3 3s3-1.34 3-3h2v-5l-3-4zM6 18c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1zm13.5-8.5L21.46 12H17V9.5h2.5zm-1.5 9c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1z"/></svg>
+            </div>
+            <h3 class="service-card-title">Truckload Shipping</h3>
+            <p class="service-card-text">Full and partial truckload freight across our nationwide carrier network, with dedicated lanes for repeat routes.</p>
+          </div>
+          <div class="service-card animate-on-scroll">
+            <div class="service-card-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h18v4H3zm2 6h14v12H5zm4 3v6m6-6v6"/></svg>
+            </div>
+            <h3 class="service-card-title">Warehousing & Distribution</h3>
+            <p class="service-card-text">Climate-controlled storage and pick-pack-ship fulfillment from hubs positioned near major freight corridors.</p>
+          </div>
+          <div class="service-card animate-on-scroll">
+            <div class="service-card-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.5v-9L12 2 2 7.5v9L12 22l10-5.5zM12 4.3l7.5 4.1L12 12.5 4.5 8.4 12 4.3z"/></svg>
+            </div>
+            <h3 class="service-card-title">Air Freight</h3>
+            <p class="service-card-text">Time-critical cargo moved through priority air lanes when ground transit isn't fast enough.</p>
+          </div>
+          <div class="service-card animate-on-scroll">
+            <div class="service-card-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 21c1.5-1.5 3-1.5 4.5 0 1.5 1.5 3 1.5 4.5 0 1.5-1.5 3-1.5 4.5 0 1.5 1.5 3 1.5 4.5 0M4 17l1-9h14l1 9M9 8V4h6v4"/></svg>
+            </div>
+            <h3 class="service-card-title">Ocean Freight</h3>
+            <p class="service-card-text">FCL and LCL container shipping with customs brokerage handled end-to-end on your behalf.</p>
+          </div>
+          <div class="service-card animate-on-scroll">
+            <div class="service-card-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l1.5 4.5H18l-3.75 2.75L15.5 14 12 11.25 8.5 14l1.25-4.75L6 6.5h4.5z"/></svg>
+            </div>
+            <h3 class="service-card-title">Last-Mile Delivery</h3>
+            <p class="service-card-text">The final stretch handled with the same tracking and care as the first — straight to your customer's door.</p>
+          </div>
+          <div class="service-card animate-on-scroll">
+            <div class="service-card-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+            </div>
+            <h3 class="service-card-title">Cold Chain Logistics</h3>
+            <p class="service-card-text">Temperature-monitored transport for perishables and pharma, logged and reported at every checkpoint.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SECTION 5: FEATURES (Why Choose Us)
+         ================================================================ -->
+    <section id="features" class="section section-features" aria-label="Why Choose Sonic Logistics">
+      <div class="section-container">
+        <h2 class="section-heading animate-on-scroll">Why Shippers Stay With Us</h2>
+        <p class="section-subheading animate-on-scroll">The details that matter once your freight leaves the dock.</p>
+        <div class="features-grid">
+          <div class="feature-item animate-on-scroll">
+            <div class="feature-item-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+            </div>
+            <h3 class="feature-item-title">Live GPS Tracking</h3>
+            <p class="feature-item-text">Every load pinged in real time, visible from your dashboard or a shared link.</p>
+          </div>
+          <div class="feature-item animate-on-scroll">
+            <div class="feature-item-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg>
+            </div>
+            <h3 class="feature-item-title">Fully Insured Cargo</h3>
+            <p class="feature-item-text">Every shipment covered end-to-end, with claims processed in days, not months.</p>
+          </div>
+          <div class="feature-item animate-on-scroll">
+            <div class="feature-item-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+            </div>
+            <h3 class="feature-item-title">24/7 Dispatch</h3>
+            <p class="feature-item-text">A live person answers, day or night — no ticket queues, no bots.</p>
+          </div>
+          <div class="feature-item animate-on-scroll">
+            <div class="feature-item-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+            </div>
+            <h3 class="feature-item-title">On-Time Guarantee</h3>
+            <p class="feature-item-text">Miss the window, and the load ships free. That's how confident we are.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SECTION 6: QUOTE
+         ================================================================ -->
+    <section id="quote" class="section section-quote" aria-label="Request a Quote">
+      <div class="section-container quote-grid">
+        <div class="quote-info animate-on-scroll">
+          <h2 class="quote-info-heading">Get a Quote in Under 24 Hours</h2>
+          <p class="quote-info-text">
+            Tell us what you're shipping and where it's headed. A dispatcher reviews every request personally —
+            no automated pricing, no surprise fees.
+          </p>
+          <div class="quote-contact-list">
+            <div class="quote-contact-item">
+              <span class="quote-contact-icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24 11.36 11.36 0 003.57.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1 11.36 11.36 0 00.57 3.57 1 1 0 01-.25 1.02z"/></svg>
+              </span>
+              <div>
+                <span class="quote-contact-label">Call Dispatch</span>
+                <span class="quote-contact-value">+1 (800) 555-0142</span>
+              </div>
+            </div>
+            <div class="quote-contact-item">
+              <span class="quote-contact-icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+              </span>
+              <div>
+                <span class="quote-contact-label">Email</span>
+                <span class="quote-contact-value">quotes@soniclogistics.com</span>
+              </div>
+            </div>
+            <div class="quote-contact-item">
+              <span class="quote-contact-icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+              </span>
+              <div>
+                <span class="quote-contact-label">Headquarters</span>
+                <span class="quote-contact-value">Terminal 4, Freight District</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <form class="quote-form animate-on-scroll" id="quote-form">
+          <div class="quote-form-row">
+            <div class="quote-form-field">
+              <label class="quote-form-label" for="qf-name">Full Name</label>
+              <input class="quote-form-input" type="text" id="qf-name" name="name" placeholder="Jane Doe" required />
+            </div>
+            <div class="quote-form-field">
+              <label class="quote-form-label" for="qf-company">Company</label>
+              <input class="quote-form-input" type="text" id="qf-company" name="company" placeholder="Acme Inc." />
+            </div>
+          </div>
+          <div class="quote-form-row">
+            <div class="quote-form-field">
+              <label class="quote-form-label" for="qf-email">Email</label>
+              <input class="quote-form-input" type="email" id="qf-email" name="email" placeholder="jane@company.com" required />
+            </div>
+            <div class="quote-form-field">
+              <label class="quote-form-label" for="qf-phone">Phone</label>
+              <input class="quote-form-input" type="tel" id="qf-phone" name="phone" placeholder="+1 (___) ___-____" />
+            </div>
+          </div>
+          <div class="quote-form-row">
+            <div class="quote-form-field">
+              <label class="quote-form-label" for="qf-origin">Origin</label>
+              <input class="quote-form-input" type="text" id="qf-origin" name="origin" placeholder="City, State" required />
+            </div>
+            <div class="quote-form-field">
+              <label class="quote-form-label" for="qf-destination">Destination</label>
+              <input class="quote-form-input" type="text" id="qf-destination" name="destination" placeholder="City, State" required />
+            </div>
+          </div>
+          <div class="quote-form-field">
+            <label class="quote-form-label" for="qf-service">Service Needed</label>
+            <select class="quote-form-select" id="qf-service" name="service">
+              <option value="truckload">Truckload Shipping</option>
+              <option value="warehousing">Warehousing & Distribution</option>
+              <option value="air">Air Freight</option>
+              <option value="ocean">Ocean Freight</option>
+              <option value="last-mile">Last-Mile Delivery</option>
+              <option value="cold-chain">Cold Chain Logistics</option>
+            </select>
+          </div>
+          <div class="quote-form-field">
+            <label class="quote-form-label" for="qf-message">Shipment Details</label>
+            <textarea class="quote-form-textarea" id="qf-message" name="message" placeholder="Weight, dimensions, pickup date, anything else we should know..."></textarea>
+          </div>
+          <button type="submit" class="quote-form-submit">Request Quote</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SECTION 7: BLOG
+         ================================================================ -->
+    <section id="blog" class="section section-blog" aria-label="Blog">
+      <div class="section-container">
+        <h2 class="section-heading animate-on-scroll">From the Dispatch Desk</h2>
+        <p class="section-subheading animate-on-scroll">Notes on freight, routes, and the industry from our own team.</p>
+        <div class="blog-grid">
+          <a href="#" class="blog-card animate-on-scroll">
+            <div class="blog-card-media"><span class="blog-card-category">Guide</span></div>
+            <div class="blog-card-body">
+              <p class="blog-card-date">June 18, 2026</p>
+              <h3 class="blog-card-title">Choosing Between LTL and Full Truckload</h3>
+              <p class="blog-card-excerpt">A practical breakdown of when partial loads save money and when they cost you time.</p>
+              <span class="blog-card-link">Read more →</span>
+            </div>
+          </a>
+          <a href="#" class="blog-card animate-on-scroll">
+            <div class="blog-card-media"><span class="blog-card-category">Industry</span></div>
+            <div class="blog-card-body">
+              <p class="blog-card-date">June 5, 2026</p>
+              <h3 class="blog-card-title">What Real-Time Tracking Actually Changes</h3>
+              <p class="blog-card-excerpt">Beyond the map dot — how live visibility reshapes dispatch decisions.</p>
+              <span class="blog-card-link">Read more →</span>
+            </div>
+          </a>
+          <a href="#" class="blog-card animate-on-scroll">
+            <div class="blog-card-media"><span class="blog-card-category">Cold Chain</span></div>
+            <div class="blog-card-body">
+              <p class="blog-card-date">May 22, 2026</p>
+              <h3 class="blog-card-title">Keeping Perishables in Range, Mile After Mile</h3>
+              <p class="blog-card-excerpt">Inside the monitoring setup that keeps cold chain shipments compliant.</p>
+              <span class="blog-card-link">Read more →</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SECTION 8: TESTIMONIALS
+         ================================================================ -->
+    <section id="testimonials" class="section section-testimonials" aria-label="Testimonials">
+      <div class="section-container">
+        <h2 class="section-heading animate-on-scroll">Trusted By Shippers Who Can't Miss a Window</h2>
+        <p class="section-subheading animate-on-scroll">A few words from the people who move freight with us every week.</p>
+        <div class="testimonials-grid">
+          <div class="testimonial-card animate-on-scroll">
+            <p class="testimonial-quote">"Sonic has run our regional lane for three years without a single missed pickup. That reliability is rare."</p>
+            <div class="testimonial-author">
+              <span class="testimonial-avatar">R</span>
+              <div>
+                <p class="testimonial-author-name">Ronke A.</p>
+                <p class="testimonial-author-role">Operations Lead, Meridian Retail</p>
+              </div>
+            </div>
+          </div>
+          <div class="testimonial-card animate-on-scroll">
+            <p class="testimonial-quote">"The live tracking link alone saved us dozens of 'where's my shipment' calls a month. Customers see it themselves now."</p>
+            <div class="testimonial-author">
+              <span class="testimonial-avatar">D</span>
+              <div>
+                <p class="testimonial-author-name">David O.</p>
+                <p class="testimonial-author-role">Founder, Coastline Goods</p>
+              </div>
+            </div>
+          </div>
+          <div class="testimonial-card animate-on-scroll">
+            <p class="testimonial-quote">"Cold chain compliance used to be our biggest headache. Sonic's monitoring reports handle the paperwork for us."</p>
+            <div class="testimonial-author">
+              <span class="testimonial-avatar">C</span>
+              <div>
+                <p class="testimonial-author-name">Chidi N.</p>
+                <p class="testimonial-author-role">Supply Chain Manager, Freshline Foods</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         FOOTER
+         ================================================================ -->
+    <footer class="site-footer">
+      <div class="footer-grid">
+        <div class="first-sideof-footer">
+          <div class="footer-brand">
+          <p class="footer-brand-logo">SONIC LOGISTICS</p>
+          <p class="footer-brand-text">Premium freight and logistics solutions built for speed, reliability, and global reach — moving freight since 2004.</p>
+          <div class="footer-social">
+            <a href="https://instagram.com" class="footer-social-link" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+            </a>
+            <a href="https://youtube.com" class="footer-social-link" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.016 3.016 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+            </a>
+            <a href="https://twitter.com" class="footer-social-link" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <p class="footer-col-title">Company</p>
+          <div class="footer-col-list">
+            <a href="#about" class="footer-col-link">About</a>
+            <a href="#services" class="footer-col-link">Services</a>
+            <a href="#testimonials" class="footer-col-link">Testimonials</a>
+            <a href="#blog" class="footer-col-link">Blog</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <p class="footer-col-title">Services</p>
+          <div class="footer-col-list">
+            <a href="#services" class="footer-col-link">Truckload Shipping</a>
+            <a href="#services" class="footer-col-link">Warehousing</a>
+            <a href="#services" class="footer-col-link">Air Freight</a>
+            <a href="#services" class="footer-col-link">Ocean Freight</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <p class="footer-col-title">Support</p>
+          <div class="footer-col-list">
+            <a href="track.html" class="footer-col-link">Track a Shipment</a>
+            <a href="#quote" class="footer-col-link">Request a Quote</a>
+            <a href="#quote" class="footer-col-link">Contact Dispatch</a>
+          </div>
+        </div>
+        </div>
+
+        <!-- for the newsletter -->
+         <div class="news-letter">
+          <div class="parent-box">
+            <div class="heading"><h3>OUR NEWS LETTER</h3></div>
+            <div class="child-box">
+              <div class="field"><input type="email" id="user-input" placeholder="e.g youremail@gmail.com" required></div>
+              <div class="button"><button type="submit">Submit.</button></div>
+            </div>
+            <div class="p-texts"><p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Illum animi aliquid cum illo quaerat vitae sit, asperiores sapiente aut ex.</p></div>
+          </div>
+         </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-copyright">© 2026 Sonic Logistics. All rights reserved.</p>
+        <div class="footer-legal">
+          <a href="#" class="footer-legal-link">Privacy Policy</a>
+          <a href="#" class="footer-legal-link">Terms of Service</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="js/config.js" defer></script>
+    <script src="js/hero-scrub.js" defer></script>
+    <script src="js/nav.js" defer></script>
+    <script src="js/animations.js" defer></script>
+    <script src="js/tracking.js" defer></script>
+    <script src="js/track-redirect.js" defer></script>
+  </body>
+</html>

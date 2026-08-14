@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PULSE Admin | Operations Dashboard</title>
+  <meta name="description" content="Plain admin interface design for the PULSE logistics website.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <div class="admin-shell">
+    <aside class="sidebar">
+      <div class="brand-block">
+        <a href="admin.html" class="brand">
+          <span class="brand-dot"></span>
+          <span>PULSE Admin</span>
+        </a>
+        <p>Simple admin dashboard design for managing logistics information.</p>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Admin navigation">
+        <a href="#" class="nav-item active">Dashboard</a>
+        <a href="#" class="nav-item">Orders</a>
+        <a href="#" class="nav-item">Shipments</a>
+        <a href="#" class="nav-item">Customers</a>
+        <a href="#" class="nav-item">Settings</a>
+      </nav>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <div class="eyebrow">Admin dashboard</div>
+          <h1>Simple logistics overview</h1>
+          <p class="topbar-note">A clean starter layout that is easy to edit and expand later.</p>
+        </div>
+        <div class="topbar-actions">
+          <label class="search-field" aria-label="Search">
+            <span>Search</span>
+            <input type="text" placeholder="Search shipment or customer">
+          </label>
+          <div class="profile-chip">
+            <strong>AD</strong>
+            <span>Admin</span>
+          </div>
+        </div>
+      </header>
+
+      <section class="stats-grid" aria-label="Summary cards">
+        <article class="metric-card">
+          <span class="metric-title">Total Orders</span>
+          <b>324</b>
+          <p>Orders waiting for review.</p>
+        </article>
+        <article class="metric-card">
+          <span class="metric-title">Active Shipments</span>
+          <b>1,907</b>
+          <p>Shipments currently moving.</p>
+        </article>
+        <article class="metric-card">
+          <span class="metric-title">Customers</span>
+          <b>580</b>
+          <p>Registered business accounts.</p>
+        </article>
+      </section>
+
+      <section class="content-grid">
+        <article class="surface-card span-two">
+          <div class="section-head">
+            <div>
+              <div class="panel-label">Orders table</div>
+              <h3>Recent shipments</h3>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Tracking ID</th>
+                  <th>Customer</th>
+                  <th>Route</th>
+                  <th>Status</th>
+                  <th>Date</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>PLS-8823-NG</td>
+                  <td>Bright Path Retail</td>
+                  <td>Lagos to Accra</td>
+                  <td><span class="status-chip warning">In transit</span></td>
+                  <td>02 Jul 2026</td>
+                </tr>
+                <tr>
+                  <td>PLS-9107-KE</td>
+                  <td>Northwind Foods</td>
+                  <td>Nairobi to Kigali</td>
+                  <td><span class="status-chip success">Delivered</span></td>
+                  <td>02 Jul 2026</td>
+                </tr>
+                <tr>
+                  <td>PLS-7631-GH</td>
+                  <td>Urban Cart</td>
+                  <td>Accra to Kumasi</td>
+                  <td><span class="status-chip neutral">Awaiting pickup</span></td>
+                  <td>01 Jul 2026</td>
+                </tr>
+                <tr>
+                  <td>PLS-4418-NG</td>
+                  <td>Mercury Fashion</td>
+                  <td>Abuja to Kano</td>
+                  <td><span class="status-chip danger">Delayed</span></td>
+                  <td>01 Jul 2026</td>
+                </tr>
+                <tr>
+                  <td>PLS-2744-TZ</td>
+                  <td>Delta Health</td>
+                  <td>Dar es Salaam to Arusha</td>
+                  <td><span class="status-chip warning">Customs check</span></td>
+                  <td>30 Jun 2026</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="surface-card">
+          <div class="section-head">
+            <div>
+              <div class="panel-label">Quick form</div>
+              <h3>Add shipment</h3>
+            </div>
+          </div>
+          <form class="admin-form">
+            <label>
+              <span>Customer name</span>
+              <input type="text" placeholder="Business or account name">
+            </label>
+            <label>
+              <span>Origin</span>
+              <input type="text" placeholder="Pickup city">
+            </label>
+            <label>
+              <span>Destination</span>
+              <input type="text" placeholder="Delivery city">
+            </label>
+            <label>
+              <span>Service type</span>
+              <select>
+                <option>Road freight</option>
+                <option>Air freight</option>
+                <option>Ocean freight</option>
+                <option>Warehousing</option>
+              </select>
+            </label>
+            <button type="button" class="primary-btn">Save draft</button>
+          </form>
+        </article>
+
+        <article class="surface-card span-two">
+          <div class="section-head">
+            <div>
+              <div class="panel-label">Activity</div>
+              <h3>Recent updates</h3>
+            </div>
+          </div>
+          <div class="timeline-list">
+            <div class="timeline-item">
+              <span class="timeline-dot"></span>
+              <div>
+                <strong>New shipment was created for Lagos to Accra route.</strong>
+                <p>The order is waiting for pickup confirmation.</p>
+              </div>
+              <time>09:02</time>
+            </div>
+            <div class="timeline-item">
+              <span class="timeline-dot"></span>
+              <div>
+                <strong>Warehouse stock was updated by the operations team.</strong>
+                <p>Item counts are now ready for review.</p>
+              </div>
+              <time>08:34</time>
+            </div>
+            <div class="timeline-item">
+              <span class="timeline-dot"></span>
+              <div>
+                <strong>A customer requested an update for a delayed shipment.</strong>
+                <p>The request is now visible in the support list.</p>
+              </div>
+              <time>07:58</time>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

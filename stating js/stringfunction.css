@@ -1,0 +1,16 @@
+*{
+    box-sizing: border-box;
+}
+.icon{
+    width: 4rem;
+    height: 4rem;
+    border-radius: 100%;
+    background-color: rgb(25, 121, 206);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+#user-icon{
+    color: #ffff;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}

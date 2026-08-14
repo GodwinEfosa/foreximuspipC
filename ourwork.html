@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Work - Arami Lux Events</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+<style>
+/* ========== GLOBAL RESET & BASE STYLES ========== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg-dark: #0A0A0F;
+    --purple: #6D28D9;
+    --gold: #D4AF37;
+    --glass-bg: rgba(255, 255, 255, 0.05);
+    --glass-border: rgba(212, 175, 55, 0.3);
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background: var(--bg-dark);
+    color: #ffffff;
+    overflow-x: hidden;
+    line-height: 1.6;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 600;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* ========== NAVIGATION (Same as homepage) ========== */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    padding: 1rem 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.3s ease;
+    background: rgba(10, 10, 15, 0.95);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 30px rgba(109, 40, 217, 0.2);
+}
+
+.nav-logo {
+    max-height: 50px;
+    width: auto;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 2.5rem;
+    align-items: center;
+}
+
+.nav-links a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: var(--gold);
+}
+
+.cta-btn {
+    padding: 0.75rem 1.75rem;
+    background: linear-gradient(135deg, var(--gold), #f4d46f);
+    color: var(--bg-dark);
+    border: none;
+    border-radius: 50px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.hamburger {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+    gap: 5px;
+}
+
+.hamburger span {
+    width: 25px;
+    height: 3px;
+    background: var(--gold);
+    transition: all 0.3s ease;
+}
+
+@media (max-width: 768px) {
+    .hamburger { display: flex; }
+    .nav-links {
+        position: fixed;
+        right: -100%;
+        top: 80px;
+        flex-direction: column;
+        background: rgba(10, 10, 15, 0.98);
+        width: 100%;
+        text-align: center;
+        transition: right 0.3s ease;
+        padding: 2rem 0;
+        gap: 1.5rem;
+    }
+    .nav-links.active { right: 0; }
+}
+
+/* ========== PAGE HERO ========== */
+.page-hero {
+    height: 60vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: linear-gradient(135deg, rgba(109, 40, 217, 0.5), rgba(10, 10, 15, 0.9)), 
+                url('https://picsum.photos/1920/1080?random=100');
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    margin-top: 80px;
+}
+
+.page-hero-content h1 {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+    color: var(--gold);
+}
+
+.page-hero-content p {
+    font-size: 1.3rem;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+@media (max-width: 768px) {
+    .page-hero-content h1 { font-size: 2.5rem; }
+    .page-hero-content p { font-size: 1.1rem; }
+}
+
+/* ========== SECTION ========== */
+.section {
+    padding: 100px 5%;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.section-title {
+    font-size: 3rem;
+    text-align: center;
+    margin-bottom: 3rem;
+    color: var(--gold);
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: all 0.6s ease;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ========== FILTER TABS ========== */
+.filter-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 3rem;
+    flex-wrap: wrap;
+}
+
+.filter-btn {
+    padding: 0.75rem 2rem;
+    background: var(--glass-bg);
+    border: 2px solid var(--glass-border);
+    border-radius: 50px;
+    color: #fff;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.filter-btn.active,
+.filter-btn:hover {
+    background: var(--gold);
+    color: var(--bg-dark);
+    border-color: var(--gold);
+}
+
+/* ========== PORTFOLIO GALLERY (BENTO GRID) ========== */
+.portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    grid-auto-rows: 250px;
+    gap: 1.5rem;
+}
+
+.portfolio-item {
+    position: relative;
+    overflow: hidden;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.5s ease;
+}
+
+.portfolio-item:nth-child(1) { grid-row: span 2; }
+.portfolio-item:nth-child(5) { grid-column: span 2; }
+.portfolio-item:nth-child(8) { grid-row: span 2; }
+
+.portfolio-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.portfolio-item:hover img {
+    transform: scale(1.1);
+}
+
+.portfolio-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to top, rgba(109, 40, 217, 0.9), transparent);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 2rem;
+}
+
+.portfolio-item:hover .portfolio-overlay {
+    opacity: 1;
+}
+
+.portfolio-overlay h3 {
+    color: var(--gold);
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.portfolio-overlay p {
+    color: #fff;
+    font-size: 0.95rem;
+}
+
+/* ========== BEFORE & AFTER TRANSFORMATIONS ========== */
+.transformation-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 2.5rem;
+}
+
+.transformation-item {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+}
+
+.ba-slider-container {
+    position: relative;
+    height: 400px;
+    overflow: hidden;
+    cursor: ew-resize;
+}
+
+.ba-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.ba-after {
+    clip-path: inset(0 50% 0 0);
+}
+
+.ba-divider {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 4px;
+    height: 100%;
+    background: var(--gold);
+    transform: translateX(-50%);
+    z-index: 10;
+}
+
+.ba-handle {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 60px;
+    height: 60px;
+    background: var(--gold);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--bg-dark);
+    font-size: 1.5rem;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+}
+
+.transformation-label {
+    position: absolute;
+    top: 20px;
+    padding: 0.5rem 1rem;
+    background: var(--gold);
+    color: var(--bg-dark);
+    font-weight: 600;
+    border-radius: 50px;
+    z-index: 5;
+}
+
+.label-before { left: 20px; }
+.label-after { right: 20px; }
+
+/* ========== VIDEO HIGHLIGHTS ========== */
+.video-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 2rem;
+}
+
+.video-card {
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 2px solid var(--gold);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+    transition: all 0.4s ease;
+}
+
+.video-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 50px rgba(212, 175, 55, 0.4);
+}
+
+.video-card video {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+}
+
+.video-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(109, 40, 217, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.video-card:hover .video-overlay {
+    opacity: 1;
+}
+
+.play-icon {
+    width: 80px;
+    height: 80px;
+    background: var(--gold);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    color: var(--bg-dark);
+}
+
+/* ========== BEHIND THE SCENES ========== */
+.bts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 2rem;
+}
+
+.bts-item {
+    position: relative;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+}
+
+.bts-item img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.bts-item:hover img {
+    transform: scale(1.05);
+}
+
+.bts-caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 1.5rem;
+    background: linear-gradient(to top, rgba(10, 10, 15, 0.95), transparent);
+    color: var(--gold);
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+
+/* ========== CTA ========== */
+.cta-section {
+    text-align: center;
+    padding: 5rem 2rem;
+    background: linear-gradient(135deg, rgba(109, 40, 217, 0.3), rgba(212, 175, 55, 0.2));
+    border-radius: 30px;
+}
+
+.cta-section h2 {
+    font-size: 3rem;
+    margin-bottom: 2rem;
+    color: var(--gold);
+}
+
+.cta-section .cta-btn {
+    padding: 1.2rem 3rem;
+    font-size: 1.2rem;
+}
+
+/* ========== FOOTER ========== */
+.footer {
+    background: rgba(10, 10, 15, 0.95);
+    padding: 3rem 5%;
+    border-top: 1px solid var(--glass-border);
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 3rem;
+    max-width: 1400px;
+    margin: 0 auto 2rem;
+}
+
+.footer-section h3 {
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+    font-size: 1.5rem;
+}
+
+.footer-links {
+    list-style: none;
+}
+
+.footer-links li {
+    margin-bottom: 0.75rem;
+}
+
+.footer-links a {
+    color: rgba(255, 255, 255, 0.7);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.footer-links a:hover {
+    color: var(--gold);
+}
+
+.social-icons {
+    display: flex;
+    gap: 1rem;
+}
+
+.social-icon {
+    width: 40px;
+    height: 40px;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gold);
+    transition: all 0.3s ease;
+    text-decoration: none;
+}
+
+.social-icon:hover {
+    background: var(--gold);
+    color: var(--bg-dark);
+    transform: translateY(-3px);
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    color: rgba(255, 255, 255, 0.6);
+}
+
+</style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav class="navbar">
+    <img src="logo.png" alt="Arami Lux Events" class="nav-logo">
+    <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="ourwork.html">Our Work</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="about.html#contact">Contact</a></li>
+        <li><a href="index.html#consultation" class="cta-btn">Book Consultation</a></li>
+    </ul>
+    <div class="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+</nav>
+
+<!-- Page Hero -->
+<section class="page-hero">
+    <div class="page-hero-content">
+        <h1>Every Event Is A Story We Designed, Not Just Decorated</h1>
+        <p>Weddings • Corporate Events • Traditional Ceremonies • Luxury Celebrations</p>
+    </div>
+</section>
+
+<!-- Portfolio Gallery with Filters -->
+<section class="section">
+    <h2 class="section-title reveal">Our Portfolio</h2>
+    
+    <div class="filter-tabs reveal">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="weddings">Weddings</button>
+        <button class="filter-btn" data-filter="corporate">Corporate</button>
+        <button class="filter-btn" data-filter="birthdays">Birthdays</button>
+        <button class="filter-btn" data-filter="traditional">Traditional</button>
+    </div>
+    
+    <div class="portfolio-grid" id="portfolio-gallery">
+        <div class="portfolio-item reveal" data-category="weddings">
+            <img src="https://picsum.photos/600/500?random=1" alt="Wedding Event">
+            <div class="portfolio-overlay">
+                <h3>Elegant Garden Wedding</h3>
+                <p>Luxury Wedding</p>
+            </div>
+        </div>
+        
+        <div class="portfolio-item reveal" data-category="corporate">
+            <img src="https://picsum.photos/600/500?random=2" alt="Corporate Event">
+            <div class="portfolio-overlay">
+                <h3>Tech Summit 2024</h3>
+                <p>Corporate Event</p>
+            </div>
+        </div>
+        
+        <div class="portfolio-item reveal" data-category="birthdays">
+            <img src="https://picsum.photos/600/500?random=3" alt="Birthday Party">
+            <div class="portfolio-overlay">
+                <h3>50th Birthday Celebration</h3>
+                <p>Birthday Party</p>
+            </div>
+        </div>
+        
+        <div class="portfolio-item reveal" data-category="traditional">
+            <img src="https://picsum.photos/600/500?random=4" alt="Traditional Ceremony">
+            <div class="portfolio-overlay">
+                <h3>Royal Traditional Wedding</h3>
+                <p>Traditional Ceremony</p>
+            </div>
+        </div>
+        
+        <div class="portfolio-item reveal" data-category="weddings">
+            <img src="https://picsum.photos/800/500?random=5" alt="Beach Wedding">
+            <div class="portfolio-overlay">
+                <h3>Sunset Beach Wedding</h3>
+                <p>Luxury Wedding</p>
+            </div>
+        </div>
+        
+        <div class="portfolio-item reveal" data-category="corporate">
+            <img src="https://picsum.photos/600/500?random=6" alt="Product Launch">
+            <div class="portfolio-overlay">
+                <h3>Product Launch Gala</h3>
+                <p>Corporate Event</p>
+            </div>
+        </div>
+        
+        <div class="portfolio-item reveal" data-category="birthdays">
+            <img src="https://picsum.photos/600/500?random=7" alt="Sweet 16">
+            <div class="portfolio-overlay">
+                <h3>Sweet 16 Party</h3>
+                <p>Birthday Party</p>
+            </div>
+        </div>
+        
+        <div class="portfolio-item reveal" data-category="weddings">
+            <img src="https://picsum.photos/600/500?random=8" alt="Church Wedding">
+            <div class="portfolio-overlay">
+                <h3>Grand Church Wedding</h3>
+                <p>Luxury Wedding</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Before & After Transformation Wall -->
+<section id="transformations" class="section">
+    <h2 class="section-title reveal">Transformation Gallery</h2>
+    
+    <div class="transformation-grid">
+        <div class="transformation-item reveal">
+            <div class="ba-slider-container" data-index="0">
+                <img src="https://picsum.photos/600/400?grayscale&random=10" class="ba-image ba-before" alt="Before">
+                <img src="https://picsum.photos/600/400?random=11" class="ba-image ba-after" alt="After">
+                <span class="transformation-label label-before">BEFORE</span>
+                <span class="transformation-label label-after">AFTER</span>
+                <div class="ba-divider">
+                    <div class="ba-handle"><i class="fas fa-arrows-left-right"></i></div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="transformation-item reveal">
+            <div class="ba-slider-container" data-index="1">
+                <img src="https://picsum.photos/600/400?grayscale&random=20" class="ba-image ba-before" alt="Before">
+                <img src="https://picsum.photos/600/400?random=21" class="ba-image ba-after" alt="After">
+                <span class="transformation-label label-before">BEFORE</span>
+                <span class="transformation-label label-after">AFTER</span>
+                <div class="ba-divider">
+                    <div class="ba-handle"><i class="fas fa-arrows-left-right"></i></div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="transformation-item reveal">
+            <div class="ba-slider-container" data-index="2">
+                <img src="https://picsum.photos/600/400?grayscale&random=30" class="ba-image ba-before" alt="Before">
+                <img src="https://picsum.photos/600/400?random=31" class="ba-image ba-after" alt="After">
+                <span class="transformation-label label-before">BEFORE</span>
+                <span class="transformation-label label-after">AFTER</span>
+                <div class="ba-divider">
+                    <div class="ba-handle"><i class="fas fa-arrows-left-right"></i></div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="transformation-item reveal">
+            <div class="ba-slider-container" data-index="3">
+                <img src="https://picsum.photos/600/400?grayscale&random=40" class="ba-image ba-before" alt="Before">
+                <img src="https://picsum.photos/600/400?random=41" class="ba-image ba-after" alt="After">
+                <span class="transformation-label label-before">BEFORE</span>
+                <span class="transformation-label label-after">AFTER</span>
+                <div class="ba-divider">
+                    <div class="ba-handle"><i class="fas fa-arrows-left-right"></i></div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="transformation-item reveal">
+            <div class="ba-slider-container" data-index="4">
+                <img src="https://picsum.photos/600/400?grayscale&random=50" class="ba-image ba-before" alt="Before">
+                <img src="https://picsum.photos/600/400?random=51" class="ba-image ba-after" alt="After">
+                <span class="transformation-label label-before">BEFORE</span>
+                <span class="transformation-label label-after">AFTER</span>
+                <div class="ba-divider">
+                    <div class="ba-handle"><i class="fas fa-arrows-left-right"></i></div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="transformation-item reveal">
+            <div class="ba-slider-container" data-index="5">
+                <img src="https://picsum.photos/600/400?grayscale&random=60" class="ba-image ba-before" alt="Before">
+                <img src="https://picsum.photos/600/400?random=61" class="ba-image ba-after" alt="After">
+                <span class="transformation-label label-before">BEFORE</span>
+                <span class="transformation-label label-after">AFTER</span>
+                <div class="ba-divider">
+                    <div class="ba-handle"><i class="fas fa-arrows-left-right"></i></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Video Highlights -->
+<section class="section">
+    <h2 class="section-title reveal">Event Highlights</h2>
+    
+    <div class="video-grid">
+        <div class="video-card reveal">
+            <video autoplay muted loop playsinline>
+                <source src="https://assets.mixkit.co/videos/preview/mixkit-wedding-couple-dancing-4164-large.mp4" type="video/mp4">
+            </video>
+            <div class="video-overlay">
+                <div class="play-icon"><i class="fas fa-play"></i></div>
+            </div>
+        </div>
+        
+        <div class="video-card reveal">
+            <video autoplay muted loop playsinline>
+                <source src="https://assets.mixkit.co/videos/preview/mixkit-people-at-a-party-1276-large.mp4" type="video/mp4">
+            </video>
+            <div class="video-overlay">
+                <div class="play-icon"><i class="fas fa-play"></i></div>
+            </div>
+        </div>
+        
+        <div class="video-card reveal">
+            <video autoplay muted loop playsinline>
+                <source src="https://assets.mixkit.co/videos/preview/mixkit-elegant-wedding-decor-3299-large.mp4" type="video/mp4">
+            </video>
+            <div class="video-overlay">
+                <div class="play-icon"><i class="fas fa-play"></i></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Behind the Scenes -->
+<section class="section">
+    <h2 class="section-title reveal">Behind the Scenes</h2>
+    
+    <div class="bts-grid">
+        <div class="bts-item reveal">
+            <img src="https://picsum.photos/400/400?random=70" alt="Setup Process">
+            <div class="bts-caption">Setup Process</div>
+        </div>
+        
+        <div class="bts-item reveal">
+            <img src="https://picsum.photos/400/400?random=71" alt="Team Coordination">
+            <div class="bts-caption">Team Coordination</div>
+        </div>
+        
+        <div class="bts-item reveal">
+            <img src="https://picsum.photos/400/400?random=72" alt="Planning Boards">
+            <div class="bts-caption">Planning Boards</div>
+        </div>
+        
+        <div class="bts-item reveal">
+            <img src="https://picsum.photos/400/400?random=73" alt="Vendor Management">
+            <div class="bts-caption">Vendor Management</div>
+        </div>
+        
+        <div class="bts-item reveal">
+            <img src="https://picsum.photos/400/400?random=74" alt="Decoration Details">
+            <div class="bts-caption">Decoration Details</div>
+        </div>
+        
+        <div class="bts-item reveal">
+            <img src="https://picsum.photos/400/400?random=75" alt="Final Touches">
+            <div class="bts-caption">Final Touches</div>
+        </div>
+    </div>
+</section>
+
+<!-- Final CTA -->
+<section class="section">
+    <div class="cta-section reveal">
+        <h2>Let's Design Your Event Next</h2>
+        <a href="index.html#consultation" class="cta-btn">Book Consultation</a>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="footer-content">
+        <div class="footer-section">
+            <img src="logo.png" alt="Arami Lux Events" class="nav-logo" style="margin-bottom: 1rem;">
+            <p style="color: rgba(255,255,255,0.7);">Creating unforgettable luxury events across Nigeria.</p>
+        </div>
+        <div class="footer-section">
+            <h3>Quick Links</h3>
+            <ul class="footer-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="ourwork.html">Our Work</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="about.html#contact">Contact</a></li>
+            </ul>
+        </div>
+        <div class="footer-section">
+            <h3>Services</h3>
+            <ul class="footer-links">
+                <li><a href="#">Weddings</a></li>
+                <li><a href="#">Corporate Events</a></li>
+                <li><a href="#">Birthday Parties</a></li>
+                <li><a href="#">Traditional Ceremonies</a></li>
+            </ul>
+        </div>
+        <div class="footer-section">
+            <h3>Follow Us</h3>
+            <div class="social-icons">
+                <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="social-icon"><i class="fab fa-facebook"></i></a>
+                <a href="#" class="social-icon"><i class="fab fa-whatsapp"></i></a>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2025 Arami Lux Events. All Rights Reserved.</p>
+    </div>
+</footer>
+
+<script>
+// ========== MOBILE MENU ==========
+const hamburger = document.querySelector('.hamburger');
+const navLinks = document.querySelector('.nav-links');
+
+hamburger.addEventListener('click', () => {
+    navLinks.classList.toggle('active');
+});
+
+document.querySelectorAll('.nav-links a').forEach(link => {
+    link.addEventListener('click', () => {
+        navLinks.classList.remove('active');
+    });
+});
+
+// ========== SCROLL REVEAL ANIMATION ==========
+const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('active');
+        }
+    });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.reveal').forEach(el => {
+    revealObserver.observe(el);
+});
+
+// ========== PORTFOLIO FILTER ==========
+const filterBtns = document.querySelectorAll('.filter-btn');
+const portfolioItems = document.querySelectorAll('.portfolio-item');
+
+filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+        // Remove active class from all buttons
+        filterBtns.forEach(b => b.classList.remove('active'));
+        // Add active class to clicked button
+        btn.classList.add('active');
+        
+        const filter = btn.getAttribute('data-filter');
+        
+        portfolioItems.forEach(item => {
+            const category = item.getAttribute('data-category');
+            
+            if (filter === 'all' || category === filter) {
+                item.style.display = 'block';
+                setTimeout(() => {
+                    item.style.opacity = '1';
+                    item.style.transform = 'translateY(0)';
+                }, 10);
+            } else {
+                item.style.opacity = '0';
+                item.style.transform = 'translateY(20px)';
+                setTimeout(() => {
+                    item.style.display = 'none';
+                }, 300);
+            }
+        });
+    });
+});
+
+// ========== BEFORE & AFTER SLIDER ==========
+const sliders = document.querySelectorAll('.ba-slider-container');
+
+sliders.forEach(slider => {
+    let isDragging = false;
+    
+    const handleMove = (e) => {
+        if (!isDragging) return;
+        
+        const rect = slider.getBoundingClientRect();
+        const x = (e.type.includes('mouse') ? e.clientX : e.touches[0].clientX) - rect.left;
+        const percentage = (x / rect.width) * 100;
+        
+        // Constrain between 0 and 100
+        const constrainedPercentage = Math.max(0, Math.min(100, percentage));
+        
+        const afterImage = slider.querySelector('.ba-after');
+        const divider = slider.querySelector('.ba-divider');
+        
+        afterImage.style.clipPath = `inset(0 ${100 - constrainedPercentage}% 0 0)`;
+        divider.style.left = `${constrainedPercentage}%`;
+    };
+    
+    // Mouse events
+    slider.addEventListener('mousedown', () => { isDragging = true; });
+    document.addEventListener('mouseup', () => { isDragging = false; });
+    document.addEventListener('mousemove', handleMove);
+    
+    // Touch events
+    slider.addEventListener('touchstart', () => { isDragging = true; });
+    document.addEventListener('touchend', () => { isDragging = false; });
+    document.addEventListener('touchmove', handleMove);
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PULSE Logistics | Tracking</title>
+<meta name="description" content="Track your PULSE Logistics shipment with live checkpoints, route visibility, and customer-ready status updates.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="tracking">
+<header>
+  <nav>
+    <a href="index.html" class="logo"><span class="dot"></span>PULSE</a>
+    <div class="nav-links" id="navLinks">
+      <a href="index.html" data-page="home">Home</a>
+      <a href="services.html" data-page="services">Services</a>
+      <a href="tracking.html" data-page="tracking">Tracking</a>
+      <a href="about.html" data-page="about">About</a>
+      <a href="contact.html" data-page="contact" class="nav-cta">Get a quote</a>
+    </div>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
+  </nav>
+</header>
+
+<section class="page-hero">
+  <div class="wrap page-hero-grid">
+    <div>
+      <div class="eyebrow">Tracking</div>
+      <h1>Check shipment status<br><em>without calling dispatch.</em></h1>
+      <p>Enter a code to jump straight into a customer-ready tracking view with route status, checkpoints, and live progress history.</p>
+      <form class="track-form" data-track-form>
+        <input type="text" data-track-input data-track-code placeholder="Enter tracking code" autocomplete="off">
+        <button type="submit">View shipment</button>
+      </form>
+      <p class="track-hint">Sample code: <span data-sample-code>PLS-8823-NG</span></p>
+    </div>
+    <div class="glass-card">
+      <div class="eyebrow">Tracking benefits</div>
+      <div class="metric-strip">
+        <div><b>2 min</b><span>Average refresh cycle</span></div>
+        <div><b>1 page</b><span>Customer-facing view</span></div>
+        <div><b>24/7</b><span>Status access</span></div>
+      </div>
+      <p style="margin-top:24px;color:var(--off-dim);">Designed to reduce manual support updates while keeping end customers informed throughout the shipment journey.</p>
+    </div>
+  </div>
+</section>
+
+<main>
+  <section>
+    <div class="wrap demo-grid">
+      <div>
+        <div class="sec-head">
+          <div class="eyebrow">Live view</div>
+          <h2>This is the page your customer can actually use.</h2>
+          <p>The code entered here is carried across the page so the experience feels like a focused tracking portal rather than a single-page section.</p>
+        </div>
+        <ul class="check-list">
+          <li><strong>Current code</strong> Shipment ID: <span data-track-code>PLS-8823-NG</span></li>
+          <li><strong>Latest checkpoint</strong> Cleared customs and moving toward the destination hub.</li>
+          <li><strong>Next step</strong> Arrival in Accra hub, then final-mile dispatch assignment.</li>
+        </ul>
+      </div>
+      <div class="demo-panel">
+        <div class="demo-panel-inner">
+          <div class="demo-search">
+            <input type="text" readonly data-track-code>
+            <button type="button" disabled>Track</button>
+          </div>
+          <div class="demo-status"><span class="pulse-ring"></span><span>LIVE - last updated 2 min ago</span></div>
+          <div class="demo-list">
+            <div class="demo-item done"><span class="marker"></span><div><h4>Order confirmed</h4><p>Lagos processing center</p></div><time>Mon 08:02</time></div>
+            <div class="demo-item done"><span class="marker"></span><div><h4>Departed sorting hub</h4><p>Lagos, NG</p></div><time>Mon 08:12</time></div>
+            <div class="demo-item done"><span class="marker"></span><div><h4>Cleared customs</h4><p>Seme border checkpoint</p></div><time>Mon 13:47</time></div>
+            <div class="demo-item pending"><span class="marker"></span><div><h4>Arriving destination hub</h4><p>Accra, GH</p></div><time>ETA 21:30</time></div>
+            <div class="demo-item pending"><span class="marker"></span><div><h4>Out for delivery</h4><p>Awaiting dispatch</p></div><time>--</time></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="dark-section">
+    <div class="wrap split-grid">
+      <div class="route-card">
+        <div class="route-card-top">
+          <div class="route-code">Tracking <b data-track-code>PLS-8823-NG</b></div>
+          <div class="route-badge">In transit</div>
+        </div>
+        <div class="route-svg-wrap">
+          <svg viewBox="0 0 380 140" width="100%" height="100%" preserveAspectRatio="none">
+            <path d="M20,110 C 110,110 130,20 200,25 C 270,30 280,90 360,30" fill="none" stroke="rgba(214,207,186,0.18)" stroke-width="2" stroke-dasharray="5 7"></path>
+            <circle cx="20" cy="110" r="6" fill="#A3833B"></circle>
+            <circle cx="20" cy="110" r="11" fill="none" stroke="#A3833B" stroke-width="1.5" opacity="0.5">
+              <animate attributeName="r" values="8;16;8" dur="2.4s" repeatCount="indefinite"></animate>
+              <animate attributeName="opacity" values="0.6;0;0.6" dur="2.4s" repeatCount="indefinite"></animate>
+            </circle>
+            <circle cx="360" cy="30" r="6" fill="#D6CFBA"></circle>
+            <circle r="5" fill="#A3833B">
+              <animateMotion dur="5s" repeatCount="indefinite" rotate="auto" path="M20,110 C 110,110 130,20 200,25 C 270,30 280,90 360,30"></animateMotion>
+            </circle>
+          </svg>
+        </div>
+        <div class="route-cities">
+          <div>Origin<b>Lagos, NG</b></div>
+          <div style="text-align:right;">Destination<b>Accra, GH</b></div>
+        </div>
+        <div class="route-timeline">
+          <div class="tl-row active"><span class="tl-dot"></span>Departed sorting hub - Lagos<span class="tl-time">08:12</span></div>
+          <div class="tl-row active"><span class="tl-dot"></span>Cleared customs checkpoint<span class="tl-time">13:47</span></div>
+          <div class="tl-row"><span class="tl-dot"></span>Arriving at destination hub<span class="tl-time">ETA 21:30</span></div>
+        </div>
+      </div>
+      <div>
+        <div class="sec-head">
+          <div class="eyebrow">Why it helps</div>
+          <h2>Tracking becomes a product, not just a status label.</h2>
+          <p>Dedicated tracking gives customers a clear answer immediately and gives your team fewer requests for location updates.</p>
+        </div>
+        <div class="cards-3">
+          <article class="info-card">
+            <h3>Self-service updates</h3>
+            <p>Customers can check status on demand without waiting for manual replies.</p>
+          </article>
+          <article class="info-card">
+            <h3>Clear event history</h3>
+            <p>Each checkpoint is visible in sequence, including what is done and what is still pending.</p>
+          </article>
+          <article class="info-card">
+            <h3>Consistent experience</h3>
+            <p>The tracking page keeps the same visual brand while staying focused on shipment status.</p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="wrap">
+      <h2>Need a branded tracking experience for your customers?</h2>
+      <p>Use PULSE to combine logistics execution with the status visibility your clients expect.</p>
+      <a href="contact.html" class="cta-btn">Request a quote</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a href="index.html" class="logo"><span class="dot"></span>PULSE</a>
+        <p style="color:var(--gray);font-size:13.5px;margin-top:14px;max-width:260px;">Shipment visibility that works for dispatch teams and customers at the same time.</p>
+      </div>
+      <div class="foot-links">
+        <div class="foot-col">
+          <h4>Company</h4>
+          <a href="about.html">About</a>
+          <a href="services.html">Services</a>
+          <a href="contact.html">Contact</a>
+        </div>
+        <div class="foot-col">
+          <h4>Support</h4>
+          <a href="tracking.html">Track shipment</a>
+          <a href="contact.html">Help center</a>
+          <a href="contact.html">Get a quote</a>
+        </div>
+        <div class="foot-col">
+          <h4>Explore</h4>
+          <a href="index.html">Home</a>
+          <a href="services.html">Solutions</a>
+          <a href="about.html">Network</a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>&copy; 2026 PULSE Logistics. All rights reserved.</span>
+      <span>Lagos | Accra | Nairobi</span>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

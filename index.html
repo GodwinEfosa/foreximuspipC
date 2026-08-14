@@ -1,201 +1,1627 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>WAVR - Feel Every Beat</title>
-  
-  <!-- Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
-  
-  <style>
-    /* ===== CSS Custom Properties - Design System ===== */
-    :root {
-      /* Color Palette - Backgrounds */
-      --bg-primary: #0a0a0a;
-      --bg-secondary: #111111;
-      --bg-card: #1a1a1a;
-      
-      /* Color Palette - Accent */
-      --accent: #00f0ff;
-      --accent-glow: rgba(0, 240, 255, 0.3);
-      
-      /* Color Palette - Text */
-      --text-primary: #ffffff;
-      --text-muted: #888888;
-      
-      /* Color Palette - Borders */
-      --border: rgba(255, 255, 255, 0.08);
-      
-      /* Typography */
-      --font-display: 'Bebas Neue', sans-serif;
-      --font-body: 'DM Sans', sans-serif;
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arami Lux Events - Premium Event Planning</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    
+<style>
+/* ========== GLOBAL RESET & BASE STYLES ========== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg-dark: #0A0A0F;
+    --purple: #6D28D9;
+    --gold: #D4AF37;
+    --glass-bg: rgba(255, 255, 255, 0.05);
+    --glass-border: rgba(212, 175, 55, 0.3);
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background: var(--bg-dark);
+    color: #ffffff;
+    overflow-x: hidden;
+    line-height: 1.6;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 600;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* ========== NAVIGATION ========== */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    padding: 0.8rem 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.3s ease;
+    background: transparent;
+}
+
+.navbar.scrolled {
+    background: rgba(10, 10, 15, 0.95);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 30px rgba(109, 40, 217, 0.2);
+}
+
+.nav-logo {
+    max-height: 45px;
+    width: auto;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+    align-items: center;
+}
+
+.nav-links a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: color 0.3s ease;
+    position: relative;
+}
+
+.nav-links a:hover {
+    color: var(--gold);
+}
+
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--gold);
+    transition: width 0.3s ease;
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+.cta-btn {
+    padding: 0.6rem 1.5rem;
+    background: linear-gradient(135deg, var(--gold), #f4d46f);
+    color: var(--bg-dark);
+    border: none;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: inline-block;
+    box-shadow: 0 3px 12px rgba(212, 175, 55, 0.4);
+}
+
+.cta-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px rgba(212, 175, 55, 0.6);
+}
+
+.hamburger {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+    gap: 5px;
+}
+
+.hamburger span {
+    width: 25px;
+    height: 3px;
+    background: var(--gold);
+    transition: all 0.3s ease;
+}
+
+@media (max-width: 768px) {
+    .hamburger {
+        display: flex;
     }
     
-    /* ===== Base Styles ===== */
-    
-    /* Box-sizing reset */
-    *,
-    *::before,
-    *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
+    .nav-links {
+        position: fixed;
+        right: -100%;
+        top: 70px;
+        flex-direction: column;
+        background: rgba(10, 10, 15, 0.98);
+        width: 100%;
+        text-align: center;
+        transition: right 0.3s ease;
+        padding: 2rem 0;
+        gap: 1.5rem;
     }
     
-    /* Smooth scrolling behavior */
-    html {
-      scroll-behavior: smooth;
+    .nav-links.active {
+        right: 0;
+    }
+}
+
+/* ========== HERO SECTION ========== */
+.hero {
+    position: relative;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow: hidden;
+}
+
+/* Desktop: Video Background */
+.hero-video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 1;
+}
+
+/* Mobile: Image Slideshow */
+.hero-slideshow {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    display: none;
+}
+
+.hero-slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 1s ease-in-out;
+}
+
+.hero-slide.active {
+    opacity: 1;
+}
+
+.hero-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+@media (max-width: 768px) {
+    .hero-video {
+        display: none;
+    }
+    .hero-slideshow {
+        display: block;
+    }
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(109, 40, 217, 0.7), rgba(10, 10, 15, 0.9));
+    z-index: 2;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 3;
+    max-width: 1000px;
+    padding: 2rem;
+    opacity: 0;
+}
+
+.hero-content h1 {
+    font-size: 3.5rem;
+    margin-bottom: 1rem;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.hero-subtitle {
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+    color: rgba(255, 255, 255, 0.9);
+    font-weight: 300;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 1.2rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.btn-primary {
+    padding: 0.85rem 2rem;
+    background: linear-gradient(135deg, var(--gold), #f4d46f);
+    color: var(--bg-dark);
+    border: none;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    box-shadow: 0 4px 20px rgba(212, 175, 55, 0.5);
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 30px rgba(212, 175, 55, 0.7);
+}
+
+.btn-secondary {
+    padding: 0.85rem 2rem;
+    background: transparent;
+    color: #fff;
+    border: 2px solid var(--gold);
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.4s ease;
+}
+
+.btn-secondary:hover {
+    background: rgba(212, 175, 55, 0.1);
+    transform: translateY(-3px);
+}
+
+@media (max-width: 768px) {
+    .hero-content h1 {
+        font-size: 2.2rem;
     }
     
-    /* Body base styles */
-    body {
-      font-family: var(--font-body);
-      background-color: var(--bg-primary);
-      color: var(--text-primary);
-      line-height: 1.6;
-      overflow-x: hidden;
-    }
-    
-    /* ===== Hero Section Styles ===== */
-    
-    /* Hero section layout - full viewport height with centered content */
-    .hero {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      padding: 24px;
-      text-align: center;
-    }
-    
-    /* Hero content container */
-    .hero-content {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 16px;
-      max-width: 1200px;
-    }
-    
-    /* Hero headline - mobile-first (48px) */
-    .hero-title {
-      font-family: var(--font-display);
-      font-size: 48px;
-      line-height: 1;
-      letter-spacing: 0.02em;
-      color: var(--text-primary);
-      text-transform: uppercase;
-    }
-    
-    /* Hero subtitle */
     .hero-subtitle {
-      font-family: var(--font-body);
-      font-size: 18px;
-      color: var(--text-muted);
-      margin-bottom: 8px;
+        font-size: 1rem;
     }
-    
-    /* CTA Button base styles */
-    .cta-button {
-      font-family: var(--font-body);
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--bg-primary);
-      background-color: var(--accent);
-      border: none;
-      border-radius: 50px;
-      padding: 16px 48px;
-      cursor: pointer;
-      box-shadow: 0 0 20px var(--accent-glow);
-      animation: glowPulse 2s ease-in-out infinite;
+}
+
+/* ========== SECTION CONTAINER ========== */
+.section {
+    padding: 80px 5%;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.section-title {
+    font-size: 2.5rem;
+    text-align: center;
+    margin-bottom: 2.5rem;
+    color: var(--gold);
+}
+
+/* Canvas for floating particles - Behind everything */
+#particles-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: -999;
+}
+
+/* ========== EVENT SHOWCASE CARDS ========== */
+.event-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+    margin-top: 2.5rem;
+}
+
+@media (max-width: 768px) {
+    .event-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
     }
-    
-    /* ===== CTA Button Pulsing Glow Animation ===== */
-    
-    /* Glow pulse keyframe animation */
-    @keyframes glowPulse {
-      0%, 100% {
-        box-shadow: 0 0 20px var(--accent-glow);
-      }
-      50% {
-        box-shadow: 0 0 40px var(--accent-glow);
-      }
+}
+
+@media (max-width: 480px) {
+    .event-grid {
+        gap: 0.8rem;
     }
-    
-    /* ===== Hero Entrance Animations ===== */
-    
-    /* Fade and slide-up keyframe animation */
-    @keyframes fadeSlideUp {
-      from {
-        opacity: 0;
-        transform: translateY(30px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+}
+
+.event-card {
+    position: relative;
+    background: var(--glass-bg);
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+    transition: all 0.5s ease;
+    cursor: pointer;
+}
+
+.event-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at center, var(--purple), transparent);
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    pointer-events: none;
+}
+
+.event-card:hover::before {
+    opacity: 0.3;
+}
+
+.event-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--gold);
+    box-shadow: 0 15px 50px rgba(212, 175, 55, 0.4), 0 0 30px rgba(109, 40, 217, 0.3);
+}
+
+.event-image-container {
+    position: relative;
+    height: 250px;
+    overflow: hidden;
+}
+
+@media (max-width: 768px) {
+    .event-image-container {
+        height: 180px;
     }
-    
-    /* Apply staggered animations to hero elements */
-    .hero-title {
-      animation: fadeSlideUp 0.8s ease-out 0.2s both;
+}
+
+.event-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.event-card:hover .event-image {
+    transform: scale(1.05);
+}
+
+.event-image-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 50%;
+    background: linear-gradient(to top, rgba(10, 10, 15, 0.9), transparent);
+}
+
+.event-badge {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: linear-gradient(135deg, var(--gold), #f4d46f);
+    color: var(--bg-dark);
+    padding: 0.4rem 0.9rem;
+    border-radius: 50px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.event-content {
+    padding: 1.2rem;
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(10px);
+}
+
+.event-title {
+    font-size: 1.4rem;
+    margin-bottom: 0.8rem;
+    color: #fff;
+}
+
+@media (max-width: 768px) {
+    .event-title {
+        font-size: 1.1rem;
     }
-    
-    .hero-subtitle {
-      animation: fadeSlideUp 0.8s ease-out 0.4s both;
+}
+
+.event-details {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    margin-bottom: 1rem;
+}
+
+.event-detail {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.85rem;
+}
+
+@media (max-width: 768px) {
+    .event-detail {
+        font-size: 0.75rem;
     }
-    
-    .cta-button {
-      animation: fadeSlideUp 0.8s ease-out 0.6s both;
+}
+
+.event-detail i {
+    color: var(--gold);
+    width: 18px;
+    font-size: 0.85rem;
+}
+
+.event-btn {
+    width: 100%;
+    padding: 0.75rem;
+    background: linear-gradient(135deg, var(--gold), #f4d46f);
+    color: var(--bg-dark);
+    border: none;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.event-btn i {
+    margin-left: 0.5rem;
+    transition: transform 0.3s ease;
+}
+
+.event-btn:hover i {
+    transform: translateX(5px);
+}
+
+.event-btn:hover {
+    box-shadow: 0 4px 18px rgba(212, 175, 55, 0.6);
+}
+
+/* ========== EVENT DETAILS PANEL ========== */
+.event-panel {
+    position: fixed;
+    bottom: -100%;
+    left: 0;
+    width: 100%;
+    height: 80vh;
+    background: rgba(10, 10, 15, 0.98);
+    backdrop-filter: blur(20px);
+    z-index: 9999;
+    transition: bottom 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    overflow-y: auto;
+    border-top: 2px solid var(--gold);
+    box-shadow: 0 -10px 50px rgba(0, 0, 0, 0.8);
+}
+
+.event-panel.active {
+    bottom: 0;
+}
+
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 5%;
+    border-bottom: 1px solid var(--glass-border);
+    position: sticky;
+    top: 0;
+    background: rgba(10, 10, 15, 0.95);
+    backdrop-filter: blur(10px);
+    z-index: 10;
+}
+
+.panel-title {
+    font-size: 2rem;
+    color: var(--gold);
+}
+
+.panel-close {
+    width: 40px;
+    height: 40px;
+    background: transparent;
+    border: 2px solid var(--gold);
+    border-radius: 50%;
+    color: var(--gold);
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.panel-close:hover {
+    background: var(--gold);
+    color: var(--bg-dark);
+    transform: rotate(90deg);
+}
+
+.panel-content {
+    padding: 2rem 5%;
+}
+
+.panel-image {
+    width: 100%;
+    max-height: 400px;
+    object-fit: cover;
+    border-radius: 20px;
+    margin-bottom: 2rem;
+}
+
+.panel-info {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.panel-info-item {
+    background: var(--glass-bg);
+    padding: 1.5rem;
+    border-radius: 15px;
+    border: 1px solid var(--glass-border);
+}
+
+.panel-info-item h4 {
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+    font-size: 1.1rem;
+}
+
+.panel-info-item p {
+    color: rgba(255, 255, 255, 0.8);
+    line-height: 1.6;
+}
+
+.panel-description {
+    background: var(--glass-bg);
+    padding: 2rem;
+    border-radius: 20px;
+    border: 1px solid var(--glass-border);
+    line-height: 1.8;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+/* ========== STATISTICS SECTION ========== */
+.stats-section {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-radius: 25px;
+    padding: 3rem 2rem;
+    margin: 3rem auto;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2.5rem;
+    text-align: center;
+}
+
+.stat-item {
+    opacity: 0;
+}
+
+.stat-number {
+    font-size: 3.5rem;
+    font-weight: 700;
+    color: var(--gold);
+    font-family: 'Cormorant Garamond', serif;
+    margin-bottom: 0.5rem;
+}
+
+.stat-label {
+    font-size: 1rem;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+/* ========== BEFORE & AFTER TRANSFORMATION ========== */
+.transformation-section {
+    padding: 80px 5%;
+}
+
+.transformation-wrapper {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2.5rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+@media (max-width: 968px) {
+    .transformation-wrapper {
+        grid-template-columns: 1fr;
     }
-    
-    /* ===== Responsive Typography ===== */
-    
-    /* Tablet breakpoint - 768px */
-    @media (min-width: 768px) {
-      .hero-title {
-        font-size: 72px;
-      }
-      
-      .hero-subtitle {
-        font-size: 20px;
-      }
+}
+
+.ba-card {
+    position: relative;
+    height: 400px;
+    overflow: hidden;
+    border-radius: 20px;
+    border: 2px solid var(--glass-border);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+    cursor: ew-resize;
+}
+
+.ba-before-img, .ba-after-img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.ba-after-img {
+    clip-path: inset(0 50% 0 0);
+}
+
+.ba-divider {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 3px;
+    height: 100%;
+    background: var(--gold);
+    transform: translateX(-50%);
+    z-index: 10;
+}
+
+.ba-handle {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 50px;
+    height: 50px;
+    background: var(--gold);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--bg-dark);
+    font-size: 1.2rem;
+    box-shadow: 0 4px 20px rgba(212, 175, 55, 0.6);
+    pointer-events: none;
+}
+
+.ba-label {
+    position: absolute;
+    top: 20px;
+    padding: 0.5rem 1rem;
+    background: var(--gold);
+    color: var(--bg-dark);
+    font-weight: 600;
+    border-radius: 50px;
+    z-index: 5;
+    font-size: 0.9rem;
+}
+
+.ba-label-before { left: 20px; }
+.ba-label-after { right: 20px; }
+
+.view-more-btn {
+    display: block;
+    margin: 2.5rem auto 0;
+    padding: 0.85rem 2rem;
+    background: transparent;
+    color: var(--gold);
+    border: 2px solid var(--gold);
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+}
+
+.view-more-btn:hover {
+    background: var(--gold);
+    color: var(--bg-dark);
+}
+
+/* ========== EVENT TIMELINE ========== */
+.timeline {
+    position: relative;
+    padding: 3rem 0;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.timeline::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: var(--glass-border);
+    transform: translateX(-50%);
+}
+
+@media (max-width: 768px) {
+    .timeline::before {
+        left: 30px;
     }
-    
-    /* Desktop breakpoint - 1024px */
-    @media (min-width: 1024px) {
-      .hero {
-        padding: 48px;
-      }
-      
-      .hero-title {
-        font-size: 96px;
-      }
-      
-      .hero-subtitle {
-        font-size: 22px;
-      }
-      
-      .cta-button {
-        font-size: 18px;
-      }
+}
+
+.timeline-item {
+    display: flex;
+    gap: 2rem;
+    margin-bottom: 3rem;
+    align-items: center;
+    position: relative;
+}
+
+.timeline-item:nth-child(even) {
+    flex-direction: row-reverse;
+}
+
+@media (max-width: 768px) {
+    .timeline-item,
+    .timeline-item:nth-child(even) {
+        flex-direction: row;
+        padding-left: 80px;
     }
-  </style>
+}
+
+.timeline-marker {
+    min-width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, var(--purple), var(--gold));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    font-weight: 700;
+    box-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+    position: relative;
+    z-index: 2;
+}
+
+@media (max-width: 768px) {
+    .timeline-marker {
+        position: absolute;
+        left: 0;
+        min-width: 50px;
+        height: 50px;
+        font-size: 1.1rem;
+    }
+}
+
+.timeline-content {
+    flex: 1;
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    padding: 1.8rem;
+    border-radius: 18px;
+    border: 1px solid var(--glass-border);
+}
+
+.timeline-content h3 {
+    color: var(--gold);
+    font-size: 1.6rem;
+    margin-bottom: 0.5rem;
+}
+
+.timeline-content p {
+    color: rgba(255, 255, 255, 0.8);
+    line-height: 1.6;
+}
+
+/* ========== CTA BANNER ========== */
+.cta-banner {
+    text-align: center;
+    padding: 4rem 2rem;
+    background: linear-gradient(135deg, rgba(109, 40, 217, 0.3), rgba(212, 175, 55, 0.2));
+    border-radius: 25px;
+    position: relative;
+    overflow: hidden;
+}
+
+.cta-banner h2 {
+    font-size: 2.5rem;
+    margin-bottom: 1.5rem;
+}
+
+@media (max-width: 768px) {
+    .cta-banner h2 {
+        font-size: 1.8rem;
+    }
+}
+
+.cta-banner .cta-btn {
+    font-size: 1rem;
+    padding: 1rem 2.5rem;
+}
+
+/* ========== FOOTER ========== */
+.footer {
+    background: rgba(10, 10, 15, 0.95);
+    padding: 3rem 5%;
+    border-top: 1px solid var(--glass-border);
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 3rem;
+    max-width: 1400px;
+    margin: 0 auto 2rem;
+}
+
+.footer-section h3 {
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+    font-size: 1.4rem;
+}
+
+.footer-links {
+    list-style: none;
+}
+
+.footer-links li {
+    margin-bottom: 0.75rem;
+}
+
+.footer-links a {
+    color: rgba(255, 255, 255, 0.7);
+    text-decoration: none;
+    transition: color 0.3s ease;
+    font-size: 0.95rem;
+}
+
+.footer-links a:hover {
+    color: var(--gold);
+}
+
+.social-icons {
+    display: flex;
+    gap: 1rem;
+}
+
+.social-icon {
+    width: 40px;
+    height: 40px;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gold);
+    transition: all 0.3s ease;
+    text-decoration: none;
+    font-size: 1.1rem;
+}
+
+.social-icon:hover {
+    background: var(--gold);
+    color: var(--bg-dark);
+    transform: translateY(-3px);
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.9rem;
+}
+</style>
 </head>
 <body>
-  
-  <!-- ===== Hero Section ===== -->
-  <section class="hero">
-    <div class="hero-content">
-      <h1 class="hero-title">Feel Every Beat.</h1>
-      <p class="hero-subtitle">Your soundtrack. Everywhere.</p>
-      <button class="cta-button">Start Listening</button>
+
+<!-- Floating Particles Canvas -->
+<canvas id="particles-canvas"></canvas>
+
+<!-- Navigation -->
+<nav class="navbar">
+    <img src="logo.png" alt="Arami Lux Events" class="nav-logo">
+    <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="ourwork.html">Our Work</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="about.html#contact">Contact</a></li>
+        <li><a href="about.html#contact" class="cta-btn">Book Consultation</a></li>
+    </ul>
+    <div class="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
     </div>
-  </section>
-  
+</nav>
+
+<!-- Hero Section -->
+<section class="hero">
+    <!-- Desktop Video Background -->
+    <video class="hero-video" autoplay muted loop playsinline>
+        <source src="https://assets.mixkit.co/videos/preview/mixkit-elegant-wedding-decor-3299-large.mp4" type="video/mp4">
+    </video>
+    
+    <!-- Mobile Image Slideshow -->
+    <div class="hero-slideshow">
+        <div class="hero-slide active">
+            <img src="https://picsum.photos/800/1200?random=1" alt="Event 1">
+        </div>
+        <div class="hero-slide">
+            <img src="https://picsum.photos/800/1200?random=2" alt="Event 2">
+        </div>
+        <div class="hero-slide">
+            <img src="https://picsum.photos/800/1200?random=3" alt="Event 3">
+        </div>
+        <div class="hero-slide">
+            <img src="https://picsum.photos/800/1200?random=4" alt="Event 4">
+        </div>
+    </div>
+    
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+        <h1>We Turn Important Moments Into Unforgettable Memories.</h1>
+        <p class="hero-subtitle">Weddings • Corporate Events • Birthdays • Luxury Celebrations • And More</p>
+        <div class="hero-buttons">
+            <button class="btn-primary" onclick="window.location.href='about.html#contact'">Book Free Consultation</button>
+            <button class="btn-secondary" onclick="document.getElementById('showcase').scrollIntoView({behavior: 'smooth'})">View Recent Events</button>
+        </div>
+    </div>
+</section>
+
+<!-- Event Showcase -->
+<section id="showcase" class="section">
+    <h2 class="section-title">Recent Luxury Events</h2>
+    <div class="event-grid">
+        <div class="event-card" data-event="1">
+            <div class="event-image-container">
+                <img src="https://picsum.photos/600/400?random=1" alt="Luxury Wedding" class="event-image">
+                <div class="event-image-overlay"></div>
+                <span class="event-badge">Luxury Wedding</span>
+            </div>
+            <div class="event-content">
+                <h3 class="event-title">Elegant Garden Wedding</h3>
+                <div class="event-details">
+                    <div class="event-detail">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Abuja, Nigeria</span>
+                    </div>
+                    <div class="event-detail">
+                        <i class="fas fa-users"></i>
+                        <span>450 Guests</span>
+                    </div>
+                    <div class="event-detail">
+                        <i class="fas fa-money-bill-wave"></i>
+                        <span>₦8M–₦15M</span>
+                    </div>
+                </div>
+                <button class="event-btn" onclick="openEventPanel(1)">View Case Study <i class="fas fa-arrow-right"></i></button>
+            </div>
+        </div>
+
+        <div class="event-card" data-event="2">
+            <div class="event-image-container">
+                <img src="https://picsum.photos/600/400?random=2" alt="Corporate Gala" class="event-image">
+                <div class="event-image-overlay"></div>
+                <span class="event-badge">Corporate Gala</span>
+            </div>
+            <div class="event-content">
+                <h3 class="event-title">Annual Awards Night</h3>
+                <div class="event-details">
+                    <div class="event-detail">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Lagos, Nigeria</span>
+                    </div>
+                    <div class="event-detail">
+                        <i class="fas fa-users"></i>
+                        <span>350 Guests</span>
+                    </div>
+                    <div class="event-detail">
+                        <i class="fas fa-money-bill-wave"></i>
+                        <span>₦12M–₦20M</span>
+                    </div>
+                </div>
+                <button class="event-btn" onclick="openEventPanel(2)">View Case Study <i class="fas fa-arrow-right"></i></button>
+            </div>
+        </div>
+
+        <div class="event-card" data-event="3">
+            <div class="event-image-container">
+                <img src="https://picsum.photos/600/400?random=3" alt="Traditional Wedding" class="event-image">
+                <div class="event-image-overlay"></div>
+                <span class="event-badge">Traditional Wedding</span>
+            </div>
+            <div class="event-content">
+                <h3 class="event-title">Royal Traditional Ceremony</h3>
+                <div class="event-details">
+                    <div class="event-detail">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Port Harcourt, Nigeria</span>
+                    </div>
+                    <div class="event-detail">
+                        <i class="fas fa-users"></i>
+                        <span>600 Guests</span>
+                    </div>
+                    <div class="event-detail">
+                        <i class="fas fa-money-bill-wave"></i>
+                        <span>₦10M–₦18M</span>
+                    </div>
+                </div>
+                <button class="event-btn" onclick="openEventPanel(3)">View Case Study <i class="fas fa-arrow-right"></i></button>
+            </div>
+        </div>
+
+        <div class="event-card" data-event="4">
+            <div class="event-image-container">
+                <img src="https://picsum.photos/600/400?random=4" alt="Birthday Celebration" class="event-image">
+                <div class="event-image-overlay"></div>
+                <span class="event-badge">Birthday Celebration</span>
+            </div>
+            <div class="event-content">
+                <h3 class="event-title">Luxury 50th Birthday</h3>
+                <div class="event-details">
+                    <div class="event-detail">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Abuja, Nigeria</span>
+                    </div>
+                    <div class="event-detail">
+                        <i class="fas fa-users"></i>
+                        <span>200 Guests</span>
+                    </div>
+                    <div class="event-detail">
+                        <i class="fas fa-money-bill-wave"></i>
+                        <span>₦5M–₦10M</span>
+                    </div>
+                </div>
+                <button class="event-btn" onclick="openEventPanel(4)">View Case Study <i class="fas fa-arrow-right"></i></button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Event Details Panel -->
+<div class="event-panel" id="eventPanel">
+    <div class="panel-header">
+        <h2 class="panel-title" id="panelTitle">Event Details</h2>
+        <button class="panel-close" onclick="closeEventPanel()"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="panel-content" id="panelContent">
+        <!-- Content will be dynamically loaded -->
+    </div>
+</div>
+
+<!-- Premium Statistics -->
+<section class="section">
+    <h2 class="section-title">Premium Event Statistics</h2>
+    <div class="stats-section">
+        <div class="stats-grid">
+            <div class="stat-item">
+                <div class="stat-number" data-target="500">0</div>
+                <div class="stat-label">Events Planned</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" data-target="98">0</div>
+                <div class="stat-label">% Client Satisfaction</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" data-target="12">0</div>
+                <div class="stat-label">Years Experience</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Before & After Transformation -->
+<section class="transformation-section">
+    <h2 class="section-title">Transformation Gallery</h2>
+    <div class="transformation-wrapper">
+        <div class="ba-card" data-index="0">
+            <img src="https://picsum.photos/600/400?grayscale&random=10" class="ba-before-img" alt="Before">
+            <img src="https://picsum.photos/600/400?random=11" class="ba-after-img" alt="After">
+            <span class="ba-label ba-label-before">BEFORE</span>
+            <span class="ba-label ba-label-after">AFTER</span>
+            <div class="ba-divider">
+                <div class="ba-handle"><i class="fas fa-arrows-left-right"></i></div>
+            </div>
+        </div>
+        
+        <div class="ba-card" data-index="1">
+            <img src="https://picsum.photos/600/400?grayscale&random=20" class="ba-before-img" alt="Before">
+            <img src="https://picsum.photos/600/400?random=21" class="ba-after-img" alt="After">
+            <span class="ba-label ba-label-before">BEFORE</span>
+            <span class="ba-label ba-label-after">AFTER</span>
+            <div class="ba-divider">
+                <div class="ba-handle"><i class="fas fa-arrows-left-right"></i></div>
+            </div>
+        </div>
+    </div>
+    <a href="ourwork.html#transformations" class="view-more-btn">View More Transformations</a>
+</section>
+
+<!-- Event Timeline -->
+<section class="section">
+    <h2 class="section-title">Our Process</h2>
+    <div class="timeline">
+        <div class="timeline-item">
+            <div class="timeline-marker">1</div>
+            <div class="timeline-content">
+                <h3>Day 1 → Consultation</h3>
+                <p>We meet to understand your vision, preferences, and requirements for the perfect event.</p>
+            </div>
+        </div>
+        
+        <div class="timeline-item">
+            <div class="timeline-marker">2</div>
+            <div class="timeline-content">
+                <h3>Day 3 → Planning Meeting</h3>
+                <p>Detailed planning session where we create a comprehensive blueprint for your event.</p>
+            </div>
+        </div>
+        
+        <div class="timeline-item">
+            <div class="timeline-marker">3</div>
+            <div class="timeline-content">
+                <h3>Day 10 → Vendor Selection</h3>
+                <p>Carefully selecting and coordinating with the best vendors to bring your vision to life.</p>
+            </div>
+        </div>
+        
+        <div class="timeline-item">
+            <div class="timeline-marker">4</div>
+            <div class="timeline-content">
+                <h3>Day 20 → Venue Setup</h3>
+                <p>Our team transforms the venue into a stunning space that exceeds your expectations.</p>
+            </div>
+        </div>
+        
+        <div class="timeline-item">
+            <div class="timeline-marker">5</div>
+            <div class="timeline-content">
+                <h3>Event Day → Execution</h3>
+                <p>Flawless execution ensuring every detail is perfect while you enjoy stress-free.</p>
+            </div>
+        </div>
+        
+        <div class="timeline-item">
+            <div class="timeline-marker">6</div>
+            <div class="timeline-content">
+                <h3>After Event → Follow-up</h3>
+                <p>We ensure complete satisfaction and gather feedback for continuous improvement.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Banner -->
+<section class="section">
+    <div class="cta-banner">
+        <h2>Ready to Create Something Unforgettable?</h2>
+        <button class="cta-btn" onclick="window.location.href='about.html#contact'">Start Planning Your Event</button>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="footer-content">
+        <div class="footer-section">
+            <img src="logo.png" alt="Arami Lux Events" class="nav-logo" style="margin-bottom: 1rem;">
+            <p style="color: rgba(255,255,255,0.7);">Creating unforgettable luxury events across Nigeria.</p>
+        </div>
+        <div class="footer-section">
+            <h3>Quick Links</h3>
+            <ul class="footer-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="ourwork.html">Our Work</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="about.html#contact">Contact</a></li>
+            </ul>
+        </div>
+        <div class="footer-section">
+            <h3>Services</h3>
+            <ul class="footer-links">
+                <li><a href="#">Weddings</a></li>
+                <li><a href="#">Corporate Events</a></li>
+                <li><a href="#">Birthday Parties</a></li>
+                <li><a href="#">Traditional Ceremonies</a></li>
+            </ul>
+        </div>
+        <div class="footer-section">
+            <h3>Follow Us</h3>
+            <div class="social-icons">
+                <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="social-icon"><i class="fab fa-facebook"></i></a>
+                <a href="#" class="social-icon"><i class="fab fa-whatsapp"></i></a>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2025 Arami Lux Events. All Rights Reserved.</p>
+    </div>
+</footer>
+
+<script>
+// ========== EVENT DATA ========== 
+const eventData = {
+    1: {
+        title: "Elegant Garden Wedding",
+        image: "https://picsum.photos/1200/600?random=1",
+        location: "Abuja, Nigeria",
+        guests: "450 Guests",
+        budget: "₦8M–₦15M Budget",
+        date: "June 15, 2024",
+        venue: "Royal Gardens, Asokoro",
+        description: "A breathtaking garden wedding that combined modern elegance with natural beauty. The venue was transformed into a romantic wonderland featuring cascading floral arrangements, ambient lighting, and luxurious seating. Every detail was meticulously planned to create an unforgettable celebration of love.",
+        highlights: "Custom floral arches, live band performance, gourmet 5-course dinner, professional photography and videography, luxury transportation for guests",
+        testimonial: "Arami Lux Events made our dream wedding a reality. Every moment was perfect!"
+    },
+    2: {
+        title: "Annual Awards Night",
+        image: "https://picsum.photos/1200/600?random=2",
+        location: "Lagos, Nigeria",
+        guests: "350 Guests",
+        budget: "₦12M–₦20M Budget",
+        date: "March 20, 2024",
+        venue: "Eko Hotel & Suites",
+        description: "A prestigious corporate gala celebrating excellence in the industry. The event featured state-of-the-art audiovisual production, elegant stage design, and sophisticated décor that reflected the corporate brand identity while maintaining a luxurious atmosphere.",
+        highlights: "LED stage production, celebrity host, branded décor elements, premium catering, valet parking service",
+        testimonial: "The most successful corporate event we've ever hosted. Absolutely professional!"
+    },
+    3: {
+        title: "Royal Traditional Ceremony",
+        image: "https://picsum.photos/1200/600?random=3",
+        location: "Port Harcourt, Nigeria",
+        guests: "600 Guests",
+        budget: "₦10M–₦18M Budget",
+        date: "August 5, 2024",
+        venue: "Cultural Center, GRA",
+        description: "A magnificent traditional wedding that honored cultural heritage while incorporating modern luxury. The ceremony featured authentic traditional décor, cultural performances, and meticulous attention to ceremonial protocols, creating a perfect blend of tradition and elegance.",
+        highlights: "Traditional décor and attire, cultural dance troupe, traditional cuisine with modern twist, ceremonial coordination",
+        testimonial: "They respected our traditions while adding modern luxury. Simply exceptional!"
+    },
+    4: {
+        title: "Luxury 50th Birthday Party",
+        image: "https://picsum.photos/1200/600?random=4",
+        location: "Abuja, Nigeria",
+        guests: "200 Guests",
+        budget: "₦5M–₦10M Budget",
+        date: "November 12, 2024",
+        venue: "Transcorp Hilton",
+        description: "An intimate yet opulent birthday celebration that perfectly captured the celebrant's personality and style. The event featured elegant décor in gold and champagne tones, personalized details throughout, and entertainment that kept guests engaged all evening.",
+        highlights: "Custom cake design, DJ and live saxophonist, photo booth with props, personalized party favors, champagne tower",
+        testimonial: "My milestone birthday was absolutely spectacular! Every guest was amazed. Thank you!"
+    }
+};
+
+// ========== OPEN EVENT PANEL ========== 
+function openEventPanel(eventId) {
+    const panel = document.getElementById('eventPanel');
+    const event = eventData[eventId];
+    
+    document.getElementById('panelTitle').textContent = event.title;
+    document.getElementById('panelContent').innerHTML = `
+        <img src="${event.image}" alt="${event.title}" class="panel-image">
+        <div class="panel-info">
+            <div class="panel-info-item">
+                <h4><i class="fas fa-calendar"></i> Event Date</h4>
+                <p>${event.date}</p>
+            </div>
+            <div class="panel-info-item">
+                <h4><i class="fas fa-map-marker-alt"></i> Location</h4>
+                <p>${event.location}</p>
+            </div>
+            <div class="panel-info-item">
+                <h4><i class="fas fa-building"></i> Venue</h4>
+                <p>${event.venue}</p>
+            </div>
+            <div class="panel-info-item">
+                <h4><i class="fas fa-users"></i> Guest Count</h4>
+                <p>${event.guests}</p>
+            </div>
+            <div class="panel-info-item">
+                <h4><i class="fas fa-money-bill-wave"></i> Budget Range</h4>
+                <p>${event.budget}</p>
+            </div>
+        </div>
+        <div class="panel-description">
+            <h3 style="color: var(--gold); margin-bottom: 1rem;">About This Event</h3>
+            <p style="margin-bottom: 1.5rem;">${event.description}</p>
+            <h4 style="color: var(--gold); margin-bottom: 0.5rem;">Event Highlights</h4>
+            <p style="margin-bottom: 1.5rem;">${event.highlights}</p>
+            <h4 style="color: var(--gold); margin-bottom: 0.5rem;">Client Testimonial</h4>
+            <p style="font-style: italic;">"${event.testimonial}"</p>
+        </div>
+    `;
+    
+    panel.classList.add('active');
+    document.body.style.overflow = 'hidden';
+}
+
+function closeEventPanel() {
+    const panel = document.getElementById('eventPanel');
+    panel.classList.remove('active');
+    document.body.style.overflow = 'auto';
+}
+
+// ========== NAVIGATION SCROLL EFFECT ==========
+window.addEventListener('scroll', () => {
+    const navbar = document.querySelector('.navbar');
+    if (window.scrollY > 100) {
+        navbar.classList.add('scrolled');
+    } else {
+        navbar.classList.remove('scrolled');
+    }
+});
+
+// ========== MOBILE MENU ==========
+const hamburger = document.querySelector('.hamburger');
+const navLinks = document.querySelector('.nav-links');
+
+hamburger.addEventListener('click', () => {
+    navLinks.classList.toggle('active');
+});
+
+document.querySelectorAll('.nav-links a').forEach(link => {
+    link.addEventListener('click', () => {
+        navLinks.classList.remove('active');
+    });
+});
+
+// ========== MOBILE HERO SLIDESHOW ==========
+let currentSlide = 0;
+const slides = document.querySelectorAll('.hero-slide');
+const totalSlides = slides.length;
+
+function showSlide(index) {
+    slides.forEach(slide => slide.classList.remove('active'));
+    slides[index].classList.add('active');
+}
+
+function nextSlide() {
+    currentSlide = (currentSlide + 1) % totalSlides;
+    showSlide(currentSlide);
+}
+
+// Auto-advance slideshow every 4 seconds on mobile
+if (window.innerWidth <= 768) {
+    setInterval(nextSlide, 4000);
+}
+
+// ========== GSAP ANIMATIONS ==========
+gsap.registerPlugin(ScrollTrigger);
+
+// Hero content slide in
+window.addEventListener('load', () => {
+    gsap.to('.hero-content', {
+        opacity: 1,
+        y: 0,
+        duration: 1.2,
+        ease: 'power3.out',
+        delay: 0.5
+    });
+});
+
+// Event cards animation
+gsap.utils.toArray('.event-card').forEach((card, index) => {
+    gsap.from(card, {
+        scrollTrigger: {
+            trigger: card,
+            start: 'top 85%',
+            toggleActions: 'play none none none'
+        },
+        opacity: 0,
+        y: 60,
+        duration: 0.8,
+        delay: index * 0.15,
+        ease: 'power2.out'
+    });
+});
+
+// Statistics animation with counter
+const statItems = document.querySelectorAll('.stat-item');
+const statNumbers = document.querySelectorAll('.stat-number');
+
+ScrollTrigger.create({
+    trigger: '.stats-section',
+    start: 'top 70%',
+    onEnter: () => {
+        statItems.forEach((item, index) => {
+            gsap.to(item, {
+                opacity: 1,
+                duration: 0.6,
+                delay: index * 0.2
+            });
+            
+            const target = parseInt(statNumbers[index].getAttribute('data-target'));
+            animateCounter(statNumbers[index], target);
+        });
+    },
+    once: true
+});
+
+function animateCounter(element, target) {
+    let current = 0;
+    const increment = target / 100;
+    const timer = setInterval(() => {
+        current += increment;
+        if (current >= target) {
+            element.textContent = target + (target === 98 ? '' : '+');
+            clearInterval(timer);
+        } else {
+            element.textContent = Math.floor(current) + (target === 98 ? '' : '+');
+        }
+    }, 20);
+}
+
+// Timeline animation
+gsap.utils.toArray('.timeline-item').forEach((item, index) => {
+    gsap.from(item, {
+        scrollTrigger: {
+            trigger: item,
+            start: 'top 80%',
+            toggleActions: 'play none none none'
+        },
+        opacity: 0,
+        x: index % 2 === 0 ? -100 : 100,
+        duration: 0.8,
+        ease: 'power2.out'
+    });
+});
+
+// Transformation cards animation
+gsap.utils.toArray('.ba-card').forEach((card, index) => {
+    gsap.from(card, {
+        scrollTrigger: {
+            trigger: card,
+            start: 'top 80%',
+            toggleActions: 'play none none none'
+        },
+        opacity: 0,
+        scale: 0.9,
+        duration: 0.8,
+        delay: index * 0.2,
+        ease: 'back.out(1.2)'
+    });
+});
+
+// CTA banner animation
+gsap.from('.cta-banner', {
+    scrollTrigger: {
+        trigger: '.cta-banner',
+        start: 'top 80%',
+        toggleActions: 'play none none none'
+    },
+    opacity: 0,
+    scale: 0.95,
+    duration: 0.8,
+    ease: 'power2.out'
+});
+
+// ========== BEFORE & AFTER SLIDER ==========
+const baCards = document.querySelectorAll('.ba-card');
+
+baCards.forEach(card => {
+    let isDragging = false;
+    
+    const handleMove = (e) => {
+        if (!isDragging) return;
+        
+        const rect = card.getBoundingClientRect();
+        const x = (e.type.includes('mouse') ? e.clientX : e.touches[0].clientX) - rect.left;
+        const percentage = (x / rect.width) * 100;
+        
+        const constrainedPercentage = Math.max(0, Math.min(100, percentage));
+        
+        const afterImage = card.querySelector('.ba-after-img');
+        const divider = card.querySelector('.ba-divider');
+        
+        afterImage.style.clipPath = `inset(0 ${100 - constrainedPercentage}% 0 0)`;
+        divider.style.left = `${constrainedPercentage}%`;
+    };
+    
+    // Mouse events
+    card.addEventListener('mousedown', () => { isDragging = true; });
+    document.addEventListener('mouseup', () => { isDragging = false; });
+    document.addEventListener('mousemove', handleMove);
+    
+    // Touch events
+    card.addEventListener('touchstart', () => { isDragging = true; });
+    document.addEventListener('touchend', () => { isDragging = false; });
+    document.addEventListener('touchmove', handleMove);
+});
+
+// ========== FLOATING PARTICLES ==========
+const canvas = document.getElementById('particles-canvas');
+const ctx = canvas.getContext('2d');
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+const particles = [];
+const particleCount = 50;
+
+class Particle {
+    constructor() {
+        this.x = Math.random() * canvas.width;
+        this.y = Math.random() * canvas.height;
+        this.size = Math.random() * 3 + 1;
+        this.speedX = Math.random() * 1 - 0.5;
+        this.speedY = Math.random() * 1 - 0.5;
+        this.opacity = Math.random() * 0.5 + 0.2;
+    }
+    
+    update() {
+        this.x += this.speedX;
+        this.y += this.speedY;
+        
+        if (this.x > canvas.width) this.x = 0;
+        if (this.x < 0) this.x = canvas.width;
+        if (this.y > canvas.height) this.y = 0;
+        if (this.y < 0) this.y = canvas.height;
+    }
+    
+    draw() {
+        ctx.fillStyle = `rgba(212, 175, 55, ${this.opacity})`;
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fill();
+    }
+}
+
+for (let i = 0; i < particleCount; i++) {
+    particles.push(new Particle());
+}
+
+function animateParticles() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    particles.forEach(particle => {
+        particle.update();
+        particle.draw();
+    });
+    requestAnimationFrame(animateParticles);
+}
+
+animateParticles();
+
+window.addEventListener('resize', () => {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+});
+</script>
+
 </body>
 </html>

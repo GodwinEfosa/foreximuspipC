@@ -1,0 +1,706 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FantaC Admin — Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+:root {
+  --bg: #0a0a0a;
+  --fg: #f5efe8;
+  --muted: #b5a99b;
+  --surface: #121212;
+  --surface-2: #1a1a1a;
+  --surface-3: #1e1e1e;
+  --border: #2a241f;
+  --border-light: rgba(42,36,31,.5);
+  --primary: #ff6a1a;
+  --primary-dim: rgba(255,106,26,.15);
+  --primary-glow: rgba(255,106,26,.35);
+  --green: #22c55e;
+  --green-dim: rgba(34,197,94,.12);
+  --blue: #3b82f6;
+  --blue-dim: rgba(59,130,246,.12);
+  --purple: #a855f7;
+  --purple-dim: rgba(168,85,247,.12);
+  --sidebar-w: 240px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--bg);color:var(--fg);font-family:Inter,system-ui,sans-serif;font-size:14px}
+h1,h2,h3,h4,h5{font-family:"Space Grotesk",sans-serif;letter-spacing:-0.02em}
+a{text-decoration:none}
+button{cursor:pointer;font-family:inherit}
+input,select{font-family:inherit}
+
+/* ── LAYOUT ── */
+.app{display:flex;height:100vh;overflow:hidden}
+
+/* ── SIDEBAR ── */
+.sidebar{
+  width:var(--sidebar-w);min-width:var(--sidebar-w);
+  background:var(--surface);border-right:1px solid var(--border);
+  display:flex;flex-direction:column;overflow-y:auto;z-index:10;
+  transition:transform .25s ease;
+}
+.sidebar-brand{padding:1.25rem 1rem;display:flex;align-items:center;gap:.55rem;border-bottom:1px solid var(--border)}
+.sidebar-brand img{
+    width: 4em;
+    border-radius: 0.5em;
+}
+.brand-icon{width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,#ff7f2f,#ff4f00);display:inline-grid;place-items:center;font-weight:700;font-family:"Space Grotesk",sans-serif;font-size:1rem;color:#fff;flex-shrink:0}
+.brand-text{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:1.05rem}
+.grad-text{background:linear-gradient(135deg,#ff7f2f,#ff4f00);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sidebar-label{font-size:.65rem;font-weight:600;letter-spacing:.18em;color:var(--muted);padding:1rem 1rem .4rem}
+.nav-item{display:flex;align-items:center;gap:.65rem;padding:.65rem 1rem;border-radius:10px;margin:.15rem .5rem;color:var(--muted);font-size:.88rem;font-weight:500;transition:background .15s,color .15s;border:none;background:transparent;width:calc(100% - 1rem);text-align:left}
+.nav-item i{width:16px;text-align:center;font-size:.85rem}
+.nav-item:hover{background:var(--surface-2);color:var(--fg)}
+.nav-item.active{background:var(--primary-dim);color:var(--primary)}
+.sidebar-footer{margin-top:auto;padding:1rem;border-top:1px solid var(--border)}
+.admin-badge{display:flex;align-items:center;gap:.6rem;padding:.6rem .8rem;background:var(--surface-2);border-radius:10px}
+.admin-avatar{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#ff7f2f,#ff4f00);display:grid;place-items:center;font-size:.75rem;font-weight:700;color:#fff;flex-shrink:0}
+.admin-info .name{font-size:.82rem;font-weight:600;color:var(--fg)}
+.admin-info .role{font-size:.72rem;color:var(--muted)}
+
+/* ── MOBILE SIDEBAR OVERLAY ── */
+.sidebar-scrim{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:9}
+.sidebar-scrim.open{display:block}
+
+/* ── MAIN ── */
+.main{flex:1;display:flex;flex-direction:column;overflow:hidden;min-width:0}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:1rem 1.5rem;border-bottom:1px solid var(--border);background:var(--surface);flex-shrink:0;gap:.75rem}
+.topbar-left{display:flex;align-items:center;gap:.75rem;min-width:0}
+.topbar-left h1{font-size:1.15rem;white-space:nowrap}
+.topbar-left p{color:var(--muted);font-size:.8rem;margin-top:.15rem;white-space:nowrap}
+.topbar-right{display:flex;align-items:center;gap:.75rem;flex-shrink:0}
+.topbar-btn{width:36px;height:36px;border:1px solid var(--border);border-radius:10px;background:var(--surface-2);color:var(--muted);display:grid;place-items:center;font-size:.82rem;position:relative;flex-shrink:0}
+.menu-btn{display:none}
+.export-btn{display:flex;align-items:center;gap:.45rem;padding:.55rem 1rem;border:none;background:linear-gradient(135deg,#ff7f2f,#ff4f00);color:#fff;border-radius:10px;font-size:.82rem;font-weight:600;box-shadow:0 0 20px var(--primary-glow);white-space:nowrap}
+.content{flex:1;overflow-y:auto;padding:1.5rem}
+
+/* ── PAGES ── */
+.page{display:none}
+.page.active{display:block}
+
+/* ── LOADING BAR ── */
+.loading-bar{position:fixed;top:0;left:0;height:2px;background:linear-gradient(90deg,#ff7f2f,#ff4f00);width:0%;transition:width .3s ease;z-index:200}
+.loading-bar.active{width:70%}
+.loading-bar.done{width:100%;opacity:0;transition:width .2s ease,opacity .3s ease .1s}
+
+/* ── STAT CARDS ── */
+.stat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-bottom:1.5rem}
+.stat-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:1.1rem 1.2rem;position:relative;overflow:hidden}
+.stat-card::before{content:"";position:absolute;top:-40px;right:-40px;width:120px;height:120px;border-radius:50%;opacity:.6}
+.stat-card.orange::before{background:radial-gradient(circle,rgba(255,106,26,.25),transparent 70%)}
+.stat-card.green::before{background:radial-gradient(circle,rgba(34,197,94,.2),transparent 70%)}
+.stat-card.blue::before{background:radial-gradient(circle,rgba(59,130,246,.2),transparent 70%)}
+.stat-card.purple::before{background:radial-gradient(circle,rgba(168,85,247,.2),transparent 70%)}
+.stat-label{font-size:.75rem;color:var(--muted);font-weight:500;letter-spacing:.04em}
+.stat-val{font-family:"Space Grotesk",sans-serif;font-size:2rem;font-weight:700;margin:.25rem 0;line-height:1}
+.stat-sub{font-size:.72rem;color:var(--muted)}
+.stat-icon{position:absolute;top:1rem;right:1rem;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:.85rem}
+.stat-icon.orange{background:var(--primary-dim);color:var(--primary)}
+.stat-icon.green{background:var(--green-dim);color:var(--green)}
+.stat-icon.blue{background:var(--blue-dim);color:var(--blue)}
+.stat-icon.purple{background:var(--purple-dim);color:var(--purple)}
+
+/* ── SKELETON ── */
+.skeleton{background:linear-gradient(90deg,var(--surface-2) 25%,var(--surface-3) 50%,var(--surface-2) 75%);background-size:200% 100%;animation:shimmer 1.4s infinite;border-radius:8px}
+@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+.skeleton-val{height:2rem;width:60px}
+.skeleton-sub{height:.7rem;width:100px;margin-top:.3rem}
+
+/* ── SECTION HEADER ── */
+.section-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;gap:.75rem;flex-wrap:wrap}
+.section-title{font-size:1rem;font-weight:600}
+.section-sub{color:var(--muted);font-size:.78rem;margin-top:.1rem}
+.badge{display:inline-flex;align-items:center;gap:.35rem;font-size:.72rem;font-weight:600;padding:.3rem .65rem;border-radius:999px}
+.badge.fan{background:var(--blue-dim);color:var(--blue)}
+.badge.artist{background:var(--purple-dim);color:var(--purple)}
+.badge.orange{background:var(--primary-dim);color:var(--primary)}
+.badge.green{background:var(--green-dim);color:var(--green)}
+
+/* ── TABLE ── */
+.table-wrap{background:var(--surface);border:1px solid var(--border);border-radius:16px;overflow:hidden;margin-bottom:1.5rem}
+.table-header{display:flex;align-items:center;justify-content:space-between;padding:1rem 1.25rem;border-bottom:1px solid var(--border);gap:.75rem;flex-wrap:wrap}
+.search-box{display:flex;align-items:center;gap:.5rem;background:var(--surface-2);border:1px solid var(--border);border-radius:10px;padding:.5rem .85rem;color:var(--muted);font-size:.82rem;width:200px}
+.search-box input{background:transparent;border:none;color:var(--fg);font-size:.82rem;outline:none;width:100%}
+.search-box input::placeholder{color:var(--muted)}
+table{width:100%;border-collapse:collapse}
+thead th{text-align:left;padding:.7rem 1.25rem;font-size:.72rem;font-weight:600;letter-spacing:.08em;color:var(--muted);background:var(--surface-2);border-bottom:1px solid var(--border);white-space:nowrap}
+tbody tr{border-bottom:1px solid var(--border-light);transition:background .12s}
+tbody tr:last-child{border-bottom:none}
+tbody tr:hover{background:rgba(255,255,255,.02)}
+tbody td{padding:.8rem 1.25rem;font-size:.84rem;vertical-align:middle}
+.td-muted{color:var(--muted)}
+.td-name{font-weight:500}
+.empty-row td{text-align:center;color:var(--muted);padding:2.5rem;font-size:.9rem}
+.empty-icon{font-size:2rem;margin-bottom:.5rem;opacity:.4}
+
+/* ── DELETE ROW BTN ── */
+.del-btn{width:28px;height:28px;border:1px solid var(--border);border-radius:7px;background:transparent;color:var(--muted);display:grid;place-items:center;font-size:.75rem;transition:all .15s;flex-shrink:0}
+.del-btn:hover{border-color:#ef4444;color:#ef4444;background:rgba(239,68,68,.08)}
+
+/* ── SURVEY ── */
+.survey-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.survey-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:1.25rem}
+.survey-total{font-size:.78rem;color:var(--muted);margin-bottom:1rem}
+.survey-bar-item{margin-bottom:1rem}
+.survey-bar-label{display:flex;justify-content:space-between;margin-bottom:.4rem;font-size:.8rem}
+.survey-bar-label span:first-child{color:var(--fg);max-width:75%;line-height:1.3}
+.survey-bar-label .pct{color:var(--primary);font-weight:700;flex-shrink:0}
+.bar-track{height:8px;background:var(--surface-2);border-radius:999px;overflow:hidden}
+.bar-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#ff7f2f,#ff4f00);transition:width .6s cubic-bezier(.4,0,.2,1)}
+.donut-wrap{display:flex;align-items:center;justify-content:center;padding:1rem 0}
+.donut-legend{margin-top:1rem;display:flex;flex-direction:column;gap:.55rem}
+.legend-item{display:flex;align-items:center;gap:.5rem;font-size:.78rem}
+.legend-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.legend-label{color:var(--muted);flex:1}
+.legend-val{color:var(--fg);font-weight:600}
+
+/* ── PAGINATION ── */
+.pagination{display:flex;align-items:center;justify-content:space-between;padding:.8rem 1.25rem;border-top:1px solid var(--border);font-size:.78rem;color:var(--muted);flex-wrap:wrap;gap:.5rem}
+.page-btns{display:flex;gap:.35rem;flex-wrap:wrap}
+.page-btn{width:28px;height:28px;border:1px solid var(--border);border-radius:7px;background:var(--surface-2);color:var(--muted);display:grid;place-items:center;font-size:.75rem;cursor:pointer}
+.page-btn.active{background:var(--primary);border-color:var(--primary);color:#fff}
+.page-btn:hover:not(.active){background:var(--surface-3);color:var(--fg)}
+
+/* ── ERROR BANNER ── */
+.error-banner{background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.3);border-radius:12px;padding:.85rem 1rem;font-size:.84rem;color:#ef4444;display:flex;align-items:center;gap:.6rem;margin-bottom:1rem}
+.error-banner.hidden{display:none}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
+
+/* ── TOAST ── */
+.toast{position:fixed;bottom:1.5rem;right:1.5rem;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:.8rem 1.2rem;font-size:.84rem;box-shadow:0 8px 32px rgba(0,0,0,.5);display:flex;align-items:center;gap:.6rem;transform:translateY(80px);opacity:0;transition:all .3s cubic-bezier(.4,0,.2,1);z-index:100;max-width:90vw}
+.toast.show{transform:translateY(0);opacity:1}
+.toast.error i{color:#ef4444}
+.toast i{color:var(--primary)}
+
+/* ── CLEAR BTN ── */
+.clear-btn{display:flex;align-items:center;gap:.4rem;padding:.45rem .9rem;border:1px solid var(--border);background:var(--surface-2);color:var(--muted);border-radius:9px;font-size:.78rem;transition:all .15s}
+.clear-btn:hover{border-color:#ef4444;color:#ef4444;background:rgba(239,68,68,.08)}
+.clear-btn:disabled{opacity:.4;cursor:not-allowed}
+
+/* ── CONFIRM MODAL ── */
+.modal-backdrop{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:50;align-items:center;justify-content:center;padding:1rem}
+.modal-backdrop.open{display:flex}
+.modal{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:1.5rem;max-width:380px;width:100%}
+.modal h3{font-size:1rem;margin-bottom:.5rem}
+.modal p{color:var(--muted);font-size:.84rem;margin-bottom:1.25rem;line-height:1.5}
+.modal-btns{display:flex;gap:.65rem;justify-content:flex-end}
+.modal-cancel{padding:.55rem 1rem;border:1px solid var(--border);background:var(--surface-2);color:var(--muted);border-radius:9px;font-size:.84rem}
+.modal-confirm{padding:.55rem 1rem;border:none;background:#ef4444;color:#fff;border-radius:9px;font-size:.84rem;font-weight:600}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  .stat-row{grid-template-columns:repeat(2,1fr)}
+  .survey-grid{grid-template-columns:1fr}
+}
+@media(max-width:640px){
+  .sidebar{position:fixed;top:0;left:0;height:100%;transform:translateX(-100%);z-index:10}
+  .sidebar.open{transform:translateX(0)}
+  .menu-btn{display:grid}
+  .stat-row{grid-template-columns:1fr 1fr}
+  .export-btn span{display:none}
+  .topbar{padding:.85rem 1rem}
+  .content{padding:1rem}
+  .search-box{width:100%}
+  .table-header{flex-direction:column;align-items:flex-start}
+}
+  </style>
+</head>
+<body>
+<div class="loading-bar" id="loadingBar"></div>
+
+<!-- Mobile sidebar scrim -->
+<div class="sidebar-scrim" id="sidebarScrim"></div>
+
+<div class="app">
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <img src="img/real-logo.png" alt="">
+      <span style="margin-left:auto;font-size:.65rem;background:var(--primary-dim);color:var(--primary);padding:.2rem .5rem;border-radius:999px;font-weight:600;">ADMIN</span>
+    </div>
+    <div class="sidebar-label">MAIN</div>
+    <button class="nav-item active" data-page="overview"><i class="fa-solid fa-chart-pie"></i> Overview</button>
+    <button class="nav-item" data-page="fans"><i class="fa-solid fa-users"></i> Fan Submissions</button>
+    <button class="nav-item" data-page="artists"><i class="fa-solid fa-music"></i> Artist Submissions</button>
+    <button class="nav-item" data-page="survey"><i class="fa-solid fa-poll"></i> Survey Results</button>
+    <div class="sidebar-label">SETTINGS</div>
+    <button class="nav-item" onclick="showToast('Feature coming soon!')"><i class="fa-solid fa-gear"></i> Settings</button>
+    <button class="nav-item" onclick="showToast('Logged out!')"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</button>
+    <div class="sidebar-footer">
+      <div class="admin-badge">
+        <div class="admin-avatar">A</div>
+        <div class="admin-info"><div class="name">FantaC Admin</div><div class="role">Super Admin</div></div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <div class="main">
+    <div class="topbar">
+      <div class="topbar-left">
+        <button class="topbar-btn menu-btn" id="menuBtn" aria-label="Open menu"><i class="fa-solid fa-bars"></i></button>
+        <div>
+          <h1 id="pageTitle">Overview</h1>
+          <p id="pageDesc">All submissions at a glance</p>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <button class="topbar-btn" id="refreshBtn" onclick="refreshData()"><i class="fa-solid fa-rotate-right"></i></button>
+        <button class="export-btn" onclick="exportCSV()"><i class="fa-solid fa-download"></i> <span>Export CSV</span></button>
+      </div>
+    </div>
+
+    <div class="content">
+      <div class="error-banner hidden" id="globalError">
+        <i class="fa-solid fa-circle-exclamation"></i>
+        <span id="globalErrorMsg">Could not connect to Supabase.</span>
+      </div>
+
+      <!-- ══ OVERVIEW ══ -->
+      <div class="page active" id="page-overview">
+        <div class="stat-row" id="overviewStats">
+          <div class="stat-card orange"><div class="stat-icon orange"><i class="fa-solid fa-users"></i></div><div class="stat-label">TOTAL FANS</div><div class="skeleton skeleton-val"></div><div class="skeleton skeleton-sub" style="margin-top:.4rem"></div></div>
+          <div class="stat-card purple"><div class="stat-icon purple"><i class="fa-solid fa-music"></i></div><div class="stat-label">TOTAL ARTISTS</div><div class="skeleton skeleton-val"></div><div class="skeleton skeleton-sub" style="margin-top:.4rem"></div></div>
+          <div class="stat-card green"><div class="stat-icon green"><i class="fa-solid fa-poll"></i></div><div class="stat-label">SURVEY RESPONSES</div><div class="skeleton skeleton-val"></div><div class="skeleton skeleton-sub" style="margin-top:.4rem"></div></div>
+          <div class="stat-card blue"><div class="stat-icon blue"><i class="fa-solid fa-envelope"></i></div><div class="stat-label">TOTAL SIGNUPS</div><div class="skeleton skeleton-val"></div><div class="skeleton skeleton-sub" style="margin-top:.4rem"></div></div>
+        </div>
+      </div>
+
+      <!-- ══ FANS ══ -->
+      <div class="page" id="page-fans">
+        <div class="section-header">
+          <div><div class="section-title">Fan Submissions</div><div class="section-sub">All fans who joined the waitlist</div></div>
+          <button class="clear-btn" id="clearFansBtn" onclick="clearTable('fans')"><i class="fa-solid fa-trash"></i> Clear All</button>
+        </div>
+        <div class="table-wrap">
+          <div class="table-header">
+            <div class="search-box"><i class="fa-solid fa-magnifying-glass"></i><input type="text" placeholder="Search fans…" id="fanSearch" oninput="renderFanTable()" /></div>
+            <span class="badge fan" id="fanTableBadge">0 fans</span>
+          </div>
+          <div style="overflow-x:auto">
+            <table>
+              <thead><tr><th>#</th><th>FULL NAME</th><th>EMAIL</th><th>COUNTRY</th><th>FAVORITE ARTIST</th><th>JOINED</th><th></th></tr></thead>
+              <tbody id="fanTableBody"></tbody>
+            </table>
+          </div>
+          <div class="pagination"><span id="fanPagInfo">Showing 0 of 0</span><div class="page-btns" id="fanPageBtns"></div></div>
+        </div>
+      </div>
+
+      <!-- ══ ARTISTS ══ -->
+      <div class="page" id="page-artists">
+        <div class="section-header">
+          <div><div class="section-title">Artist Submissions</div><div class="section-sub">All artists who joined the waitlist</div></div>
+          <button class="clear-btn" id="clearArtistBtn" onclick="clearTable('artist')"><i class="fa-solid fa-trash"></i> Clear All</button>
+        </div>
+        <div class="table-wrap">
+          <div class="table-header">
+            <div class="search-box"><i class="fa-solid fa-magnifying-glass"></i><input type="text" placeholder="Search artists…" id="artistSearch" oninput="renderArtistTable()" /></div>
+            <span class="badge artist" id="artistTableBadge">0 artists</span>
+          </div>
+          <div style="overflow-x:auto">
+            <table>
+              <thead><tr><th>#</th><th>STAGE NAME</th><th>HANDLE</th><th>EMAIL</th><th>COUNTRY</th><th>GENRE</th><th>JOINED</th><th></th></tr></thead>
+              <tbody id="artistTableBody"></tbody>
+            </table>
+          </div>
+          <div class="pagination"><span id="artistPagInfo">Showing 0 of 0</span><div class="page-btns" id="artistPageBtns"></div></div>
+        </div>
+      </div>
+
+      <!-- ══ SURVEY ══ -->
+      <div class="page" id="page-survey">
+        <div class="section-header">
+          <div><div class="section-title">Survey Results</div><div class="section-sub">What frustrates fans most about being a fan today</div></div>
+          <button class="clear-btn" id="clearSurveyBtn" onclick="clearTable('survey')"><i class="fa-solid fa-trash"></i> Clear Survey Data</button>
+        </div>
+        <div class="survey-grid">
+          <div class="survey-card">
+            <div style="font-weight:600;margin-bottom:.2rem">Response Breakdown</div>
+            <div class="survey-total" id="surveyTotal">Loading…</div>
+            <div id="surveyBars"></div>
+          </div>
+          <div class="survey-card">
+            <div style="font-weight:600;margin-bottom:1rem">Visual Summary</div>
+            <div class="donut-wrap"><canvas id="donutChart" width="180" height="180"></canvas></div>
+            <div class="donut-legend" id="donutLegend"></div>
+          </div>
+        </div>
+        <div class="table-wrap" style="margin-top:1.5rem">
+          <div class="table-header">
+            <div style="font-weight:600;font-size:.9rem">Individual Responses</div>
+            <span class="badge orange" id="surveyCountBadge">0 responses</span>
+          </div>
+          <div style="overflow-x:auto">
+            <table>
+              <thead><tr><th>#</th><th>RESPONSE</th><th>SUBMITTED</th><th></th></tr></thead>
+              <tbody id="surveyTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- CONFIRM MODAL -->
+<div class="modal-backdrop" id="confirmModal">
+  <div class="modal">
+    <h3 id="modalTitle">Delete entry?</h3>
+    <p id="modalBody">This cannot be undone.</p>
+    <div class="modal-btns">
+      <button class="modal-cancel" onclick="closeModal()">Cancel</button>
+      <button class="modal-confirm" id="modalConfirmBtn">Delete</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"><i class="fa-solid fa-circle-check"></i> <span id="toastMsg"></span></div>
+
+<script>
+const SUPABASE_URL     = 'https://nqzlqpqtmaabmkogjwhk.supabase.co';
+const SUPABASE_ANON_KEY= 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5xemxxcHF0bWFhYm1rb2dqd2hrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzgxNzgzMjEsImV4cCI6MjA5Mzc1NDMyMX0.f3tnx2CGdt909zJQ0_IllxkvJytHXHYxH5gg6nhOky8';
+const { createClient } = window.supabase;
+const sb = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+let cache = { fans:[], artists:[], survey:[] };
+
+const SURVEY_OPTIONS = [
+  "I feel invisible to the artist I love",
+  "I always miss ticket sales and announcements",
+  "My loyalty means nothing - no rewards for showing up",
+  "The fan community is scattered and hard to find",
+  "I never get exclusive or behind-the-scenes content"
+];
+const COLORS = ["#ff6a1a","#3b82f6","#a855f7","#22c55e","#f59e0b"];
+
+// ── Loading bar ──
+const loadingBar = document.getElementById("loadingBar");
+function startLoad(){ loadingBar.classList.remove("done"); loadingBar.classList.add("active"); }
+function endLoad(){ loadingBar.classList.remove("active"); loadingBar.classList.add("done"); setTimeout(()=>loadingBar.classList.remove("done"),500); }
+
+// ── Spin keyframe ──
+document.head.insertAdjacentHTML('beforeend','<style>@keyframes spin{to{transform:rotate(360deg)}}</style>');
+
+// ── Mobile sidebar ──
+const sidebar    = document.getElementById("sidebar");
+const scrim      = document.getElementById("sidebarScrim");
+const menuBtn    = document.getElementById("menuBtn");
+function openSidebar(){ sidebar.classList.add("open"); scrim.classList.add("open"); }
+function closeSidebar(){ sidebar.classList.remove("open"); scrim.classList.remove("open"); }
+menuBtn.addEventListener("click", openSidebar);
+scrim.addEventListener("click", closeSidebar);
+
+// ── Fetch ──
+async function fetchTable(table){
+  const { data, error } = await sb.from(table).select('*').order('created_at',{ascending:true});
+  if(error) throw error;
+  return data||[];
+}
+async function fetchAll(){
+  startLoad(); hideError();
+  const icon = document.querySelector("#refreshBtn i");
+  icon.style.animation="spin 1s linear infinite";
+  try {
+    const [fans,artists,survey] = await Promise.all([
+      fetchTable('fans'), fetchTable('artist'), fetchTable('survey')
+    ]);
+    cache = { fans, artists, survey };
+  } catch(err){
+    console.error(err);
+    showError("Could not load data. Check your Supabase URL, key, and table names.");
+  } finally {
+    endLoad(); icon.style.animation="";
+  }
+}
+
+function showError(msg){ document.getElementById("globalError").classList.remove("hidden"); document.getElementById("globalErrorMsg").textContent=msg; }
+function hideError(){ document.getElementById("globalError").classList.add("hidden"); }
+
+// ── Navigation ──
+const pagesMeta = {
+  overview:{ title:"Overview", desc:"All submissions at a glance" },
+  fans:    { title:"Fan Submissions", desc:"Everyone who signed up as a fan" },
+  artists: { title:"Artist Submissions", desc:"Everyone who signed up as an artist" },
+  survey:  { title:"Survey Results", desc:"Fan pain-point breakdown" }
+};
+document.querySelectorAll(".nav-item[data-page]").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    document.querySelectorAll(".nav-item").forEach(b=>b.classList.remove("active"));
+    btn.classList.add("active");
+    const p = btn.dataset.page;
+    document.querySelectorAll(".page").forEach(pg=>pg.classList.remove("active"));
+    document.getElementById("page-"+p).classList.add("active");
+    document.getElementById("pageTitle").textContent = pagesMeta[p].title;
+    document.getElementById("pageDesc").textContent  = pagesMeta[p].desc;
+    closeSidebar();
+    renderAll();
+  });
+});
+
+// ── Helpers ──
+function fmtDate(iso){
+  if(!iso) return "—";
+  try{
+    const d=new Date(iso);
+    return d.toLocaleDateString("en-GB",{day:"2-digit",month:"short",year:"numeric"})+" "+d.toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"});
+  }catch{ return "—"; }
+}
+function initials(name){
+  if(!name) return "?";
+  return name.trim().split(" ").map(w=>w[0]||"").join("").toUpperCase().slice(0,2);
+}
+function esc(str){ return String(str||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+
+// ══ CONFIRM MODAL ══
+let _modalCallback = null;
+function openModal(title, body, cb){
+  document.getElementById("modalTitle").textContent = title;
+  document.getElementById("modalBody").textContent  = body;
+  _modalCallback = cb;
+  document.getElementById("confirmModal").classList.add("open");
+  document.getElementById("modalConfirmBtn").onclick = ()=>{ closeModal(); cb(); };
+}
+function closeModal(){ document.getElementById("confirmModal").classList.remove("open"); }
+
+// ══ DELETE SINGLE ROW ══
+async function deleteRow(table, id, cacheKey, renderFn){
+  try {
+    const { error, count } = await sb.from(table).delete({ count: 'exact' }).eq('id', id);
+    if(error) throw error;
+    // If count is 0, RLS silently blocked the delete — surface a clear message
+    if(count === 0){
+      throw new Error("Row not deleted — Supabase RLS may be blocking deletes. Add a DELETE policy for the anon role in your Supabase dashboard.");
+    }
+    cache[cacheKey] = cache[cacheKey].filter(r => r.id !== id);
+    renderFn();
+    renderOverview();
+    showToast("Entry deleted.");
+  } catch(err){
+    console.error(err);
+    showToast("Delete failed: "+err.message, true);
+  }
+}
+
+function confirmDeleteFan(id){
+  openModal("Delete fan?","This fan entry will be permanently removed from Supabase.", ()=>{
+    deleteRow('fans', id, 'fans', renderFanTable);
+  });
+}
+function confirmDeleteArtist(id){
+  openModal("Delete artist?","This artist entry will be permanently removed from Supabase.", ()=>{
+    deleteRow('artist', id, 'artists', renderArtistTable);
+  });
+}
+function confirmDeleteSurvey(id){
+  openModal("Delete response?","This survey response will be permanently removed.", ()=>{
+    deleteRow('survey', id, 'survey', renderSurvey);
+  });
+}
+
+// ══ CLEAR WHOLE TABLE ══
+async function clearTable(table){
+  const label = table === 'artist' ? 'Artist' : table.charAt(0).toUpperCase()+table.slice(1);
+  openModal(`Clear all ${label} data?`,"Every row will be permanently deleted from Supabase. This cannot be undone.", async ()=>{
+    const cacheKey = table === 'artist' ? 'artists' : table;
+    const btnId = table === 'artist' ? 'clearArtistBtn' : `clear${label}Btn`;
+    const btn = document.getElementById(btnId);
+    if(btn){ btn.disabled=true; btn.innerHTML=`<i class="fa-solid fa-spinner fa-spin"></i> Clearing…`; }
+    try {
+      const { error, count } = await sb.from(table).delete({ count: 'exact' }).neq('id','00000000-0000-0000-0000-000000000000');
+      if(error) throw error;
+      if(count === 0 && cache[cacheKey].length > 0){
+        throw new Error("No rows deleted — Supabase RLS may be blocking deletes. Add a DELETE policy for the anon role.");
+      }
+      cache[cacheKey] = [];
+      renderAll();
+      showToast(`${label} data cleared.`);
+    } catch(err){
+      console.error(err);
+      showToast(`Failed: ${err.message}`, true);
+    } finally {
+      if(btn){ btn.disabled=false; btn.innerHTML=`<i class="fa-solid fa-trash"></i> Clear All`; }
+    }
+  });
+}
+
+// ══ OVERVIEW ══
+function renderOverview(){
+  const { fans, artists, survey } = cache;
+  document.getElementById("overviewStats").innerHTML = `
+    <div class="stat-card orange"><div class="stat-icon orange"><i class="fa-solid fa-users"></i></div><div class="stat-label">TOTAL FANS</div><div class="stat-val">${fans.length}</div><div class="stat-sub">Fan waitlist sign-ups</div></div>
+    <div class="stat-card purple"><div class="stat-icon purple"><i class="fa-solid fa-music"></i></div><div class="stat-label">TOTAL ARTISTS</div><div class="stat-val">${artists.length}</div><div class="stat-sub">Artist waitlist sign-ups</div></div>
+    <div class="stat-card green"><div class="stat-icon green"><i class="fa-solid fa-poll"></i></div><div class="stat-label">SURVEY RESPONSES</div><div class="stat-val">${survey.length}</div><div class="stat-sub">Total fan survey votes</div></div>
+    <div class="stat-card blue"><div class="stat-icon blue"><i class="fa-solid fa-envelope"></i></div><div class="stat-label">TOTAL SIGNUPS</div><div class="stat-val">${fans.length+artists.length}</div><div class="stat-sub">Combined waitlist count</div></div>
+  `;
+}
+
+// ══ FAN TABLE ══
+let fanPage = 1;
+const PER_PAGE = 10;
+function renderFanTable(){
+  const q = (document.getElementById("fanSearch")?.value||"").toLowerCase();
+  const filtered = cache.fans.filter(f=>[f.full_name,f.email,f.country,f.favorite_artist].some(v=>(v||"").toLowerCase().includes(q)));
+  document.getElementById("fanTableBadge").textContent=`${filtered.length} fan${filtered.length!==1?"s":""}`;
+  const total=filtered.length, totalPages=Math.max(1,Math.ceil(total/PER_PAGE));
+  fanPage=Math.min(fanPage,totalPages);
+  const slice=filtered.slice((fanPage-1)*PER_PAGE,fanPage*PER_PAGE);
+  const tbody=document.getElementById("fanTableBody");
+  if(!slice.length){
+    tbody.innerHTML=`<tr class="empty-row"><td colspan="7"><div class="empty-icon">👤</div><div>${q?"No results found":"No fan sign-ups yet."}</div></td></tr>`;
+  } else {
+    tbody.innerHTML=slice.map((f,i)=>`
+      <tr>
+        <td class="td-muted">${(fanPage-1)*PER_PAGE+i+1}</td>
+        <td><div style="display:flex;align-items:center;gap:.6rem"><div class="r-avatar fan" style="width:28px;height:28px;font-size:.7rem;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--blue-dim);color:var(--blue)">${initials(f.full_name)}</div><span class="td-name">${esc(f.full_name)}</span></div></td>
+        <td class="td-muted">${esc(f.email)}</td>
+        <td>${esc(f.country)}</td>
+        <td>${esc(f.favorite_artist)}</td>
+        <td class="td-muted" style="white-space:nowrap">${fmtDate(f.created_at)}</td>
+        <td><button class="del-btn" title="Delete" onclick="confirmDeleteFan('${f.id}')"><i class="fa-solid fa-trash"></i></button></td>
+      </tr>
+    `).join("");
+  }
+  document.getElementById("fanPagInfo").textContent=`Showing ${slice.length} of ${total}`;
+  renderPagination("fanPageBtns",totalPages,fanPage,n=>{fanPage=n;renderFanTable();});
+}
+
+// ══ ARTIST TABLE ══
+let artistPage=1;
+function renderArtistTable(){
+  const q=(document.getElementById("artistSearch")?.value||"").toLowerCase();
+  const filtered=cache.artists.filter(a=>[a.stage_name,a.handle,a.email,a.country,a.genre].some(v=>(v||"").toLowerCase().includes(q)));
+  document.getElementById("artistTableBadge").textContent=`${filtered.length} artist${filtered.length!==1?"s":""}`;
+  const total=filtered.length, totalPages=Math.max(1,Math.ceil(total/PER_PAGE));
+  artistPage=Math.min(artistPage,totalPages);
+  const slice=filtered.slice((artistPage-1)*PER_PAGE,artistPage*PER_PAGE);
+  const tbody=document.getElementById("artistTableBody");
+  if(!slice.length){
+    tbody.innerHTML=`<tr class="empty-row"><td colspan="8"><div class="empty-icon">🎵</div><div>${q?"No results found":"No artist sign-ups yet."}</div></td></tr>`;
+  } else {
+    tbody.innerHTML=slice.map((a,i)=>`
+      <tr>
+        <td class="td-muted">${(artistPage-1)*PER_PAGE+i+1}</td>
+        <td><div style="display:flex;align-items:center;gap:.6rem"><div style="width:28px;height:28px;font-size:.7rem;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--purple-dim);color:var(--purple);flex-shrink:0">${initials(a.stage_name)}</div><span class="td-name">${esc(a.stage_name)}</span></div></td>
+        <td class="td-muted">${esc(a.handle)}</td>
+        <td class="td-muted">${esc(a.email)}</td>
+        <td>${esc(a.country)}</td>
+        <td><span class="badge orange">${esc(a.genre)}</span></td>
+        <td class="td-muted" style="white-space:nowrap">${fmtDate(a.created_at)}</td>
+        <td><button class="del-btn" title="Delete" onclick="confirmDeleteArtist('${a.id}')"><i class="fa-solid fa-trash"></i></button></td>
+      </tr>
+    `).join("");
+  }
+  document.getElementById("artistPagInfo").textContent=`Showing ${slice.length} of ${total}`;
+  renderPagination("artistPageBtns",totalPages,artistPage,n=>{artistPage=n;renderArtistTable();});
+}
+
+// ══ SURVEY ══
+function renderSurvey(){
+  const surveys=cache.survey, total=surveys.length;
+  document.getElementById("surveyTotal").textContent=`${total} total response${total!==1?"s":""}`;
+  document.getElementById("surveyCountBadge").textContent=`${total} response${total!==1?"s":""}`;
+  const counts={};
+  SURVEY_OPTIONS.forEach(o=>counts[o]=0);
+  surveys.forEach(s=>{ if(counts[s.answer]!==undefined) counts[s.answer]++; });
+  document.getElementById("surveyBars").innerHTML=SURVEY_OPTIONS.map((opt,i)=>{
+    const n=counts[opt]||0, pct=total?Math.round(n/total*100):0;
+    return `<div class="survey-bar-item"><div class="survey-bar-label"><span>${opt}</span><span class="pct">${pct}% <span style="color:var(--muted);font-weight:400">(${n})</span></span></div><div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:${COLORS[i]}"></div></div></div>`;
+  }).join("");
+  drawDonut(SURVEY_OPTIONS.map(o=>counts[o]||0),COLORS,total);
+  document.getElementById("donutLegend").innerHTML=SURVEY_OPTIONS.map((opt,i)=>{
+    const n=counts[opt]||0, pct=total?Math.round(n/total*100):0;
+    return `<div class="legend-item"><div class="legend-dot" style="background:${COLORS[i]}"></div><span class="legend-label">${opt.length>38?opt.slice(0,38)+"…":opt}</span><span class="legend-val">${pct}%</span></div>`;
+  }).join("");
+  const tbody=document.getElementById("surveyTableBody");
+  if(!surveys.length){
+    tbody.innerHTML=`<tr class="empty-row"><td colspan="4"><div class="empty-icon">📊</div><div>No survey responses yet.</div></td></tr>`;
+  } else {
+    tbody.innerHTML=[...surveys].reverse().map((s,i)=>`
+      <tr>
+        <td class="td-muted">${i+1}</td>
+        <td>${esc(s.answer)}</td>
+        <td class="td-muted" style="white-space:nowrap">${fmtDate(s.created_at)}</td>
+        <td><button class="del-btn" title="Delete" onclick="confirmDeleteSurvey('${s.id}')"><i class="fa-solid fa-trash"></i></button></td>
+      </tr>
+    `).join("");
+  }
+}
+
+// ── Donut ──
+function drawDonut(values,colors,total){
+  const canvas=document.getElementById("donutChart"),ctx=canvas.getContext("2d"),cx=90,cy=90,r=70,inner=45;
+  ctx.clearRect(0,0,180,180);
+  if(!total){
+    ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.strokeStyle="#2a241f";ctx.lineWidth=25;ctx.stroke();
+    ctx.fillStyle="#b5a99b";ctx.font="bold 14px 'Space Grotesk',sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText("No data",cx,cy);
+    return;
+  }
+  let start=-Math.PI/2;
+  values.forEach((v,i)=>{
+    if(!v) return;
+    const angle=(v/total)*Math.PI*2;
+    ctx.beginPath();ctx.moveTo(cx,cy);ctx.arc(cx,cy,r,start,start+angle);ctx.closePath();ctx.fillStyle=colors[i];ctx.fill();
+    start+=angle;
+  });
+  ctx.beginPath();ctx.arc(cx,cy,inner,0,Math.PI*2);ctx.fillStyle="#121212";ctx.fill();
+  ctx.fillStyle="#f5efe8";ctx.font="bold 20px 'Space Grotesk',sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(total,cx,cy-8);
+  ctx.fillStyle="#b5a99b";ctx.font="11px Inter,sans-serif";ctx.fillText("responses",cx,cy+10);
+}
+
+// ── Pagination ──
+function renderPagination(id,totalPages,current,onClick){
+  const el=document.getElementById(id);
+  let html="";
+  for(let i=1;i<=totalPages;i++) html+=`<button class="page-btn${i===current?" active":""}" onclick="(${onClick.toString()})(${i})">${i}</button>`;
+  el.innerHTML=html;
+}
+
+// ── Export CSV ──
+function exportCSV(){
+  const page=document.querySelector(".page.active").id.replace("page-","");
+  let rows=[],headers=[];
+  if(page==="fans"||page==="overview"){ headers=["Full Name","Email","Country","Favorite Artist","Joined"]; rows=cache.fans.map(f=>[f.full_name,f.email,f.country,f.favorite_artist,f.created_at]); }
+  else if(page==="artists"){ headers=["Stage Name","Handle","Email","Country","Genre","Joined"]; rows=cache.artists.map(a=>[a.stage_name,a.handle,a.email,a.country,a.genre,a.created_at]); }
+  else if(page==="survey"){ headers=["Response","Submitted"]; rows=cache.survey.map(s=>[s.answer,s.created_at]); }
+  const csv=[headers,...rows].map(r=>r.map(v=>`"${(v||"").replace(/"/g,'""')}"`).join(",")).join("\n");
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));
+  a.download=`fantac_${page}_${Date.now()}.csv`;
+  a.click();
+  showToast("CSV exported!");
+}
+
+// ── Toast ──
+let toastTimer;
+function showToast(msg,isError=false){
+  clearTimeout(toastTimer);
+  const el=document.getElementById("toast"),icon=el.querySelector("i");
+  document.getElementById("toastMsg").textContent=msg;
+  icon.className=isError?"fa-solid fa-circle-xmark":"fa-solid fa-circle-check";
+  el.classList.toggle("error",isError);
+  el.classList.add("show");
+  toastTimer=setTimeout(()=>el.classList.remove("show"),3500);
+}
+
+// ── Render all ──
+function renderAll(){ renderOverview(); renderFanTable(); renderArtistTable(); renderSurvey(); }
+async function refreshData(){ await fetchAll(); renderAll(); showToast("Data refreshed!"); }
+
+(async()=>{ await fetchAll(); renderAll(); })();
+</script>
+</body>
+</html>

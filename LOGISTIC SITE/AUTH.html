@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VELORA — Sign In / Sign Up</title>
+    <meta name="description" content="Sign in to your VELORA account or create a new one.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="auth.css">
+</head>
+<body class="auth-body">
+
+    <!-- CSS-only state driver: checked = Sign Up mode, unchecked = Sign In mode -->
+    <input type="checkbox" id="authMode" class="auth-mode-driver" hidden>
+
+    <!-- ===== NAVIGATION (same as index.html) ===== -->
+    <header class="header" id="header">
+        <div class="container header-inner">
+            <a href="index.html" class="logo">VELORA</a>
+
+            <button class="mobile-toggle" id="mobileToggle" aria-label="Menu">
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <nav class="nav" id="nav">
+                <ul class="nav-list">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="shop.html">Shop</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-actions">
+                <button class="icon-btn" aria-label="Search"><i class="fas fa-search"></i></button>
+                <a href="cart.html" class="icon-btn" aria-label="Cart"><i class="fas fa-shopping-bag"></i><span class="cart-count">3</span></a>
+                <label for="authMode" class="auth-toggle-btn">
+                    <span class="state-signin">Sign Up</span>
+                    <span class="state-signup">Sign In</span>
+                </label>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===== AUTH STAGE ===== -->
+    <main class="auth-stage">
+
+        <!-- LEFT — Sign In form -->
+        <section class="auth-panel panel-signin" aria-label="Sign in">
+            <div class="auth-form-wrap">
+                <span class="auth-eyebrow">Welcome Back</span>
+                <h1>Sign In to <span class="text-accent">VELORA</span></h1>
+                <p class="auth-sub">Enter your details to access your account and continue shopping.</p>
+
+                <form class="auth-form" novalidate>
+                    <div class="form-group">
+                        <label for="si-email">Email Address</label>
+                        <input type="email" id="si-email" name="email" placeholder="you@example.com">
+                        <p id="usernameerror"></p>
+                    </div>
+                    <div class="form-group">
+                        <label for="si-password">Password</label>
+                        <input type="password" id="si-password" name="password" placeholder="Enter your password">
+                        <p id="userpass-error"></p>
+                    </div>
+
+                    <div class="auth-form-row">
+                        <label class="auth-checkbox">
+                            <input type="checkbox" name="remember">
+                            <span>Remember me</span>
+                        </label>
+                        <a href="#" class="auth-link-muted">Forgot password?</a>
+                    </div>
+                    <div id="Sucsess-boc">
+                        <p id="sucssesmsg"></p>
+                    </div>
+                    <button type="submit" class="btn btn-primary auth-submit" id="submit-btn">Sign In <i class="fas fa-arrow-right"></i></button>
+
+                    <div class="auth-divider"><span>or continue with</span></div>
+
+                    <div class="auth-social">
+                        <button type="button" class="auth-social-btn"><i class="fab fa-google"></i></button>
+                        <button type="button" class="auth-social-btn"><i class="fab fa-apple"></i></button>
+                        <button type="button" class="auth-social-btn"><i class="fab fa-facebook-f"></i></button>
+                    </div>
+                </form>
+
+                <p class="auth-switch mobile-only">Don't have an account?
+                    <label for="authMode">Sign Up</label>
+                </p>
+            </div>
+        </section>
+
+        <!-- RIGHT — Sign Up form (revealed once the banner slides away) -->
+        <section class="auth-panel panel-signup" aria-label="Sign up">
+            <div class="auth-form-wrap">
+                <span class="auth-eyebrow">New Here</span>
+                <h1>Create Your <span class="text-accent">Account</span></h1>
+                <p class="auth-sub">Join VELORA for curated collections, early access and member pricing.</p>
+
+                <form class="auth-form" novalidate>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="su-first">First Name</label>
+                            <input type="text" id="su-first" name="first_name" placeholder="Jane">
+                            <p id="sufirsterror"></p>
+                        </div>
+                        <div class="form-group">
+                            <label for="su-last">Last Name</label>
+                            <input type="text" id="su-last" name="last_name" placeholder="Doe">
+                            <p id="sulasterror"></p>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="su-email">Email Address</label>
+                        <input type="email" id="su-email" name="email" placeholder="you@example.com">
+                        <p id="suemailerror"></p>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="su-password">Password</label>
+                            <input type="password" id="su-password" name="password" placeholder="Create a password">
+                            <p id="supasserror"></p>
+                        </div>
+                        <div class="form-group">
+                            <label for="su-confirm">Confirm Password</label>
+                            <input type="password" id="su-confirm" name="confirm_password" placeholder="Repeat password">
+                            <p id="suconfirmerror"></p>
+                        </div>
+                    </div>
+
+                    <label class="auth-checkbox auth-terms">
+                        <input type="checkbox" name="terms" id="checkbox">
+                        <span>I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a></span>
+                    </label>
+
+                    <button type="submit" class="btn btn-primary auth-submit" id="createbtn">Create Account <i class="fas fa-arrow-right"></i></button>
+                </form>
+
+                <p class="auth-switch mobile-only">Already have an account?
+                    <label for="authMode">Sign In</label>
+                </p>
+            </div>
+        </section>
+
+        <!-- BANNER — slides between the two panels, no JS, driven by the checkbox -->
+        <aside class="auth-banner" aria-hidden="true">
+            <img src="imgs/heroimg.png" alt="" class="auth-banner-img">
+            <div class="auth-banner-overlay"></div>
+
+            <div class="auth-banner-content content-signin">
+                <span class="hero-badge">Join VELORA</span>
+                <h2>New Here?</h2>
+                <p>Create an account to unlock exclusive drops, faster checkout and order tracking.</p>
+                <label for="authMode" class="btn btn-outline btn-on-dark">Sign Up <i class="fas fa-arrow-right"></i></label>
+            </div>
+
+            <div class="auth-banner-content content-signup">
+                <span class="hero-badge">Welcome Back</span>
+                <h2>Already a Member?</h2>
+                <p>Sign in to pick up where you left off and manage your orders with ease.</p>
+                <label for="authMode" class="btn btn-outline btn-on-dark">Sign In <i class="fas fa-arrow-right"></i></label>
+            </div>
+        </aside>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

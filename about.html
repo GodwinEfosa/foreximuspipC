@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Arami Lux Events</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+<style>
+/* ========== GLOBAL RESET & BASE STYLES ========== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg-dark: #0A0A0F;
+    --purple: #6D28D9;
+    --gold: #D4AF37;
+    --glass-bg: rgba(255, 255, 255, 0.05);
+    --glass-border: rgba(212, 175, 55, 0.3);
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background: var(--bg-dark);
+    color: #ffffff;
+    overflow-x: hidden;
+    line-height: 1.6;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 600;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* ========== NAVIGATION ========== */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    padding: 1rem 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.3s ease;
+    background: rgba(10, 10, 15, 0.95);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 30px rgba(109, 40, 217, 0.2);
+}
+
+.nav-logo {
+    max-height: 50px;
+    width: auto;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 2.5rem;
+    align-items: center;
+}
+
+.nav-links a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: var(--gold);
+}
+
+.cta-btn {
+    padding: 0.75rem 1.75rem;
+    background: linear-gradient(135deg, var(--gold), #f4d46f);
+    color: var(--bg-dark);
+    border: none;
+    border-radius: 50px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.hamburger {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+    gap: 5px;
+}
+
+.hamburger span {
+    width: 25px;
+    height: 3px;
+    background: var(--gold);
+    transition: all 0.3s ease;
+}
+
+@media (max-width: 768px) {
+    .hamburger { display: flex; }
+    .nav-links {
+        position: fixed;
+        right: -100%;
+        top: 80px;
+        flex-direction: column;
+        background: rgba(10, 10, 15, 0.98);
+        width: 100%;
+        text-align: center;
+        transition: right 0.3s ease;
+        padding: 2rem 0;
+        gap: 1.5rem;
+    }
+    .nav-links.active { right: 0; }
+}
+
+/* ========== PAGE HERO ========== */
+.page-hero {
+    height: 60vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: linear-gradient(135deg, rgba(109, 40, 217, 0.5), rgba(10, 10, 15, 0.9)), 
+                url('https://picsum.photos/1920/1080?random=200');
+    background-size: cover;
+    background-position: center;
+    margin-top: 80px;
+}
+
+.page-hero-content h1 {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+    color: var(--gold);
+}
+
+@media (max-width: 768px) {
+    .page-hero-content h1 { font-size: 2.5rem; }
+}
+
+/* ========== SECTION ========== */
+.section {
+    padding: 100px 5%;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.section-title {
+    font-size: 3rem;
+    text-align: center;
+    margin-bottom: 3rem;
+    color: var(--gold);
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: all 0.6s ease;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ========== ABOUT SECTION ========== */
+.about-content {
+    max-width: 900px;
+    margin: 0 auto 4rem;
+    text-align: center;
+}
+
+.about-content p {
+    font-size: 1.2rem;
+    line-height: 1.8;
+    color: rgba(255, 255, 255, 0.85);
+    margin-bottom: 1.5rem;
+}
+
+/* ========== TEAM GRID ========== */
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2.5rem;
+    margin-bottom: 4rem;
+}
+
+.team-card {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    overflow: hidden;
+    text-align: center;
+    transition: all 0.4s ease;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+}
+
+.team-card:hover {
+    transform: translateY(-10px);
+    border-color: var(--gold);
+    box-shadow: 0 15px 50px rgba(212, 175, 55, 0.3);
+}
+
+.team-photo {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+}
+
+.team-info {
+    padding: 2rem;
+}
+
+.team-name {
+    font-size: 1.8rem;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+}
+
+.team-role {
+    font-size: 1.1rem;
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: 1rem;
+}
+
+.team-bio {
+    font-size: 0.95rem;
+    color: rgba(255, 255, 255, 0.6);
+    line-height: 1.6;
+}
+
+/* ========== CORE VALUES ========== */
+.values-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+}
+
+.value-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    padding: 2.5rem;
+    border-radius: 20px;
+    border: 1px solid var(--glass-border);
+    text-align: center;
+    transition: all 0.4s ease;
+}
+
+.value-card:hover {
+    border-color: var(--gold);
+    transform: translateY(-5px);
+}
+
+.value-icon {
+    font-size: 3rem;
+    color: var(--gold);
+    margin-bottom: 1rem;
+}
+
+.value-title {
+    font-size: 1.8rem;
+    color: var(--gold);
+    margin-bottom: 1rem;
+}
+
+.value-desc {
+    color: rgba(255, 255, 255, 0.8);
+    line-height: 1.6;
+}
+
+/* ========== TESTIMONIALS ========== */
+.testimonials-container {
+    max-width: 900px;
+    margin: 0 auto;
+    position: relative;
+}
+
+.testimonial-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-radius: 25px;
+    padding: 3rem;
+    text-align: center;
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.5);
+    display: none;
+}
+
+.testimonial-card.active {
+    display: block;
+    animation: fadeIn 0.6s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.testimonial-photo {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    border: 3px solid var(--gold);
+    margin: 0 auto 1.5rem;
+    object-fit: cover;
+}
+
+.testimonial-stars {
+    color: var(--gold);
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.testimonial-quote {
+    font-size: 1.2rem;
+    font-style: italic;
+    color: rgba(255, 255, 255, 0.9);
+    line-height: 1.8;
+    margin-bottom: 1.5rem;
+}
+
+.testimonial-name {
+    font-size: 1.4rem;
+    color: var(--gold);
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.testimonial-event {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.testimonial-nav {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+.testimonial-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: rgba(212, 175, 55, 0.3);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.testimonial-dot.active {
+    background: var(--gold);
+    width: 30px;
+}
+
+/* ========== FAQ SECTION ========== */
+.faq-container {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.faq-item {
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--glass-border);
+    border-radius: 15px;
+    margin-bottom: 1.5rem;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.faq-item:hover {
+    border-color: var(--gold);
+}
+
+.faq-question {
+    padding: 1.5rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--gold);
+}
+
+.faq-icon {
+    font-size: 1.5rem;
+    transition: transform 0.3s ease;
+}
+
+.faq-item.active .faq-icon {
+    transform: rotate(180deg);
+}
+
+.faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease, padding 0.4s ease;
+    padding: 0 2rem;
+    color: rgba(255, 255, 255, 0.8);
+    line-height: 1.8;
+}
+
+.faq-item.active .faq-answer {
+    max-height: 500px;
+    padding: 0 2rem 1.5rem;
+}
+
+/* ========== CONTACT SECTION ========== */
+.contact-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+}
+
+@media (max-width: 968px) {
+    .contact-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+.contact-form {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    padding: 2.5rem;
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: var(--gold);
+    font-weight: 500;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 1rem;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--glass-border);
+    border-radius: 10px;
+    color: #fff;
+    font-size: 1rem;
+    font-family: 'Montserrat', sans-serif;
+    transition: all 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--gold);
+    box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+.submit-btn {
+    width: 100%;
+    padding: 1.2rem;
+    background: linear-gradient(135deg, var(--gold), #f4d46f);
+    color: var(--bg-dark);
+    border: none;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(212, 175, 55, 0.6);
+}
+
+/* ========== CONTACT INFO ========== */
+.contact-info {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    padding: 2.5rem;
+}
+
+.contact-info h3 {
+    color: var(--gold);
+    font-size: 2rem;
+    margin-bottom: 2rem;
+}
+
+.info-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.info-icon {
+    font-size: 1.8rem;
+    color: var(--gold);
+    min-width: 30px;
+}
+
+.info-content h4 {
+    color: var(--gold);
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+}
+
+.info-content p {
+    color: rgba(255, 255, 255, 0.8);
+    line-height: 1.6;
+}
+
+.map-container {
+    margin-top: 2rem;
+    border-radius: 15px;
+    overflow: hidden;
+    border: 1px solid var(--glass-border);
+}
+
+.map-container iframe {
+    width: 100%;
+    height: 300px;
+    border: none;
+}
+
+/* ========== FOOTER ========== */
+.footer {
+    background: rgba(10, 10, 15, 0.95);
+    padding: 3rem 5%;
+    border-top: 1px solid var(--glass-border);
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 3rem;
+    max-width: 1400px;
+    margin: 0 auto 2rem;
+}
+
+.footer-section h3 {
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+    font-size: 1.5rem;
+}
+
+.footer-links {
+    list-style: none;
+}
+
+.footer-links li {
+    margin-bottom: 0.75rem;
+}
+
+.footer-links a {
+    color: rgba(255, 255, 255, 0.7);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.footer-links a:hover {
+    color: var(--gold);
+}
+
+.social-icons {
+    display: flex;
+    gap: 1rem;
+}
+
+.social-icon {
+    width: 40px;
+    height: 40px;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gold);
+    transition: all 0.3s ease;
+    text-decoration: none;
+}
+
+.social-icon:hover {
+    background: var(--gold);
+    color: var(--bg-dark);
+    transform: translateY(-3px);
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    color: rgba(255, 255, 255, 0.6);
+}
+
+</style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav class="navbar">
+    <img src="logo.png" alt="Arami Lux Events" class="nav-logo">
+    <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="ourwork.html">Our Work</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="about.html#contact">Contact</a></li>
+        <li><a href="index.html#consultation" class="cta-btn">Book Consultation</a></li>
+    </ul>
+    <div class="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+</nav>
+
+<!-- Page Hero -->
+<section class="page-hero">
+    <div class="page-hero-content">
+        <h1>The Team Behind the Magic</h1>
+    </div>
+</section>
+
+<!-- About Section -->
+<section class="section">
+    <h2 class="section-title reveal">Our Story</h2>
+    <div class="about-content reveal">
+        <p>
+            Arami Lux Events is Nigeria's premier luxury event planning company, founded with a singular vision: to transform important moments into unforgettable memories. For over 12 years, we have been at the forefront of creating spectacular events that leave lasting impressions.
+        </p>
+        <p>
+            From intimate gatherings to grand celebrations, from corporate galas to traditional ceremonies, we bring creativity, precision, and elegance to every project. Our dedicated team of event specialists works tirelessly to understand your vision and exceed your expectations, handling every detail with meticulous care.
+        </p>
+        <p>
+            What sets us apart is our commitment to excellence and our ability to seamlessly blend modern luxury with cultural authenticity. We believe that every event tells a story, and we're here to help you tell yours in the most spectacular way possible.
+        </p>
+    </div>
+    
+    <!-- Team Members -->
+    <h3 class="section-title reveal" style="font-size: 2.5rem; margin-top: 3rem;">Meet Our Team</h3>
+    <div class="team-grid">
+        <div class="team-card reveal">
+            <img src="https://picsum.photos/400/500?random=301" alt="Team Member" class="team-photo">
+            <div class="team-info">
+                <h3 class="team-name">Adaeze Okonkwo</h3>
+                <p class="team-role">Founder & Creative Director</p>
+                <p class="team-bio">With 15 years of experience in luxury event planning, Adaeze brings artistic vision and strategic excellence to every project.</p>
+            </div>
+        </div>
+        
+        <div class="team-card reveal">
+            <img src="https://picsum.photos/400/500?random=302" alt="Team Member" class="team-photo">
+            <div class="team-info">
+                <h3 class="team-name">Chukwudi Nnamdi</h3>
+                <p class="team-role">Operations Manager</p>
+                <p class="team-bio">Chukwudi ensures flawless execution of every event, coordinating logistics and vendor relationships with precision.</p>
+            </div>
+        </div>
+        
+        <div class="team-card reveal">
+            <img src="https://picsum.photos/400/500?random=303" alt="Team Member" class="team-photo">
+            <div class="team-info">
+                <h3 class="team-name">Ngozi Adeola</h3>
+                <p class="team-role">Design Specialist</p>
+                <p class="team-bio">Ngozi transforms spaces into breathtaking environments with her innovative design concepts and attention to detail.</p>
+            </div>
+        </div>
+        
+        <div class="team-card reveal">
+            <img src="https://picsum.photos/400/500?random=304" alt="Team Member" class="team-photo">
+            <div class="team-info">
+                <h3 class="team-name">Ibrahim Musa</h3>
+                <p class="team-role">Client Relations Manager</p>
+                <p class="team-bio">Ibrahim ensures every client receives personalized attention and exceptional service throughout their event journey.</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Core Values -->
+    <h3 class="section-title reveal" style="font-size: 2.5rem; margin-top: 4rem;">Our Core Values</h3>
+    <div class="values-grid">
+        <div class="value-card reveal">
+            <div class="value-icon"><i class="fas fa-gem"></i></div>
+            <h4 class="value-title">Elegance</h4>
+            <p class="value-desc">We infuse every event with sophistication and timeless beauty, creating experiences that exude luxury.</p>
+        </div>
+        
+        <div class="value-card reveal">
+            <div class="value-icon"><i class="fas fa-bullseye"></i></div>
+            <h4 class="value-title">Precision</h4>
+            <p class="value-desc">Meticulous attention to detail ensures every element is executed flawlessly, leaving nothing to chance.</p>
+        </div>
+        
+        <div class="value-card reveal">
+            <div class="value-icon"><i class="fas fa-lightbulb"></i></div>
+            <h4 class="value-title">Creativity</h4>
+            <p class="value-desc">We bring fresh, innovative ideas to every project, creating unique experiences that captivate and inspire.</p>
+        </div>
+        
+        <div class="value-card reveal">
+            <div class="value-icon"><i class="fas fa-heart"></i></div>
+            <h4 class="value-title">Dedication</h4>
+            <p class="value-desc">Our commitment to excellence drives us to go above and beyond for every client, every time.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Testimonials -->
+<section class="section">
+    <h2 class="section-title reveal">What Our Clients Say</h2>
+    <div class="testimonials-container reveal">
+        <div class="testimonial-card active">
+            <img src="https://picsum.photos/200/200?random=401" alt="Client" class="testimonial-photo">
+            <div class="testimonial-stars">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+            </div>
+            <p class="testimonial-quote">
+                "Arami Lux Events turned our wedding into a fairy tale! Every detail was perfect, from the stunning décor to the seamless coordination. They truly exceeded our expectations and made our special day unforgettable."
+            </p>
+            <h4 class="testimonial-name">Chioma & Tunde Adeyemi</h4>
+            <p class="testimonial-event">Luxury Wedding, Lagos</p>
+        </div>
+        
+        <div class="testimonial-card">
+            <img src="https://picsum.photos/200/200?random=402" alt="Client" class="testimonial-photo">
+            <div class="testimonial-stars">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+            </div>
+            <p class="testimonial-quote">
+                "Professional, creative, and absolutely dedicated. Arami Lux Events planned our annual corporate gala and it was the best event our company has ever hosted. Highly recommended!"
+            </p>
+            <h4 class="testimonial-name">Mr. Oluwaseun Balogun</h4>
+            <p class="testimonial-event">Corporate Gala, Abuja</p>
+        </div>
+        
+        <div class="testimonial-card">
+            <img src="https://picsum.photos/200/200?random=403" alt="Client" class="testimonial-photo">
+            <div class="testimonial-stars">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+            </div>
+            <p class="testimonial-quote">
+                "My 50th birthday party was absolutely spectacular! Arami Lux Events transformed my vision into reality with elegance and style. Every guest was amazed. Thank you for making my milestone unforgettable!"
+            </p>
+            <h4 class="testimonial-name">Mrs. Folake Ogunleye</h4>
+            <p class="testimonial-event">Birthday Celebration, Lagos</p>
+        </div>
+        
+        <div class="testimonial-card">
+            <img src="https://picsum.photos/200/200?random=404" alt="Client" class="testimonial-photo">
+            <div class="testimonial-stars">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+            </div>
+            <p class="testimonial-quote">
+                "Our traditional wedding was beautifully executed with perfect attention to cultural details. Arami Lux Events respected our traditions while adding modern luxury. Simply exceptional!"
+            </p>
+            <h4 class="testimonial-name">Amaka & Chinedu Okafor</h4>
+            <p class="testimonial-event">Traditional Wedding, Port Harcourt</p>
+        </div>
+        
+        <div class="testimonial-nav">
+            <span class="testimonial-dot active" data-index="0"></span>
+            <span class="testimonial-dot" data-index="1"></span>
+            <span class="testimonial-dot" data-index="2"></span>
+            <span class="testimonial-dot" data-index="3"></span>
+        </div>
+    </div>
+</section>
+
+<!-- FAQ Section -->
+<section class="section">
+    <h2 class="section-title reveal">Frequently Asked Questions</h2>
+    <div class="faq-container">
+        <div class="faq-item reveal">
+            <div class="faq-question">
+                <span>How much do your event planning services cost?</span>
+                <i class="fas fa-chevron-down faq-icon"></i>
+            </div>
+            <div class="faq-answer">
+                Our pricing varies based on the type, size, and complexity of your event. We offer customized packages to fit different budgets, typically ranging from ₦2M to ₦30M+. Contact us for a personalized quote based on your specific requirements.
+            </div>
+        </div>
+        
+        <div class="faq-item reveal">
+            <div class="faq-question">
+                <span>How far in advance should I book your services?</span>
+                <i class="fas fa-chevron-down faq-icon"></i>
+            </div>
+            <div class="faq-answer">
+                We recommend booking at least 3-6 months in advance for smaller events and 6-12 months for larger events like weddings and major corporate functions. This ensures we can secure the best vendors and venues. However, we can accommodate shorter timelines depending on availability.
+            </div>
+        </div>
+        
+        <div class="faq-item reveal">
+            <div class="faq-question">
+                <span>What packages do you offer?</span>
+                <i class="fas fa-chevron-down faq-icon"></i>
+            </div>
+            <div class="faq-answer">
+                We offer three main packages: Essential (planning and coordination), Premium (full-service planning including design), and Luxury (all-inclusive with premium vendors and custom experiences). Each package can be customized to your specific needs.
+            </div>
+        </div>
+        
+        <div class="faq-item reveal">
+            <div class="faq-question">
+                <span>Do you handle events outside Lagos and Abuja?</span>
+                <i class="fas fa-chevron-down faq-icon"></i>
+            </div>
+            <div class="faq-answer">
+                Yes! While we're based in Lagos and Abuja, we plan events across Nigeria and internationally. Travel and accommodation costs for our team are included in the quote for events outside our primary locations.
+            </div>
+        </div>
+        
+        <div class="faq-item reveal">
+            <div class="faq-question">
+                <span>What is your typical planning timeline?</span>
+                <i class="fas fa-chevron-down faq-icon"></i>
+            </div>
+            <div class="faq-answer">
+                Our process typically spans several weeks: Initial consultation (Day 1), Detailed planning meeting (Day 3-5), Vendor selection and booking (Week 2-3), Design finalization (Week 4), Venue setup (2-3 days before), Event execution, and Post-event follow-up. The exact timeline depends on your event's complexity.
+            </div>
+        </div>
+        
+        <div class="faq-item reveal">
+            <div class="faq-question">
+                <span>What is your cancellation policy?</span>
+                <i class="fas fa-chevron-down faq-icon"></i>
+            </div>
+            <div class="faq-answer">
+                Cancellations made 60+ days before the event receive a 50% refund of the deposit. Cancellations within 30-60 days receive a 25% refund. Unfortunately, cancellations within 30 days are non-refundable due to vendor commitments. We can discuss rescheduling options in case of emergencies.
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Contact Section -->
+<section id="contact" class="section">
+    <h2 class="section-title reveal">Get In Touch</h2>
+    <div class="contact-container">
+        <div class="contact-form reveal">
+            <form id="contact-form">
+                <div class="form-group">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Phone</label>
+                    <input type="tel" id="phone" required>
+                </div>
+                <div class="form-group">
+                    <label for="message">Message</label>
+                    <textarea id="message" required></textarea>
+                </div>
+                <button type="submit" class="submit-btn">Send Message</button>
+            </form>
+        </div>
+        
+        <div class="contact-info reveal">
+            <h3>Contact Information</h3>
+            
+            <div class="info-item">
+                <i class="fas fa-phone info-icon"></i>
+                <div class="info-content">
+                    <h4>Phone</h4>
+                    <p>+234 801 234 5678<br>+234 802 345 6789</p>
+                </div>
+            </div>
+            
+            <div class="info-item">
+                <i class="fas fa-envelope info-icon"></i>
+                <div class="info-content">
+                    <h4>Email</h4>
+                    <p>info@aramiluxevents.com<br>bookings@aramiluxevents.com</p>
+                </div>
+            </div>
+            
+            <div class="info-item">
+                <i class="fab fa-instagram info-icon"></i>
+                <div class="info-content">
+                    <h4>Instagram</h4>
+                    <p>@aramiluxevents</p>
+                </div>
+            </div>
+            
+            <div class="info-item">
+                <i class="fas fa-map-marker-alt info-icon"></i>
+                <div class="info-content">
+                    <h4>Office Address</h4>
+                    <p>15 Admiralty Way, Lekki Phase 1<br>Lagos, Nigeria</p>
+                </div>
+            </div>
+            
+            <div class="map-container">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3964.7208203964383!2d3.427977614770454!3d6.430445995356524!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x103bf53ab550df8d%3A0x61fd57d73e943862!2sAdmiralty%20Way%2C%20Lekki%2C%20Lagos!5e0!3m2!1sen!2sng!4v1234567890" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="footer-content">
+        <div class="footer-section">
+            <img src="logo.png" alt="Arami Lux Events" class="nav-logo" style="margin-bottom: 1rem;">
+            <p style="color: rgba(255,255,255,0.7);">Creating unforgettable luxury events across Nigeria.</p>
+        </div>
+        <div class="footer-section">
+            <h3>Quick Links</h3>
+            <ul class="footer-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="ourwork.html">Our Work</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="about.html#contact">Contact</a></li>
+            </ul>
+        </div>
+        <div class="footer-section">
+            <h3>Services</h3>
+            <ul class="footer-links">
+                <li><a href="#">Weddings</a></li>
+                <li><a href="#">Corporate Events</a></li>
+                <li><a href="#">Birthday Parties</a></li>
+                <li><a href="#">Traditional Ceremonies</a></li>
+            </ul>
+        </div>
+        <div class="footer-section">
+            <h3>Follow Us</h3>
+            <div class="social-icons">
+                <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="social-icon"><i class="fab fa-facebook"></i></a>
+                <a href="#" class="social-icon"><i class="fab fa-whatsapp"></i></a>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2025 Arami Lux Events. All Rights Reserved.</p>
+    </div>
+</footer>
+
+<script>
+// ========== MOBILE MENU ==========
+const hamburger = document.querySelector('.hamburger');
+const navLinks = document.querySelector('.nav-links');
+
+hamburger.addEventListener('click', () => {
+    navLinks.classList.toggle('active');
+});
+
+document.querySelectorAll('.nav-links a').forEach(link => {
+    link.addEventListener('click', () => {
+        navLinks.classList.remove('active');
+    });
+});
+
+// ========== SCROLL REVEAL ANIMATION ==========
+const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('active');
+        }
+    });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.reveal').forEach(el => {
+    revealObserver.observe(el);
+});
+
+// ========== TESTIMONIALS AUTO-SCROLL ==========
+const testimonialCards = document.querySelectorAll('.testimonial-card');
+const testimonialDots = document.querySelectorAll('.testimonial-dot');
+let currentTestimonial = 0;
+
+function showTestimonial(index) {
+    testimonialCards.forEach(card => card.classList.remove('active'));
+    testimonialDots.forEach(dot => dot.classList.remove('active'));
+    
+    testimonialCards[index].classList.add('active');
+    testimonialDots[index].classList.add('active');
+}
+
+// Auto-advance testimonials
+setInterval(() => {
+    currentTestimonial = (currentTestimonial + 1) % testimonialCards.length;
+    showTestimonial(currentTestimonial);
+}, 5000);
+
+// Manual testimonial navigation
+testimonialDots.forEach(dot => {
+    dot.addEventListener('click', () => {
+        const index = parseInt(dot.getAttribute('data-index'));
+        currentTestimonial = index;
+        showTestimonial(index);
+    });
+});
+
+// ========== FAQ ACCORDION ==========
+const faqItems = document.querySelectorAll('.faq-item');
+
+faqItems.forEach(item => {
+    const question = item.querySelector('.faq-question');
+    
+    question.addEventListener('click', () => {
+        const isActive = item.classList.contains('active');
+        
+        // Close all FAQ items
+        faqItems.forEach(faq => faq.classList.remove('active'));
+        
+        // Open clicked item if it wasn't active
+        if (!isActive) {
+            item.classList.add('active');
+        }
+    });
+});
+
+// ========== CONTACT FORM SUBMISSION ==========
+document.getElementById('contact-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    alert('Thank you for your message! We will get back to you within 24 hours.');
+    e.target.reset();
+});
+
+// ========== SMOOTH SCROLL TO CONTACT SECTION ==========
+if (window.location.hash === '#contact') {
+    setTimeout(() => {
+        document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+    }, 100);
+}
+</script>
+
+</body>
+</html>

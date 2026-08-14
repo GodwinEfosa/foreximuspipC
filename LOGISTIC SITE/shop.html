@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop — VELORA</title>
+    <meta name="description" content="Browse our curated collection of premium products.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="header" id="header">
+        <div class="container header-inner">
+            <a href="index.html" class="logo">VELORA</a>
+            <button class="mobile-toggle" id="mobileToggle" aria-label="Menu">
+                <i class="fas fa-bars"></i>
+            </button>
+            <nav class="nav" id="nav">
+                <ul class="nav-list">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="shop.html" class="active">Shop</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <button class="icon-btn" aria-label="Search"><i class="fas fa-search"></i></button>
+                <a href="cart.html" class="icon-btn" aria-label="Cart"><i class="fas fa-shopping-bag"></i><span class="cart-count">3</span></a>
+                <a href="#" class="icon-btn" aria-label="Account"><i class="fas fa-user"></i></a>
+            </div>
+        </div>
+    </header>
+
+    <section class="shop-hero">
+        <div class="container">
+            <h1>Our <span class="text-accent">Collection</span></h1>
+            <p>Discover premium products curated for quality and style.</p>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <div class="shop-controls">
+                <button class="shop-filter-btn"><i class="fas fa-sliders-h"></i> Filters</button>
+                <div class="shop-sort">
+                    <span>Sort by:</span>
+                    <select>
+                        <option>Latest</option>
+                        <option>Price: Low to High</option>
+                        <option>Price: High to Low</option>
+                        <option>Best Rating</option>
+                    </select>
+                </div>
+                <span class="shop-results">Showing 1—12 of 48 results</span>
+            </div>
+
+            <div class="product-grid-shop">
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="imgs/iphone1.png" alt="iPhone 15 Pro">
+                        <span class="product-badge sale">-25%</span>
+                        <div class="product-actions">
+                            <button class="quick-action"><i class="far fa-heart"></i></button>
+                            <button class="quick-action"><i class="far fa-eye"></i></button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">Electronics</span>
+                        <h3 class="product-title">iPhone 15 Pro Max</h3>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            <span>(124)</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="current">$899</span>
+                            <span class="original">$1,199</span>
+                        </div>
+                        <button class="btn btn-primary btn-sm add-to-cart">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="imgs/laptop.png" alt="MacBook Air">
+                        <div class="product-actions">
+                            <button class="quick-action"><i class="far fa-heart"></i></button>
+                            <button class="quick-action"><i class="far fa-eye"></i></button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">Electronics</span>
+                        <h3 class="product-title">MacBook Air M3</h3>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            <span>(98)</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="current">$1,299</span>
+                        </div>
+                        <button class="btn btn-primary btn-sm add-to-cart">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="imgs/camera.png" alt="Camera">
+                        <span class="product-badge new">New</span>
+                        <div class="product-actions">
+                            <button class="quick-action"><i class="far fa-heart"></i></button>
+                            <button class="quick-action"><i class="far fa-eye"></i></button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">Photography</span>
+                        <h3 class="product-title">Sony Alpha A7 IV</h3>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                            <span>(67)</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="current">$2,499</span>
+                        </div>
+                        <button class="btn btn-primary btn-sm add-to-cart">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="imgs/gamepad.png" alt="Gamepad">
+                        <span class="product-badge sale">-15%</span>
+                        <div class="product-actions">
+                            <button class="quick-action"><i class="far fa-heart"></i></button>
+                            <button class="quick-action"><i class="far fa-eye"></i></button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">Gaming</span>
+                        <h3 class="product-title">Xbox Elite Controller</h3>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            <span>(42)</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="current">$149</span>
+                            <span class="original">$179</span>
+                        </div>
+                        <button class="btn btn-primary btn-sm add-to-cart">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="imgs/shore1.png" alt="Sneakers">
+                        <div class="product-actions">
+                            <button class="quick-action"><i class="far fa-heart"></i></button>
+                            <button class="quick-action"><i class="far fa-eye"></i></button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">Fashion</span>
+                        <h3 class="product-title">Classic Sneakers</h3>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            <span>(88)</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="current">$120</span>
+                            <span class="original">$180</span>
+                        </div>
+                        <button class="btn btn-primary btn-sm add-to-cart">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="imgs/shore2.png" alt="Casual Shoes">
+                        <div class="product-actions">
+                            <button class="quick-action"><i class="far fa-heart"></i></button>
+                            <button class="quick-action"><i class="far fa-eye"></i></button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">Fashion</span>
+                        <h3 class="product-title">Casual Loafers</h3>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            <span>(56)</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="current">$95</span>
+                        </div>
+                        <button class="btn btn-primary btn-sm add-to-cart">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="imgs/iphone2.png" alt="iPhone Case">
+                        <div class="product-actions">
+                            <button class="quick-action"><i class="far fa-heart"></i></button>
+                            <button class="quick-action"><i class="far fa-eye"></i></button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">Accessories</span>
+                        <h3 class="product-title">Premium Leather Case</h3>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                            <span>(34)</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="current">$49</span>
+                        </div>
+                        <button class="btn btn-primary btn-sm add-to-cart">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="imgs/sweat shirt.png" alt="Hoodie">
+                        <span class="product-badge new">New</span>
+                        <div class="product-actions">
+                            <button class="quick-action"><i class="far fa-heart"></i></button>
+                            <button class="quick-action"><i class="far fa-eye"></i></button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">Fashion</span>
+                        <h3 class="product-title">Premium Hoodie</h3>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            <span>(72)</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="current">$79</span>
+                        </div>
+                        <button class="btn btn-primary btn-sm add-to-cart">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="imgs/perfume.png" alt="Perfume">
+                        <div class="product-actions">
+                            <button class="quick-action"><i class="far fa-heart"></i></button>
+                            <button class="quick-action"><i class="far fa-eye"></i></button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">Beauty</span>
+                        <h3 class="product-title">Luxury Fragrance</h3>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            <span>(51)</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="current">$135</span>
+                        </div>
+                        <button class="btn btn-primary btn-sm add-to-cart">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="imgs/child's car.png" alt="Toy Car">
+                        <span class="product-badge sale">-20%</span>
+                        <div class="product-actions">
+                            <button class="quick-action"><i class="far fa-heart"></i></button>
+                            <button class="quick-action"><i class="far fa-eye"></i></button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">Toys</span>
+                        <h3 class="product-title">Kids Ride-On Car</h3>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            <span>(29)</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="current">$159</span>
+                            <span class="original">$199</span>
+                        </div>
+                        <button class="btn btn-primary btn-sm add-to-cart">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="imgs/ps5.png" alt="PS5">
+                        <span class="product-badge new">New</span>
+                        <div class="product-actions">
+                            <button class="quick-action"><i class="far fa-heart"></i></button>
+                            <button class="quick-action"><i class="far fa-eye"></i></button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">Gaming</span>
+                        <h3 class="product-title">PlayStation 5</h3>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            <span>(203)</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="current">$499</span>
+                        </div>
+                        <button class="btn btn-primary btn-sm add-to-cart">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="imgs/laptop.png" alt="iPad Pro">
+                        <div class="product-actions">
+                            <button class="quick-action"><i class="far fa-heart"></i></button>
+                            <button class="quick-action"><i class="far fa-eye"></i></button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">Electronics</span>
+                        <h3 class="product-title">iPad Pro 12.9"</h3>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                            <span>(87)</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="current">$1,099</span>
+                        </div>
+                        <button class="btn btn-primary btn-sm add-to-cart">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pagination">
+                <button class="page-btn active">1</button>
+                <button class="page-btn">2</button>
+                <button class="page-btn">3</button>
+                <button class="page-btn">4</button>
+                <button class="page-btn"><i class="fas fa-chevron-right"></i></button>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="index.html" class="logo footer-logo">VELORA</a>
+                    <p>Premium shopping destination for those who value quality.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="Pinterest"><i class="fab fa-pinterest-p"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Shop</h4>
+                    <a href="shop.html">All Products</a>
+                    <a href="shop.html?cat=electronics">Electronics</a>
+                    <a href="shop.html?cat=fashion">Fashion</a>
+                    <a href="shop.html?cat=home">Home & Living</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Company</h4>
+                    <a href="about.html">About Us</a>
+                    <a href="contact.html">Contact</a>
+                    <a href="#">Careers</a>
+                    <a href="#">Press</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Support</h4>
+                    <a href="#">Help Center</a>
+                    <a href="#">Shipping Info</a>
+                    <a href="#">Returns</a>
+                    <a href="#">Privacy Policy</a>
+                </div>
+                <div class="footer-col newsletter">
+                    <h4>Stay Updated</h4>
+                    <div class="newsletter-form">
+                        <input type="email" placeholder="Enter your email">
+                        <button type="submit"><i class="fas fa-paper-plane"></i></button>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 VELORA. All rights reserved.</p>
+                <div class="payment-icons">
+                    <i class="fab fa-cc-visa"></i>
+                    <i class="fab fa-cc-mastercard"></i>
+                    <i class="fab fa-cc-paypal"></i>
+                    <i class="fab fa-cc-apple-pay"></i>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
