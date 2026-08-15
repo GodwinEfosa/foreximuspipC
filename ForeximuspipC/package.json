@@ -2,5 +2,8 @@
   "name": "foreximus-pips",
   "version": "1.0.0",
   "private": true,
-  "description": "Foreximus Pips — forex pip and position calculator PWA"
+  "description": "Foreximus Pips — forex pip and position calculator PWA",
+  "dependencies": {
+    "@vercel/analytics": "^2.0.1"
+  }
 }
