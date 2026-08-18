@@ -19,6 +19,18 @@
 
   let direction = 'BUY';
 
+  // --- Keep last focused input, refocus it when returning to the app ---
+  let lastActiveInput = null;
+  [lotSizeInput, entryPriceInput, slPriceInput, tpPriceInput].forEach(el => {
+    el.addEventListener('focus', () => { lastActiveInput = el; });
+  });
+
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && lastActiveInput) {
+      lastActiveInput.focus();
+    }
+  });
+
   // --- Populate dropdowns ---
   ACCOUNT_CURRENCIES.forEach(ccy => {
     const opt = document.createElement('option');
